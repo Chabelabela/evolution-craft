@@ -9,6 +9,7 @@
 #   wait 5             let the game run for 5 seconds
 #   look 90 20         turn to this yaw and pitch
 #   hold attack 3      hold a key for 3 seconds: attack, use, forward, sneak, jump, inventory, ...
+#   hold use 0.1       one right-click. From 0.2 seconds on, Minecraft clicks again and again
 #   /time set noon     any command
 #   shot name          save a picture as name.png
 #   leave              save the world and go back to the title screen

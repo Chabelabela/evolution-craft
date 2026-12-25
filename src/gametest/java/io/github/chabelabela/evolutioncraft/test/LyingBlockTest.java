@@ -47,6 +47,7 @@ final class LyingBlockTest {
         }
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
         helper.useBlock(POS, player);
+        helper.assertBlockPresent(Blocks.AIR, POS); // the same click mustn't put down the dirt in the player's hand
         helper.succeedWhen(() -> helper.assertItemEntityPresent(WorldContent.LOOSE_STONE_ITEM.get(), POS, 3));
     }
 

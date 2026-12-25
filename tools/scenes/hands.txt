@@ -14,6 +14,8 @@ shot hands-log
 wait 1
 hold attack 2
 shot hands-dirt
+/clear @s
+/give @s dirt
 /setblock ~2 ~ ~2 evolutioncraft:loose_flint
 /setblock ~1 ~ ~2 evolutioncraft:fallen_branch
 /setblock ~ ~ ~2 evolutioncraft:loose_stone
@@ -21,6 +23,6 @@ shot hands-dirt
 look 0 37
 wait 1
 shot hands-lying
-hold use 0.2
+hold use 0.1 # with dirt in the hand, which must stay there
 wait 1
 shot hands-stone-taken

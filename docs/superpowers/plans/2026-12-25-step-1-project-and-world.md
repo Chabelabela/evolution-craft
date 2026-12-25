@@ -1698,6 +1698,7 @@ final class LyingBlockTest {
         }
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
         helper.useBlock(POS, player);
+        helper.assertBlockPresent(Blocks.AIR, POS); // the same click mustn't put down the dirt in the player's hand
         helper.succeedWhen(() -> helper.assertItemEntityPresent(WorldContent.LOOSE_STONE_ITEM.get(), POS, 3));
     }
 
@@ -3172,6 +3173,7 @@ final class ScenePlayer {
 #   wait 5             let the game run for 5 seconds
 #   look 90 20         turn to this yaw and pitch
 #   hold attack 3      hold a key for 3 seconds: attack, use, forward, sneak, jump, inventory, ...
+#   hold use 0.1       one right-click. From 0.2 seconds on, Minecraft clicks again and again
 #   /time set noon     any command
 #   shot name          save a picture as name.png
 #   leave              save the world and go back to the title screen
@@ -3271,6 +3273,8 @@ shot hands-log
 wait 1
 hold attack 2
 shot hands-dirt
+/clear @s
+/give @s dirt
 /setblock ~2 ~ ~2 evolutioncraft:loose_flint
 /setblock ~1 ~ ~2 evolutioncraft:fallen_branch
 /setblock ~ ~ ~2 evolutioncraft:loose_stone
@@ -3278,7 +3282,7 @@ shot hands-dirt
 look 0 37
 wait 1
 shot hands-lying
-hold use 0.2
+hold use 0.1 # with dirt in the hand, which must stay there
 wait 1
 shot hands-stone-taken
 ```
@@ -3349,7 +3353,7 @@ Expected: after 2 to 3 minutes, a list of 14 pictures in `build/scene/screenshot
 | `hands-log` | The log is still whole after 6 seconds of hitting it |
 | `hands-dirt` | The earth is gone |
 | `hands-lying` | From left to right: flint, a branch, a stone, ochre |
-| `hands-stone-taken` | The stone is gone from the ground and is in the first slot |
+| `hands-stone-taken` | The stone is gone from the ground and is in the second slot. The dirt is still in the hand |
 | `lands-forest` | Stones, flint and a branch |
 | `lands-savanna`, `lands-stony-shore`, `lands-badlands` | Stones and red ochre |
 | `lands-dark-line` | A cut through the ground with one dark layer, which rises and falls by a block |
