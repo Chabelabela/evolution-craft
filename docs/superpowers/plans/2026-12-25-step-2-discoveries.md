@@ -2316,7 +2316,7 @@ git add -A && git commit -m "feat: add commands to try out discoveries and tribe
 - Create: `tools/chronicle_art.py`
 - Create: everything in `src/main/resources/assets/evolutioncraft/textures/gui/` (made by the script)
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ChronicleTest.java`:
 
@@ -2337,12 +2337,12 @@ git add -A && git commit -m "feat: add commands to try out discoveries and tribe
          List<Integer> places = all(helper).stream().map(Discovery::place).sorted().toList();
 ```
 
-- [ ] **Step 2: See it fail**
+- [x] **Step 2: See it fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:chronicle/*'`
 Expected: `1 required tests failed`, with the names of all 17 entries
 
-- [ ] **Step 3: Paint them**
+- [x] **Step 3: Paint them**
 
 Every drawing is a list of lines and coloured areas. The script makes its four stages from them: a smudge for a hint, half of the lines for what only this player knows, all of them for an idea the tribe is thinking about, and all of them with colour for what the tribe knows.
 
@@ -2732,18 +2732,18 @@ button("button_highlighted", "#00073e", "#ffffff", "#e6d3ac", "#6f5838", (181, 6
 Run: `python3 tools/chronicle_art.py`
 Expected: 17 drawings, `wall.png`, `shadow.png` with its `.mcmeta`, `chosen.png` and `new.png` in `textures/gui/chronicle`, and two buttons in `textures/gui/sprites/chronicle`. Running it again changes nothing.
 
-- [ ] **Step 4: See it pass**
+- [x] **Step 4: See it pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 57 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change | Must fail |
 |---|---|
 | Rename `cord.png` to `rope.png` | `chronicle/everything_has_a_picture` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: paint the cave wall and its drawings"

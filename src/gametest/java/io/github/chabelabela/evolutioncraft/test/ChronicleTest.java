@@ -50,6 +50,15 @@ final class ChronicleTest {
         helper.succeed();
     }
 
+    static void everythingHasAPicture(GameTestHelper helper) {
+        List<String> missing = all(helper).registryKeySet().stream()
+                .map(discovery -> discovery.identifier().getPath())
+                .filter(name -> ChronicleTest.class.getResource("/assets/evolutioncraft/textures/gui/chronicle/" + name + ".png") == null)
+                .toList();
+        helper.assertValueEqual(missing, List.of(), "missing pictures");
+        helper.succeed();
+    }
+
     static void everythingHasItsOwnPlaceOnTheWall(GameTestHelper helper) {
         List<Integer> places = all(helper).stream().map(Discovery::place).sorted().toList();
         helper.assertValueEqual(places, places.stream().distinct().toList(), "places");
