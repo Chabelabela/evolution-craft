@@ -571,7 +571,7 @@ git add -A && git commit -m "feat: add the rules for discoveries, telling and th
 - Modify: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/GameTests.java`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/tribe/Tribe.java`, `Tribes.java`, `JoinedTribeEvent.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 Minecraft's own `makeMockServerPlayerInLevel` is about to be removed and gives everyone the same name, so commands couldn't tell two players apart. That's why there's a helper of our own.
 
@@ -700,12 +700,12 @@ final class TribesTest {
          }
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:tribes/*'`
 Expected: `BUILD FAILED`, with `error: package io.github.chabelabela.evolutioncraft.tribe does not exist`
 
-- [ ] **Step 3: Write the tribes**
+- [x] **Step 3: Write the tribes**
 
 A tribe is an `AttachmentHolder`, like a player or a chunk. So `knowledge`, and later `fire` and `people`, can keep their own data on it and have it saved, without `tribe` knowing about them.
 
@@ -879,12 +879,12 @@ public final class JoinedTribeEvent extends Event {
 }
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 40 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change in `Tribes` | Must fail |
 |---|---|
@@ -892,7 +892,7 @@ Expected: `All 40 required tests passed`
 | In `join`, take away `before.players.remove(player.getUUID());` | `tribes/joining_moves_a_player` |
 | Take away `isDirty()` | `tribes/tribes_are_saved`. New data always counts as changed, so the test saves once before the change |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add tribes"

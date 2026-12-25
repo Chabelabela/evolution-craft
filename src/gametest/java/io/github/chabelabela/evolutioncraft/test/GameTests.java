@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.test;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
@@ -22,7 +23,7 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
- * Every static method in {@link #CLASSES} that takes a GameTestHelper is a test, named after the class and the method.
+ * Every method in {@link #CLASSES} that takes only a GameTestHelper and isn't private is a test, named after the class and the method.
  * They only exist in development. Run them with ./gradlew runGameTestServer.
  */
 @EventBusSubscriber(modid = EvolutionCraft.ID)
@@ -39,6 +40,7 @@ final class GameTests {
             RecipesTest.class,
             RemovedFromLandTest.class,
             StartingLandTest.class,
+            TribesTest.class,
             WorldOriginTest.class);
 
     private GameTests() {
@@ -63,7 +65,8 @@ final class GameTests {
     private static void forEachTest(BiConsumer<Identifier, Consumer<GameTestHelper>> action) {
         for (Class<?> type : CLASSES) {
             Stream.of(type.getDeclaredMethods())
-                    .filter(method -> List.of(method.getParameterTypes()).equals(List.of(GameTestHelper.class)) && !method.isSynthetic())
+                    .filter(method -> List.of(method.getParameterTypes()).equals(List.of(GameTestHelper.class)))
+                    .filter(method -> !Modifier.isPrivate(method.getModifiers()) && !method.isSynthetic())
                     .forEach(method -> action.accept(name(method), helper -> run(method, helper)));
         }
     }
