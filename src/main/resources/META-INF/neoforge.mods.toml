@@ -8,6 +8,9 @@ version = "${mod_version}"
 displayName = "Evolution Craft"
 description = "A tribe grows from the first sharp stone to the stars, in a world where an earlier humanity did it all before."
 
+[[mixins]]
+config = "evolutioncraft.mixins.json"
+
 [[dependencies.evolutioncraft]]
 modId = "neoforge"
 type = "required"

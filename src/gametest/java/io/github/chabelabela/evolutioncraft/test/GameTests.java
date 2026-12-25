@@ -1,0 +1,82 @@
+package io.github.chabelabela.evolutioncraft.test;
+
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+import java.util.stream.Stream;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.FunctionGameTestInstance;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+
+/**
+ * Every static method in {@link #CLASSES} that takes a GameTestHelper is a test, named after the class and the method.
+ * They only exist in development. Run them with ./gradlew runGameTestServer.
+ */
+@EventBusSubscriber(modid = EvolutionCraft.ID)
+final class GameTests {
+    private static final List<Class<?>> CLASSES = List.of(DimensionsTest.class);
+
+    private GameTests() {
+    }
+
+    @SubscribeEvent
+    static void registerFunctions(RegisterEvent event) {
+        event.register(Registries.TEST_FUNCTION, registry -> forEachTest((name, test) -> registry.register(name, test)));
+    }
+
+    @SubscribeEvent
+    static void registerTests(RegisterGameTestsEvent event) {
+        var environment = event.registerEnvironment(EvolutionCraft.id("plain"));
+        // 16 blocks between tests, so that creatures and items from one don't end up in another
+        var data = new TestData<>(environment, Level.OVERWORLD, Identifier.withDefaultNamespace("empty"),
+                200, 1, true, Rotation.NONE, false, 1, 1, false, 16);
+        forEachTest((name, test) -> event.registerTest(name,
+                new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, name), data)));
+    }
+
+    private static void forEachTest(BiConsumer<Identifier, Consumer<GameTestHelper>> action) {
+        for (Class<?> type : CLASSES) {
+            Stream.of(type.getDeclaredMethods())
+                    .filter(method -> List.of(method.getParameterTypes()).equals(List.of(GameTestHelper.class)) && !method.isSynthetic())
+                    .forEach(method -> action.accept(name(method), helper -> run(method, helper)));
+        }
+    }
+
+    private static Identifier name(Method method) {
+        String type = method.getDeclaringClass().getSimpleName().replaceFirst("Test$", "");
+        return EvolutionCraft.id(snakeCase(type) + "/" + snakeCase(method.getName()));
+    }
+
+    private static String snakeCase(String name) {
+        return name.replaceAll("(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_").toLowerCase(Locale.ROOT);
+    }
+
+    private static void run(Method test, GameTestHelper helper) {
+        try {
+            test.setAccessible(true);
+            test.invoke(null, helper);
+        } catch (InvocationTargetException e) {
+            throw sneaky(e.getCause());
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <E extends Throwable> RuntimeException sneaky(Throwable e) throws E {
+        throw (E) e;
+    }
+}

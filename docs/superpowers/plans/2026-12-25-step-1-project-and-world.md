@@ -270,7 +270,7 @@ git commit -m "feat: add a Gradle project that builds an empty mod"
 - Create: `src/main/resources/evolutioncraft.mixins.json`, `src/main/java/io/github/chabelabela/evolutioncraft/mixin/WorldDimensionsMixin.java`
 - Modify: `src/main/resources/META-INF/neoforge.mods.toml`
 
-- [ ] **Step 1: Write the class that finds and registers the tests**
+- [x] **Step 1: Write the class that finds and registers the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/GameTests.java`:
 
@@ -359,7 +359,7 @@ final class GameTests {
 }
 ```
 
-- [ ] **Step 2: Write the first tests**
+- [x] **Step 2: Write the first tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/DimensionsTest.java`:
 
@@ -399,12 +399,12 @@ final class DimensionsTest {
 }
 ```
 
-- [ ] **Step 3: See the first one fail**
+- [x] **Step 3: See the first one fail**
 
 Run: `./gradlew runGameTestServer`
 Expected: `1 required tests failed`, namely `evolutioncraft:dimensions/every_world_type_has_only_the_overworld`. The other one still passes, because vanilla's worlds aren't experimental.
 
-- [ ] **Step 4: Replace the world types**
+- [x] **Step 4: Replace the world types**
 
 These are vanilla's files with everything but the overworld taken out:
 
@@ -445,12 +445,12 @@ PY
 }
 ```
 
-- [ ] **Step 5: See the other one fail instead**
+- [x] **Step 5: See the other one fail instead**
 
 Run: `./gradlew runGameTestServer`
 Expected: `1 required tests failed`, namely `evolutioncraft:dimensions/no_world_type_counts_as_experimental`.
 
-- [ ] **Step 6: Tell Minecraft that this is on purpose**
+- [x] **Step 6: Tell Minecraft that this is on purpose**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/mixin/WorldDimensionsMixin.java`:
 
@@ -501,12 +501,12 @@ abstract class WorldDimensionsMixin {
  [[dependencies.evolutioncraft]]
 ```
 
-- [ ] **Step 7: See both pass**
+- [x] **Step 7: See both pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 3 required tests passed`
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A && git commit -m "feat: give new worlds only the overworld"
