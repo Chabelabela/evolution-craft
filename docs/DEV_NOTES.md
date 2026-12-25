@@ -23,6 +23,8 @@ apt-get update && apt-get install -y openjdk-25-jdk-headless libegl1 libegl-mesa
 
 Java 25 is for the game. The two EGL packages are for opening its window without a screen. Installing Java 25 also makes it the default `java`; switch back with `update-alternatives --set java /usr/lib/jvm/java-21-openjdk-amd64/bin/java` (same for `javac`) if other projects need 21.
 
+The owner's cloud environment for mods has a setup script that does all of this when a new session starts, and keeps Java 21 as the default.
+
 ## Commands
 
 | Command | Does | Takes |

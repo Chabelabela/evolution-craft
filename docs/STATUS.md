@@ -12,6 +12,8 @@ Version 0.1, the Stone Age, is designed but not built. The owner approved the ou
 2. Write the plan for build step 1, "Project and world" (section 17 of the spec), with the `writing-plans` skill. Save it in `docs/superpowers/plans/`.
 3. Build step 1. `docs/DEV_NOTES.md` has build files and world rules that already work.
 
+In the first new cloud session, check that `/usr/lib/jvm/java-25-openjdk-amd64` exists. The environment's setup script should install it, but it was only added on 2026-12-25 and hasn't run in a fresh session yet. If it's missing, `docs/DEV_NOTES.md` has the command. Remove this paragraph once it's confirmed.
+
 ## Open questions for the owner
 
 - **Licence:** none chosen, so for now nobody else may copy or change the mod. Needed before the first release.
