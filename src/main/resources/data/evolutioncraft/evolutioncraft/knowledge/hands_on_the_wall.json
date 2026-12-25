@@ -1,0 +1,9 @@
+{
+  "place": 12,
+  "kind": "idea",
+  "thoughts": 10,
+  "needs": [
+    "evolutioncraft:others_like_us",
+    "evolutioncraft:kindling"
+  ]
+}

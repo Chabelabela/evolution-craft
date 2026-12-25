@@ -908,7 +908,7 @@ git add -A && git commit -m "feat: add tribes"
 - Create: 17 files in `src/main/resources/data/evolutioncraft/evolutioncraft/knowledge/`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 They also help later ages: whoever adds a discovery and forgets its words, or puts it on top of another one, gets told.
 
@@ -1015,12 +1015,12 @@ final class ChronicleTest {
              DimensionsTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:chronicle/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `Discovery`
 
-- [ ] **Step 3: Say what a discovery is**
+- [x] **Step 3: Say what a discovery is**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Discovery.java`:
 
@@ -1105,7 +1105,7 @@ public final class KnowledgeContent {
      }
 ```
 
-- [ ] **Step 4: Write the 17 files**
+- [x] **Step 4: Write the 17 files**
 
 Place 0 is the first page, 1 to 12 are the discoveries in the order of the spec, 15 to 17 the finds, and 18 the last page. 13, 14 and 19 stay empty. Run this once from the root of the repository. It isn't kept, later changes are made in the files themselves.
 
@@ -1143,7 +1143,7 @@ for name, (place, kind, thoughts, needs) in ENTRIES.items():
     (folder / f"{name}.json").write_text(json.dumps(entry, indent=2) + "\n")
 ```
 
-- [ ] **Step 5: Write the words**
+- [x] **Step 5: Write the words**
 
 Exactly those from section 2 of the spec. "Awake" and "Not the First" are only names for commands, the Chronicle doesn't show them.
 
@@ -1208,19 +1208,19 @@ Exactly those from section 2 of the spec. "Awake" and "Not the First" are only n
  }
 ```
 
-- [ ] **Step 6: See them pass**
+- [x] **Step 6: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 43 required tests passed`
 
-- [ ] **Step 7: Break it once**
+- [x] **Step 7: Break it once**
 
 | Change | Must fail |
 |---|---|
 | In `en_us.json`, `cord.hint` to `cord.hnt` | `chronicle/everything_has_its_words` |
 | In `cord.json`, place 3 to 4 | `chronicle/everything_has_its_own_place_on_the_wall` |
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the discoveries of the Stone Age and their words"

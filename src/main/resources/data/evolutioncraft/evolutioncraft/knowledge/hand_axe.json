@@ -1,0 +1,7 @@
+{
+  "place": 2,
+  "kind": "hands_on",
+  "needs": [
+    "evolutioncraft:sharp_edge"
+  ]
+}

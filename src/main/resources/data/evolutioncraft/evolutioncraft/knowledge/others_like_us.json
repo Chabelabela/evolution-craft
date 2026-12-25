@@ -1,0 +1,7 @@
+{
+  "place": 6,
+  "kind": "hands_on",
+  "needs": [
+    "evolutioncraft:carried_fire"
+  ]
+}

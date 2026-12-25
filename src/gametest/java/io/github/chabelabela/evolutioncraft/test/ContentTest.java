@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Stream;
@@ -17,11 +18,8 @@ import net.minecraft.world.level.block.Block;
 
 /** Things that are easy to forget when adding a block or an item. */
 final class ContentTest {
-    static void everythingHasAName(GameTestHelper helper) throws IOException {
-        JsonObject names;
-        try (var file = ContentTest.class.getResourceAsStream("/assets/evolutioncraft/lang/en_us.json")) {
-            names = JsonParser.parseReader(new InputStreamReader(file, StandardCharsets.UTF_8)).getAsJsonObject();
-        }
+    static void everythingHasAName(GameTestHelper helper) {
+        JsonObject names = names();
         List<String> missing = Stream.concat(
                         ours(BuiltInRegistries.BLOCK.listElements()).map(block -> block.value().getDescriptionId()),
                         ours(BuiltInRegistries.ITEM.listElements()).map(item -> item.value().getDescriptionId()))
@@ -48,6 +46,15 @@ final class ContentTest {
                 .toList();
         helper.assertValueEqual(without, List.of(), "blocks that drop nothing");
         helper.succeed();
+    }
+
+    /** Everything in en_us.json. */
+    static JsonObject names() {
+        try (var file = ContentTest.class.getResourceAsStream("/assets/evolutioncraft/lang/en_us.json")) {
+            return JsonParser.parseReader(new InputStreamReader(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private static <T> Stream<Holder.Reference<T>> ours(Stream<Holder.Reference<T>> all) {

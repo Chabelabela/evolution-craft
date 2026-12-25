@@ -1,0 +1,9 @@
+{
+  "place": 18,
+  "kind": "page",
+  "needs": [
+    "evolutioncraft:straight_stone",
+    "evolutioncraft:red_bone",
+    "evolutioncraft:hard_water"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "place": 11,
+  "kind": "hands_on",
+  "needs": [
+    "evolutioncraft:others_like_us",
+    "evolutioncraft:bound_stone"
+  ]
+}

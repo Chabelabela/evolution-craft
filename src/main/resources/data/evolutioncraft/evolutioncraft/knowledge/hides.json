@@ -1,0 +1,9 @@
+{
+  "place": 9,
+  "kind": "idea",
+  "thoughts": 6,
+  "needs": [
+    "evolutioncraft:sharp_edge",
+    "evolutioncraft:carried_fire"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "place": 8,
+  "kind": "idea",
+  "thoughts": 6,
+  "needs": [
+    "evolutioncraft:hand_axe",
+    "evolutioncraft:cord"
+  ]
+}

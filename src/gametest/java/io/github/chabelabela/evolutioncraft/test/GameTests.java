@@ -30,6 +30,7 @@ import net.neoforged.neoforge.registries.RegisterEvent;
 final class GameTests {
     private static final List<Class<?>> CLASSES = List.of(
             BanishedTest.class,
+            ChronicleTest.class,
             ContentTest.class,
             DimensionsTest.class,
             GroundTest.class,
