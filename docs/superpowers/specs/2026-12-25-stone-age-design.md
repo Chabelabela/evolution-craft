@@ -31,7 +31,7 @@ A player starts alone, learns to live in the Stone Age, gathers a tribe, finds t
 | No experience or enchanting | Experience doesn't drop. The warmth display takes the bar's place |
 | Trees, stone and ore can't be broken by hand | Tag `evolutioncraft:needs_tool` |
 
-Tested on 26.4.1 with data files only: the dimensions, the structures, the recipes and advancements, and taking creatures out of the biomes. The rest needs code and hasn't been tried yet.
+All of section 1 was built in step 1. How each rule was read in detail is at the top of `docs/superpowers/plans/2026-12-25-step-1-project-and-world.md`.
 
 **Banished:** every monster except the ocelot (a real animal that Minecraft lists as a monster), and also allay, happy ghast, mooshroom, glow squid, sniffer, strider, skeleton horse, trader llama, wandering trader, villager and the iron, snow and copper golems. Commands and spawn eggs still work.
 

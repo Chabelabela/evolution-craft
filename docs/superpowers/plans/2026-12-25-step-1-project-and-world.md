@@ -592,7 +592,7 @@ jobs:
             run/crash-reports
 ```
 
-- [ ] **Step 2: Commit, push and look at the result**
+- [x] **Step 2: Commit, push and look at the result**
 
 ```bash
 git add -A && git commit -m "ci: build and test every push"
@@ -3372,11 +3372,11 @@ git add -A && git commit -m "tools: play scenes in the real game and take pictur
 **Files:**
 - Modify: `README.md`, `docs/STATUS.md`, `docs/DEV_NOTES.md`
 
-- [ ] **Step 1: README**
+- [x] **Step 1: README**
 
 Say what the mod is, that it isn't finished, how to build it (`./gradlew build`, then `build/libs`), where the documents are, and that no licence has been chosen.
 
-- [ ] **Step 2: Developer notes**
+- [x] **Step 2: Developer notes**
 
 Take out what the project itself now shows (the build files, the example of a test, "there's no Gradle project yet") and add what this step found out:
 
@@ -3392,11 +3392,11 @@ Take out what the project itself now shows (the build files, the example of a te
 - Entity types are constants in `EntityTypes`, not `EntityType`. `Block.column` makes a shape, `BlockSoundSets` holds the sounds, `PushReaction.POPPED` was `DESTROY`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
 
-- [ ] **Step 3: Status**
+- [x] **Step 3: Status**
 
 Step 1 is done, next is the plan for step 2 (tribes with players only, discovery states and the Chronicle). Remove the paragraph about checking Java 25. Add the three open questions from the top of this plan, each with a recommendation.
 
-- [ ] **Step 4: Run everything once more, commit and push**
+- [x] **Step 4: Run everything once more, commit and push**
 
 ```bash
 ./gradlew build runGameTestServer
