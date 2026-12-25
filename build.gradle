@@ -9,6 +9,16 @@ base.archivesName = 'evolutioncraft'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+repositories {
+    mavenCentral() // for JUnit. Everything else comes from the repositories that the NeoForge plugin adds
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
 sourceSets {
     gametest {
         compileClasspath += main.output
@@ -55,4 +65,8 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }

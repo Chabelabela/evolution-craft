@@ -84,7 +84,7 @@ Java packages start with `io.github.chabelabela.evolutioncraft`, in `src/main/ja
 - Create: `src/test/java/io/github/chabelabela/evolutioncraft/knowledge/TribeKnowledgeTest.java`, `PlayerKnowledgeTest.java`, `StillNeededTest.java`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Kind.java`, `DiscoveryState.java`, `Definition.java`, `TribeKnowledge.java`, `PlayerKnowledge.java`, `StillNeeded.java`
 
-- [ ] **Step 1: Add JUnit**
+- [x] **Step 1: Add JUnit**
 
 These rules don't touch Minecraft, so they don't need the game to be tested. `./gradlew build` runs the plain tests too, and that's what GitHub calls, so the checks there need no change.
 
@@ -115,7 +115,7 @@ These rules don't touch Minecraft, so they don't need the game to be tested. `./
 +}
 ```
 
-- [ ] **Step 2: Write the tests**
+- [x] **Step 2: Write the tests**
 
 `src/test/java/io/github/chabelabela/evolutioncraft/knowledge/TribeKnowledgeTest.java`:
 
@@ -342,12 +342,12 @@ class StillNeededTest {
 }
 ```
 
-- [ ] **Step 3: See them fail**
+- [x] **Step 3: See them fail**
 
 Run: `./gradlew test`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `Kind`, `TribeKnowledge` and the others
 
-- [ ] **Step 4: Write the rules**
+- [x] **Step 4: Write the rules**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Kind.java`:
 
@@ -541,12 +541,12 @@ public record StillNeeded(int discoveries, boolean handsOnTheWall, int members, 
 }
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew test && grep -ho 'tests="[0-9]*"' build/test-results/test/*.xml`
 Expected: `BUILD SUCCESSFUL`, then 11, 2 and 6 tests
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -558,7 +558,7 @@ Expected: `BUILD SUCCESSFUL`, then 11, 2 and 6 tests
 | In `TribeKnowledge.think`, `together >= needed` to `together > needed` | `thoughtsAddUpUntilTheTribeKnows` |
 | In `StillNeeded`, `DISCOVERIES = 10` to `9` | `aNewTribeNeedsEverything` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the rules for discoveries, telling and thinking"
