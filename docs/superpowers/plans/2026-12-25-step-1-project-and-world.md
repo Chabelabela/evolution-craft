@@ -1344,7 +1344,7 @@ git add -A && git commit -m "feat: stop bare hands from breaking trees, stone an
 - Create: `src/main/resources/data/evolutioncraft/tags/worldgen/biome/starting_land.json`, `src/main/java/io/github/chabelabela/evolutioncraft/world/StartingLand.java`
 - Modify: `…/test/GameTests.java`
 
-- [ ] **Step 1: Give the test server some real land**
+- [x] **Step 1: Give the test server some real land**
 
 The test server's own world is a flat desert. This file replaces its world type and adds the dimension `evolutioncraft:wild` with normal land. It's part of the tests, so players never get it.
 
@@ -1427,7 +1427,7 @@ final class Wild {
 }
 ```
 
-- [ ] **Step 2: Write the tests**
+- [x] **Step 2: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/StartingLandTest.java`:
 
@@ -1500,12 +1500,12 @@ final class StartingLandTest {
      private GameTests() {
 ```
 
-- [ ] **Step 3: See that they don't compile yet**
+- [x] **Step 3: See that they don't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `StartingLand`
 
-- [ ] **Step 4: Write the list of lands and the search**
+- [x] **Step 4: Write the list of lands and the search**
 
 `src/main/resources/data/evolutioncraft/tags/worldgen/biome/starting_land.json`:
 
@@ -1623,12 +1623,12 @@ public final class StartingLand {
 }
 ```
 
-- [ ] **Step 5: See all pass**
+- [x] **Step 5: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 20 required tests passed`
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: start new worlds in a clearing in livable land"

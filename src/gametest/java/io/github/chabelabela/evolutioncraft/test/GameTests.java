@@ -33,7 +33,8 @@ final class GameTests {
             NeedsToolTest.class,
             NoExperienceTest.class,
             RecipesTest.class,
-            RemovedFromLandTest.class);
+            RemovedFromLandTest.class,
+            StartingLandTest.class);
 
     private GameTests() {
     }
