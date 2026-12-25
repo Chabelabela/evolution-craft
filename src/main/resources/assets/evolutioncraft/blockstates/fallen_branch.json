@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/fallen_branch"
+      },
+      {
+        "model": "evolutioncraft:block/fallen_branch",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/fallen_branch",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/fallen_branch",
+        "y": 270
+      }
+    ]
+  }
+}

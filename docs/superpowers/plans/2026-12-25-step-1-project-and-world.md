@@ -1644,7 +1644,7 @@ git add -A && git commit -m "feat: start new worlds in a clearing in livable lan
 - Create: four files in `src/main/resources/data/evolutioncraft/loot_table/blocks/`
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/EvolutionCraft.java`, `…/test/GameTests.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/LyingBlockTest.java`:
 
@@ -1787,12 +1787,12 @@ final class ContentTest {
              NoExperienceTest.class,
 ```
 
-- [ ] **Step 2: See that they don't compile yet**
+- [x] **Step 2: See that they don't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `WorldContent`
 
-- [ ] **Step 3: Write the block and register the four things**
+- [x] **Step 3: Write the block and register the four things**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/world/LyingBlock.java`:
 
@@ -1966,12 +1966,12 @@ The creative page needs its registry, so the main class grows:
  }
 ```
 
-- [ ] **Step 4: See what's missing**
+- [x] **Step 4: See what's missing**
 
 Run: `./gradlew runGameTestServer`
 Expected: `6 required tests failed`: picking up, dropping and falling give nothing without loot, and names, models and drops are missing.
 
-- [ ] **Step 5: Say what they give**
+- [x] **Step 5: Say what they give**
 
 `src/main/resources/data/evolutioncraft/loot_table/blocks/loose_stone.json`:
 
@@ -2043,7 +2043,7 @@ Expected: `6 required tests failed`: picking up, dropping and falling give nothi
 }
 ```
 
-- [ ] **Step 6: Name them**
+- [x] **Step 6: Name them**
 
 `src/main/resources/assets/evolutioncraft/lang/en_us.json`:
 
@@ -2059,7 +2059,7 @@ Expected: `6 required tests failed`: picking up, dropping and falling give nothi
 }
 ```
 
-- [ ] **Step 7: Draw them**
+- [x] **Step 7: Draw them**
 
 `tools/art.py`:
 
@@ -2234,12 +2234,12 @@ drawing("red_ochre", {"o": "#492319", "d": "#7f3e2c", "m": "#a8502f", "l": "#bf6
 Run: `python3 tools/art.py && find src/main/resources/assets -type f | wc -l`
 Expected: `19`
 
-- [ ] **Step 8: See all pass**
+- [x] **Step 8: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 26 required tests passed`
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add loose stones, flint, fallen branches and red ochre"

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/loose_stone"
+      },
+      {
+        "model": "evolutioncraft:block/loose_stone",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/loose_stone",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/loose_stone",
+        "y": 270
+      }
+    ]
+  }
+}

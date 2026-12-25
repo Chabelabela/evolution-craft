@@ -1,13 +1,42 @@
 package io.github.chabelabela.evolutioncraft;
 
+import io.github.chabelabela.evolutioncraft.world.WorldContent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(EvolutionCraft.ID)
 public final class EvolutionCraft {
     public static final String ID = "evolutioncraft";
 
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+
+    static {
+        TABS.register("everything", EvolutionCraft::tabWithEverything);
+    }
+
+    public EvolutionCraft(IEventBus modBus) {
+        WorldContent.register(modBus);
+        TABS.register(modBus);
+    }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ID, path);
+    }
+
+    /** The mod's page in the creative menu. It finds all our items by itself, so new ones don't have to be added here. */
+    private static CreativeModeTab tabWithEverything() {
+        return CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.evolutioncraft"))
+                .icon(WorldContent.LOOSE_STONE_ITEM::toStack)
+                .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream()
+                        .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ID))
+                        .forEach(output::accept))
+                .build();
     }
 }

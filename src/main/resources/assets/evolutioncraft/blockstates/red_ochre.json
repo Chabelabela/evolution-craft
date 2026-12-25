@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/red_ochre"
+      },
+      {
+        "model": "evolutioncraft:block/red_ochre",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/red_ochre",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/red_ochre",
+        "y": 270
+      }
+    ]
+  }
+}

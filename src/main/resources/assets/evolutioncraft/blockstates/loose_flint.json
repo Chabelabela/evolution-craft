@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/loose_flint"
+      },
+      {
+        "model": "evolutioncraft:block/loose_flint",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/loose_flint",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/loose_flint",
+        "y": 270
+      }
+    ]
+  }
+}

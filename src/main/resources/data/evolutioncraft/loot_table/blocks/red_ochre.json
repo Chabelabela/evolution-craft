@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{"type": "minecraft:item", "name": "evolutioncraft:red_ochre"}],
+      "condition": {"type": "minecraft:survives_explosion"}
+    }
+  ],
+  "random_sequence": "evolutioncraft:blocks/red_ochre"
+}

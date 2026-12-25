@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Makes the mod's textures and models. Textures are 16 by 16 pixels, in Minecraft's own colours. Needs Pillow.
+
+Usage: python3 tools/art.py      (writes into src/main/resources, and the results are committed)
+"""
+import json
+import random
+from pathlib import Path
+
+from PIL import Image
+
+ASSETS = Path(__file__).resolve().parent.parent / "src/main/resources/assets/evolutioncraft"
+
+STONE = ["#686868", "#747474", "#7f7f7f", "#8f8f8f"]
+FLINT = ["#222020", "#2e2d2d", "#3d3c3c", "#565656"]
+BARK = ["#4c3d26", "#5f4a2b", "#745a36", "#917142"]
+OCHRE = ["#7f3e2c", "#8e4631", "#a8502f", "#bf6721"]
+
+
+# Textures
+
+def rgba(colour):
+    return tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+
+
+def grain(name, palette, seed, stretch=1):
+    """A block surface that tiles: random patches of colour. Stretch makes them longer sideways, 0 gives fine grains."""
+    dice = random.Random(seed)
+    raw = [[dice.random() for _ in range(16)] for _ in range(16)]
+    near = [(dx, dy) for dx in range(-stretch, stretch + 1) for dy in (0, 1)]
+    smooth = [[sum(raw[(y + dy) % 16][(x + dx) % 16] for dx, dy in near) for x in range(16)] for y in range(16)]
+    ranked = sorted(value for row in smooth for value in row)
+    image = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            share = ranked.index(smooth[y][x]) / 256
+            image.putpixel((x, y), rgba(palette[int(share * len(palette))]))
+    save_texture(f"block/{name}", image)
+
+
+def drawing(name, colours, rows):
+    """An item: one letter per pixel, and a dot for nothing."""
+    image = Image.new("RGBA", (16, 16))
+    for y, row in enumerate(rows.split()):
+        for x, letter in enumerate(row):
+            if letter != ".":
+                image.putpixel((x, y), rgba(colours[letter]))
+    save_texture(f"item/{name}", image)
+    save_json(f"models/item/{name}", {"parent": "minecraft:item/generated", "textures": {"layer0": f"evolutioncraft:item/{name}"}})
+    save_json(f"items/{name}", {"model": {"type": "minecraft:model", "model": f"evolutioncraft:item/{name}"}})
+
+
+# Models
+
+def box(start, end, turn=None):
+    """A box from one corner to the other, in pixels. Turn is an angle around the upright line through a point."""
+    (x1, y1, z1), (x2, y2, z2) = start, end
+    faces = {
+        "up": {"uv": [x1, z1, x2, z2], "texture": "#all"},
+        "down": {"uv": [x1, 16 - z2, x2, 16 - z1], "texture": "#all"},
+        "north": {"uv": [16 - x2, 16 - y2, 16 - x1, 16 - y1], "texture": "#all"},
+        "south": {"uv": [x1, 16 - y2, x2, 16 - y1], "texture": "#all"},
+        "west": {"uv": [z1, 16 - y2, z2, 16 - y1], "texture": "#all"},
+        "east": {"uv": [16 - z2, 16 - y2, 16 - z1, 16 - y1], "texture": "#all"},
+    }
+    if y1 == 0:
+        faces["down"]["cullface"] = "down"
+    element = {"from": list(start), "to": list(end), "faces": faces}
+    if turn:
+        element["rotation"] = {"origin": turn[0], "axis": "y", "angle": turn[1]}
+    return element
+
+
+def block(name, boxes=None):
+    """A block that lies in one of four directions. Without boxes it's a full cube."""
+    texture = f"evolutioncraft:block/{name}"
+    if boxes:
+        model = {"textures": {"all": texture, "particle": texture}, "elements": boxes}
+    else:
+        model = {"parent": "minecraft:block/cube_all", "textures": {"all": texture}}
+    save_json(f"models/block/{name}", model)
+    save_json(f"blockstates/{name}", {"variants": {"": [{"model": texture}] + [{"model": texture, "y": y} for y in (90, 180, 270)]}})
+
+
+# Files
+
+def save_texture(name, image):
+    path = ASSETS / f"textures/{name}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path, optimize=True)
+
+
+def save_json(name, content):
+    path = ASSETS / f"{name}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(content, indent=2) + "\n")
+
+
+grain("loose_stone", STONE, seed=1)
+block("loose_stone", [
+    box((5, 0, 5), (11, 2, 11)),
+    box((6, 2, 6), (10, 3, 10)),
+    box((4, 0, 6), (5, 1, 10)),
+    box((11, 0, 6), (12, 1, 9)),
+    box((6, 0, 11), (10, 1, 12)),
+])
+grain("loose_flint", FLINT, seed=2)
+block("loose_flint", [
+    box((6, 0, 5), (9, 1, 11)),
+    box((6.5, 1, 6), (8.5, 1.75, 9.5)),
+    box((9, 0, 6), (10.5, 0.75, 9)),
+    box((4.5, 0, 9), (6, 0.5, 10.5)),
+])
+grain("fallen_branch", BARK, seed=3, stretch=2)
+block("fallen_branch", [
+    box((2, 0, 7), (14, 1.5, 8.5)),
+    box((6, 0, 8), (7, 1, 12.5), turn=([6.5, 0, 8], -22.5)),
+    box((9.5, 0, 4), (10.5, 1, 7.5), turn=([10, 0, 7.5], -22.5)),
+    box((12, 1, 7.25), (15, 2, 8.25)),
+])
+grain("red_ochre", OCHRE, seed=4)
+block("red_ochre", [
+    box((5, 0, 5), (9, 2, 9)),
+    box((6, 2, 6), (8, 3, 8)),
+    box((9, 0, 7), (11.5, 1.5, 10)),
+    box((4, 0, 10), (6, 1, 12)),
+    box((10, 0, 4), (11, 1, 5)),
+])
+
+drawing("loose_stone", {"o": "#3d3d3d", "d": "#616161", "m": "#7f7f7f", "l": "#a6a6a6", "h": "#c0c0c0"}, """
+................
+................
+................
+......oooo......
+....oollmmoo....
+...olhhlmmmmo...
+..olhhllmmmmdo..
+..olhllmmmmmddo.
+.olllmmmmmdmddo.
+.ommmmmdmmmdddo.
+.omdmmmmmmddddo.
+..ommmmmddddoo..
+...ooddddddo....
+.....oooooo.....
+................
+................
+""")
+drawing("red_ochre", {"o": "#492319", "d": "#7f3e2c", "m": "#a8502f", "l": "#bf6721", "h": "#d97b30"}, """
+................
+................
+................
+.....oooo.......
+....ohllmoo.....
+...ohllmmmmo....
+..ohllmmmmmdo...
+..ollmmmdmmdo...
+..olmmmmmmddoo..
+..omdmmmmdddolo.
+...ommmdddooomdo
+...oodddddoomddo
+..olmoooooo.oooo
+..ommdo.........
+...ooo..........
+................
+""")

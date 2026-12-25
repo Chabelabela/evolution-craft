@@ -1,0 +1,56 @@
+package io.github.chabelabela.evolutioncraft.test;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+
+/** Things that are easy to forget when adding a block or an item. */
+final class ContentTest {
+    static void everythingHasAName(GameTestHelper helper) throws IOException {
+        JsonObject names;
+        try (var file = ContentTest.class.getResourceAsStream("/assets/evolutioncraft/lang/en_us.json")) {
+            names = JsonParser.parseReader(new InputStreamReader(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        }
+        List<String> missing = Stream.concat(
+                        ours(BuiltInRegistries.BLOCK.listElements()).map(block -> block.value().getDescriptionId()),
+                        ours(BuiltInRegistries.ITEM.listElements()).map(item -> item.value().getDescriptionId()))
+                .filter(key -> !names.has(key))
+                .toList();
+        helper.assertValueEqual(missing, List.of(), "names missing in en_us.json");
+        helper.succeed();
+    }
+
+    static void everythingHasAModel(GameTestHelper helper) {
+        List<String> missing = Stream.concat(
+                        ours(BuiltInRegistries.BLOCK.listElements()).map(block -> "blockstates/" + block.key().identifier().getPath()),
+                        ours(BuiltInRegistries.ITEM.listElements()).map(item -> "items/" + item.key().identifier().getPath()))
+                .filter(file -> ContentTest.class.getResource("/assets/evolutioncraft/" + file + ".json") == null)
+                .toList();
+        helper.assertValueEqual(missing, List.of(), "missing model files");
+        helper.succeed();
+    }
+
+    static void everyBlockDropsSomething(GameTestHelper helper) {
+        List<Block> without = ours(BuiltInRegistries.BLOCK.listElements())
+                .map(Holder.Reference::value)
+                .filter(block -> Block.getDrops(block.defaultBlockState(), helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, ItemStack.EMPTY).isEmpty())
+                .toList();
+        helper.assertValueEqual(without, List.of(), "blocks that drop nothing");
+        helper.succeed();
+    }
+
+    private static <T> Stream<Holder.Reference<T>> ours(Stream<Holder.Reference<T>> all) {
+        return all.filter(entry -> entry.key().identifier().getNamespace().equals(EvolutionCraft.ID));
+    }
+}
