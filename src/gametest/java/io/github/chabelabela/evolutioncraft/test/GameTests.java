@@ -31,6 +31,7 @@ final class GameTests {
     private static final List<Class<?>> CLASSES = List.of(
             BanishedTest.class,
             ChronicleTest.class,
+            CommandsTest.class,
             ContentTest.class,
             DimensionsTest.class,
             GroundTest.class,

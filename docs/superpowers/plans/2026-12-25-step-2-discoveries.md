@@ -1979,7 +1979,7 @@ git add -A && git commit -m "feat: notice eating cooked meat and picking up red 
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/KnowledgeCommands.java`, `src/main/java/io/github/chabelabela/evolutioncraft/tribe/TribeCommands.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/CommandsTest.java`:
 
@@ -2084,12 +2084,12 @@ final class CommandsTest {
              DimensionsTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:commands/*'`
 Expected: `3 required tests failed`. `they_are_only_for_operators` passes already, because nobody can use a command that doesn't exist. Step 5 proves that one.
 
-- [ ] **Step 3: Write the commands**
+- [x] **Step 3: Write the commands**
 
 Both classes start with `/evolutioncraft`, and Minecraft puts them together. So each part of the mod can bring its own commands.
 
@@ -2292,18 +2292,18 @@ final class KnowledgeCommands {
    "knowledge.evolutioncraft.awake.page": "I am awake. It is cold. There is no one.",
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 56 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change | Must fail |
 |---|---|
 | Take away `.requires(…)` in both classes. Doing it in one may change nothing, because Minecraft keeps the rule of whichever class comes first. That's also why both need it | `commands/they_are_only_for_operators` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add commands to try out discoveries and tribes"
