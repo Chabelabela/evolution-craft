@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Evolution Craft",
+    "min_format": 104,
+    "max_format": [129, 0]
+  },
+  "filter": {
+    "block": [
+      {"namespace": "^minecraft$", "path": "^recipe/.*"},
+      {"namespace": "^minecraft$", "path": "^advancement/.*"}
+    ]
+  }
+}

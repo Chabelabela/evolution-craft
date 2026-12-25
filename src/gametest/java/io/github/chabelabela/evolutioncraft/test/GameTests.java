@@ -27,7 +27,10 @@ import net.neoforged.neoforge.registries.RegisterEvent;
  */
 @EventBusSubscriber(modid = EvolutionCraft.ID)
 final class GameTests {
-    private static final List<Class<?>> CLASSES = List.of(DimensionsTest.class);
+    private static final List<Class<?>> CLASSES = List.of(
+            DimensionsTest.class,
+            RecipesTest.class,
+            RemovedFromLandTest.class);
 
     private GameTests() {
     }

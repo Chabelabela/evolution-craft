@@ -15,7 +15,7 @@ config = "evolutioncraft.mixins.json"
 modId = "neoforge"
 type = "required"
 versionRange = "[${neoforge_version},)"
-ordering = "NONE"
+ordering = "AFTER" # so that the filter in pack.mcmeta also covers NeoForge's own copies of vanilla files
 side = "BOTH"
 
 [[dependencies.evolutioncraft]]

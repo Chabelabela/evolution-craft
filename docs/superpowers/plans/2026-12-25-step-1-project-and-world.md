@@ -590,7 +590,7 @@ Expected after some minutes: `"status":"completed"` and `"conclusion":"success"`
 - Create: `src/main/resources/data/evolutioncraft/neoforge/biome_modifier/no_dungeons.json`, `src/main/resources/pack.mcmeta`
 - Modify: `…/test/GameTests.java`, `src/main/resources/META-INF/neoforge.mods.toml`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/RemovedFromLandTest.java`:
 
@@ -667,12 +667,12 @@ final class RecipesTest {
      private GameTests() {
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer`
 Expected: `3 required tests failed`: both in `removed_from_land` and `evolutioncraft:recipes/no_vanilla_recipes_or_advancements`.
 
-- [ ] **Step 3: Empty the 52 lists that say where structures appear**
+- [x] **Step 3: Empty the 52 lists that say where structures appear**
 
 ```bash
 from=build/mcsrc/data/minecraft/tags/worldgen/biome/has_structure
@@ -684,7 +684,7 @@ ls $to | wc -l
 
 Expected: `52`
 
-- [ ] **Step 4: Remove dungeons, desert wells and silverfish stone**
+- [x] **Step 4: Remove dungeons, desert wells and silverfish stone**
 
 `src/main/resources/data/evolutioncraft/neoforge/biome_modifier/no_dungeons.json`:
 
@@ -696,7 +696,7 @@ Expected: `52`
 }
 ```
 
-- [ ] **Step 5: Filter out vanilla's recipes and advancements**
+- [x] **Step 5: Filter out vanilla's recipes and advancements**
 
 `src/main/resources/pack.mcmeta`:
 
@@ -716,12 +716,12 @@ Expected: `52`
 }
 ```
 
-- [ ] **Step 6: See what's left**
+- [x] **Step 6: See what's left**
 
 Run: `./gradlew runGameTestServer`
 Expected: `1 required tests failed`: the recipes. NeoForge brings its own copies of some vanilla files, and the filter only covers packs that load before ours.
 
-- [ ] **Step 7: Load after NeoForge**
+- [x] **Step 7: Load after NeoForge**
 
 `src/main/resources/META-INF/neoforge.mods.toml`:
 
@@ -735,12 +735,12 @@ Expected: `1 required tests failed`: the recipes. NeoForge brings its own copies
  
 ```
 
-- [ ] **Step 8: See all pass**
+- [x] **Step 8: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 6 required tests passed`
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: remove vanilla structures, dungeons, recipes and advancements"
