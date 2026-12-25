@@ -71,7 +71,7 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
 - `assertEntityNotPresent` without a position only looks inside that area, so it passes when the creature is next to it. `assertEntitiesPresent(type, pos, 0, distance)` looks around a place.
 - A test that has only failed to compile hasn't proved anything. Take its rule away once, see it fail, and put the rule back. In step 1 this uncovered three checks that looked at nothing, and two rules without any test.
-- The same seed gives the same land and caves, but slightly different trees each time, in plain Minecraft too. Don't expect exact places or numbers.
+- The same seed gives the same land and caves, but slightly different trees each time, in plain Minecraft too. The start of a new world is a clearing, so it moves with them. Don't expect exact places or numbers.
 
 ## What to use in 26.4
 
