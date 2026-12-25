@@ -133,6 +133,12 @@ All of these are in the source of this version. Many guides still show older nam
 
 **Wolves** spawn only in forest, grove, old growth pine and spruce taiga, savanna plateau, snowy taiga, sparse jungle, taiga and wooded badlands.
 
+## Traps
+
+- **The game sometimes hangs while starting** (once in about 25 starts here). The last line in the log is `Backend library: LWJGL ...`, and `jstack` gets no answer. It's a deadlock inside Minecraft's own start-up, not our code: LWJGL looks up a library (`SharedLibraryUtil.getLibraryPath`) while the online-services thread loads Java's `libextnet.so`, and each holds a lock the other needs. End it with `kill -9` and start again. `tools/screenshot.sh` does that by itself.
+- **`Couldn't find matching GLX visual`:** on a virtual display the game needs `SDL_VIDEO_FORCE_EGL=1`, which `tools/screenshot.sh` sets. Minecraft 26.4 opens its window with SDL, not GLFW.
+- **`Failed to create backend Vulkan` and `Failed to open OpenAL device`** in the log are normal on a machine without a graphics card or sound. The game carries on with OpenGL and without sound.
+
 ## Other mods
 
 On 2026-12-25, for NeoForge 26.4.1:
