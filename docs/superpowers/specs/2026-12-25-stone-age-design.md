@@ -1,6 +1,6 @@
 # Stone Age (version 0.1): design
 
-The owner approved the outline on 2026-12-25. This detailed version is waiting for review.
+Approved by the owner on 2026-12-25.
 The story, the rules for every feature and the decisions behind this are in `docs/GAME_DESIGN.md`.
 
 ## Goal
@@ -351,7 +351,7 @@ These rules are plain Java without Minecraft classes, so they can be tested on t
 
 ### Content as data
 
-Later ages should mostly add files, not code. Discoveries (`knowledge`) and stone shapes (`knapping_shape`) are datapack registries. What each block turns into at each stage is a data map (`weathering`). Texts are in the language file under `knowledge.evolutioncraft.<id>.title`, `.hint`, `.idea` and `.page`.
+Later ages should mostly add files, not code. Discoveries (`knowledge`) and stone shapes (`knapping_shape`) are datapack registries. So are the kinds of old ruins (`old_ruin`: size, damage, where they appear, what can be found in them), because the owner wants to expand those most. What each block turns into at each stage is a data map (`weathering`). Texts are in the language file under `knowledge.evolutioncraft.<id>.title`, `.hint`, `.idea` and `.page`.
 
 ### Where things are saved
 

@@ -66,6 +66,10 @@ Players choose whether they share a tribe.
 - Places it leaves fall apart, get overgrown and end up buried. In later ages they can be dug up.
 - When a tribe ends an age, generations pass. Everything it left behind becomes a ruin at once. Other tribes' places aren't touched.
 
+### Ruins of the last humanity
+
+The part the owner most wants to expand after the first version. Version 0.1 has one kind of ruin with three strange finds. What to add after that is still open, so talk it through with the owner before designing it.
+
 ### Death
 
 You carry on as someone else in your tribe. Your body stays where it fell, with your things. Discoveries you hadn't told the tribe die with you; what the tribe knows is safe.
@@ -104,4 +108,6 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-25 | Lived-in places never decay | Accepted | Nobody should lose a base they still use |
 | 2026-12-25 | The mod changes the whole game and needs its own profile; early worlds may not carry over | Accepted | Say so clearly wherever the mod is offered |
 | 2026-12-25 | Textures and models are made with code for now | Accepted | An artist can replace them later |
+| 2026-12-25 | The Stone Age spec is approved | Owner | Build it in the order of its section 17 |
+| 2026-12-25 | After the first version, the ruins of the last humanity are what gets expanded most | Owner | Version 0.1 keeps its one kind of ruin. What to add is still open |
 | 2026-12-25 | No other mod is required | Default | Less can break on a beta loader. Revisit if a library saves real work |
