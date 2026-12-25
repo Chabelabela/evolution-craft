@@ -82,10 +82,9 @@ final class BanishedTest {
         BlockPos pos = new BlockPos(1, 1, 1);
         Pig pig = helper.spawn(EntityTypes.PIG, pos, EntitySpawnReason.COMMAND);
         helper.spawn(EntityTypes.LIGHTNING_BOLT, pos, EntitySpawnReason.TRIGGERED);
-        helper.runAfterDelay(3, () -> {
+        helper.succeedWhen(() -> {
             helper.assertTrue(pig.isAlive(), "The pig turned into something else");
-            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "The lightning missed the pig");
-            helper.succeed();
+            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "The lightning hasn't struck the pig");
         });
     }
 

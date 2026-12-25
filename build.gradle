@@ -34,8 +34,8 @@ neoForge {
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'evolutioncraft'
-            if (project.hasProperty('tests')) { // -Ptests='evolutioncraft:banished/*' runs only these
-                programArguments.addAll '--tests', project.property('tests')
+            if (project.hasProperty('tests')) { // -Ptests='evolutioncraft:banished/*' runs only these, and -Prepeat=20 each 20 times
+                programArguments.addAll '--tests', project.property('tests'), '--repeatCount', project.findProperty('repeat') ?: '1'
             }
         }
     }

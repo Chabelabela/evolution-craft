@@ -45,8 +45,9 @@ final class GameTests {
     @SubscribeEvent
     static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(EvolutionCraft.id("plain"));
+        // Every test gets an empty area of 5 by 5 by 5 blocks. Outside of it the world may stand still.
         // 16 blocks between tests, so that creatures and items from one don't end up in another
-        var data = new TestData<>(environment, Level.OVERWORLD, Identifier.withDefaultNamespace("empty"),
+        var data = new TestData<>(environment, Level.OVERWORLD, EvolutionCraft.id("empty"),
                 200, 1, true, Rotation.NONE, false, 1, 1, false, 16);
         forEachTest((name, test) -> event.registerTest(name,
                 new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, name), data)));
