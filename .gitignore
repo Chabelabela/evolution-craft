@@ -1,0 +1,18 @@
+# Gradle and the running game
+.gradle/
+build/
+run/
+
+# Editors
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/
+
+# Python and the system
+__pycache__/
+.DS_Store

@@ -1,0 +1,52 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+group = 'io.github.chabelabela'
+version = mod_version
+base.archivesName = 'evolutioncraft'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets {
+    gametest {
+        compileClasspath += main.output
+        runtimeClasspath += main.output
+    }
+}
+
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    mods {
+        evolutioncraft {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+
+    runs {
+        client {
+            client()
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'evolutioncraft'
+            if (project.hasProperty('tests')) { // -Ptests='evolutioncraft:banished/*' runs only these
+                programArguments.addAll '--tests', project.property('tests')
+            }
+        }
+    }
+}
+
+processResources {
+    def values = [mod_version: mod_version, neoforge_version: neoforge_version, minecraft_version: minecraft_version]
+    inputs.properties values
+    filesMatching('META-INF/neoforge.mods.toml') { expand values }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

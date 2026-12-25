@@ -70,7 +70,7 @@ Java packages start with `io.github.chabelabela.evolutioncraft`, in `src/main/ja
 - Create: `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`, `gradle/wrapper/gradle-wrapper.properties` (made by Gradle)
 - Create: `src/main/resources/META-INF/neoforge.mods.toml`, `src/main/java/io/github/chabelabela/evolutioncraft/EvolutionCraft.java`
 
-- [ ] **Step 1: Write the build files**
+- [x] **Step 1: Write the build files**
 
 `settings.gradle`:
 
@@ -182,7 +182,7 @@ gradlew text eol=lf
 *.png binary
 ```
 
-- [ ] **Step 2: Make the Gradle wrapper**
+- [x] **Step 2: Make the Gradle wrapper**
 
 ```bash
 sha=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
@@ -193,7 +193,7 @@ sha256sum gradle/wrapper/gradle-wrapper.jar
 
 The second call replaces the small jar from the installed Gradle with the one from 9.9.4. Expected checksum, as published by Gradle: `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8`.
 
-- [ ] **Step 3: Write the mod**
+- [x] **Step 3: Write the mod**
 
 `src/main/resources/META-INF/neoforge.mods.toml`:
 
@@ -241,12 +241,12 @@ public final class EvolutionCraft {
 }
 ```
 
-- [ ] **Step 4: Build it**
+- [x] **Step 4: Build it**
 
 Run: `./gradlew build && unzip -l build/libs/*.jar`
 Expected: `BUILD SUCCESSFUL` (the first time takes about 3 minutes, because it prepares the game), and `evolutioncraft-0.1.0-dev.jar` with `META-INF/neoforge.mods.toml` and `EvolutionCraft.class`.
 
-- [ ] **Step 5: Unpack the game's source, for looking things up and for the next tasks**
+- [x] **Step 5: Unpack the game's source, for looking things up and for the next tasks**
 
 ```bash
 unzip -qo build/moddev/artifacts/minecraft-patched-26.4.1.5-beta-sources.jar -d build/mcsrc
@@ -255,7 +255,7 @@ unzip -qo ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-b
 
 Expected: `build/mcsrc/net/minecraft` and `build/mcsrc/data/minecraft` exist.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git update-index --chmod=+x gradlew
