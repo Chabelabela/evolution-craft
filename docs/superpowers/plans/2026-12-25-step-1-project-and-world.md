@@ -1048,7 +1048,7 @@ git add -A && git commit -m "feat: keep monsters, villagers and fantasy creature
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/world/NoExperience.java`, `…/mixin/MultiPlayerGameModeMixin.java`
 - Modify: `…/test/GameTests.java`, `src/main/resources/evolutioncraft.mixins.json`
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/NoExperienceTest.java`:
 
@@ -1084,12 +1084,12 @@ final class NoExperienceTest {
              RemovedFromLandTest.class);
 ```
 
-- [ ] **Step 2: See it fail**
+- [x] **Step 2: See it fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:no_experience/*'`
 Expected: `1 required tests failed`
 
-- [ ] **Step 3: Stop the orbs**
+- [x] **Step 3: Stop the orbs**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/world/NoExperience.java`:
 
@@ -1117,12 +1117,12 @@ public final class NoExperience {
 }
 ```
 
-- [ ] **Step 4: See it pass**
+- [x] **Step 4: See it pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 13 required tests passed`
 
-- [ ] **Step 5: Hide the bar and the level number**
+- [x] **Step 5: Hide the bar and the level number**
 
 Tests in the game can't see the screen. Task 13 checks this with a picture.
 
@@ -1160,7 +1160,7 @@ abstract class MultiPlayerGameModeMixin {
      "defaultRequire": 1
 ```
 
-- [ ] **Step 6: See that it still builds, then commit**
+- [x] **Step 6: See that it still builds, then commit**
 
 ```bash
 ./gradlew build && git add -A && git commit -m "feat: remove experience"

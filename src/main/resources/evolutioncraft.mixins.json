@@ -6,6 +6,9 @@
     "EntityTypeMixin",
     "WorldDimensionsMixin"
   ],
+  "client": [
+    "MultiPlayerGameModeMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
