@@ -2886,7 +2886,7 @@ git add -A && git commit -m "feat: put the dark line under all land"
 - Create: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/WorldOriginTest.java`, `src/main/java/io/github/chabelabela/evolutioncraft/world/WorldOrigin.java`
 - Modify: `…/test/GameTests.java`, `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 The test server makes a new world each time, so that world has to be signed. Task 13 checks the warning itself in the real game.
 
@@ -2919,12 +2919,12 @@ final class WorldOriginTest {
      private GameTests() {
 ```
 
-- [ ] **Step 2: See that it doesn't compile yet**
+- [x] **Step 2: See that it doesn't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `WorldOrigin`
 
-- [ ] **Step 3: Sign new worlds and warn in others**
+- [x] **Step 3: Sign new worlds and warn in others**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/world/WorldOrigin.java`:
 
@@ -3001,12 +3001,12 @@ public final class WorldOrigin extends SavedData {
  }
 ```
 
-- [ ] **Step 4: See all pass**
+- [x] **Step 4: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 31 required tests passed`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -m "feat: warn in worlds that were made without the mod"

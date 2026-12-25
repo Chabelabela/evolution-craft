@@ -6,5 +6,6 @@
   "block.evolutioncraft.loose_stone": "Loose Stone",
   "block.evolutioncraft.red_ochre": "Red Ochre",
   "item.evolutioncraft.loose_stone": "Loose Stone",
-  "item.evolutioncraft.red_ochre": "Red Ochre"
+  "item.evolutioncraft.red_ochre": "Red Ochre",
+  "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod."
 }
