@@ -1,0 +1,107 @@
+# Evolution Craft: game design
+
+The design of the whole game. Each version has its own detailed spec in `docs/superpowers/specs/`.
+
+## The game in short
+
+You start as what looks like one of the first humans, alone and with nothing. You gather a tribe and lead it from the first sharp stone to the stars. There are no monsters and no magic: what can kill you is cold, hunger, animals and, later, other tribes.
+
+Along the way you find things nobody in your tribe could have made. Slowly you realise that you aren't the first humanity. You're what's left of the last one.
+
+The starting point is Vintage Story: crafting with your hands and a slow climb through real technology. Evolution Craft has to go further (Vintage Story is expected to stop around early steam power) and avoid a weakness its players describe, that the ages after bronze add little that's new.
+
+## Rules for every feature
+
+1. **Each age changes how you live.** A better number on a tool isn't an age.
+2. **Each age creates the need for the next.** Fire draws people, people need food, food needs farms.
+3. **First by hand, then handed over.** You do a thing yourself until you've mastered it. After that your tribe, and later your machines, can do it for you.
+4. **The world remembers.** What you leave behind stays in the world and decays.
+5. **There's always a hint.** The Chronicle never leaves a player without something to try next.
+6. **Real, not fantasy.** If it couldn't exist in our world, it isn't in the game. The last age may speculate, but it has to be plausible.
+7. **Players work it out themselves.** The story shows clues. It doesn't explain what a player can conclude alone.
+
+## Story
+
+**What players believe at first:** this is human evolution from the very beginning.
+
+**What's true:** an earlier humanity got at least as far as we have, and collapsed. The tribes are its descendants, thrown back to the Stone Age. That's why everyone looks like a modern human from the first day.
+
+**How it comes out:** each age lets the tribe understand one more clue (see the table of ages). The clues are what a civilisation would really leave behind: concrete, rust, glass, a thin layer of soot in the ground, ore that's already been mined, and things on the Moon, where nothing weathers.
+
+**The voice:** the tribe itself writes the Chronicle. In the Stone Age it has few words and describes what it sees, so the player often recognises something long before the tribe does: a stone with "one face, flat like still water" is concrete. Over the ages the writing turns into records, letters, science and logs. Old finds get new pages once the tribe can understand them.
+
+**The ending:** in the last age you learn why the last humanity fell, and your tribe faces the same choice. It repeats the mistake or breaks the cycle.
+
+**Still open:** what exactly caused the fall. It has to fit every clue already placed: the soot, the empty ore seams, the repeating signal and the archive on the Moon.
+
+## Systems that run through every age
+
+### Learning
+
+1. You do or see something in the world, and that makes a **discovery** possible.
+2. Simple discoveries you understand at once, with your own hands.
+3. Bigger ones start as an idea. You tell the tribe at the evening fire and choose which idea it thinks about next. Thinking takes some evenings, and fewer when more people are there, fed and warm.
+4. When the tribe knows enough, it can end the age.
+
+Step 3 is the part that plays like a research tree. It grows with the ages: the evening fire, then elders and apprentices, scholars, universities and laboratories.
+
+### The Chronicle
+
+The in-game book: the story so far, what the tribe knows, hints about what's close, and what's needed for the next age. It looks like its age, from a painted cave wall through clay tablets, scrolls and printed books to a screen.
+
+### Tribes and players
+
+Players choose whether they share a tribe.
+
+- Everyone starts as the founder of their own tribe, or asks to join one that exists.
+- You can change your mind later, at a tribe's home fire. A player of that tribe has to accept you.
+- Each tribe has its own people, home, knowledge and age. Tribes in one world can be in different ages.
+- When tribes merge, they pool what they know.
+- You can use things another tribe made. You can't make them until your own tribe knows how.
+- Trade and war between tribes become part of the game in the Bronze Age.
+
+### Homes and ruins
+
+- Places a tribe lives in never decay, even while nobody is online.
+- Places it leaves fall apart, get overgrown and end up buried. In later ages they can be dug up.
+- When a tribe ends an age, generations pass. Everything it left behind becomes a ruin at once. Other tribes' places aren't touched.
+
+### Death
+
+You carry on as someone else in your tribe. Your body stays where it fell, with your things. Discoveries you hadn't told the tribe die with you; what the tribe knows is safe.
+
+## The ages
+
+One version per age. Each has to be complete by itself and end where the next begins.
+
+| Version | Age | How life changes | What you find out |
+|---|---|---|---|
+| 0.1 | Stone Age | Wandering, hunting, keeping a fire alive | Someone once made perfectly straight stones |
+| 0.2 | First farms | Settling down: crops, animals, clay | A thin dark line runs through the earth everywhere |
+| 0.3 | Bronze Age | Metal, the first town, trade and war with other tribes | The easy ore has already been dug out |
+| 0.4 | Iron Age and antiquity | Steel, roads, laws, writing | Their writing can be copied but not read |
+| 0.5 | Middle Ages to Renaissance | Wind and water power, guilds, printing, sailing | The same ruins stand on every coast |
+| 0.6 | Industrial Age | Coal, steam, railways, factories | The dark line is soot from their factories |
+| 0.7 | Electric Age | Power grids, oil, cars, radio, flight | One of their signals is still repeating |
+| 0.8 | Atomic and computer age | Reactors, computers, rockets | Computers finally let you read their writing |
+| 0.9 | Space Age | The Moon and Mars | Their archive is on the Moon, where nothing rots |
+| 1.0 | Future | Fusion, robots, AI | Why they fell, and whether you will too |
+
+## Decisions
+
+Settled unless the owner reopens them. "Owner" means the owner chose it; "accepted" means it was proposed and the owner agreed; "default" was decided along the way without asking, and can change without asking.
+
+| Date | Decision | By | Why or what to know |
+|---|---|---|---|
+| 2026-12-25 | Minecraft 26.4.1 with NeoForge | Owner | Newest version. NeoForge is still in beta for it, and Create, Patchouli and KubeJS don't exist there |
+| 2026-12-25 | "Humanity did this before" is the main story, with a tribe to lead and your own camps turning into ruins | Owner | Three story options combined |
+| 2026-12-25 | No monsters, magic, villagers, Nether or End | Owner | A fully realistic world |
+| 2026-12-25 | Learning by living, with a small part that works like a research tree | Owner | See Learning |
+| 2026-12-25 | The first version is the Stone Age with survival, tribe, ruins and Chronicle all in a basic form | Owner | Chosen over adding them one by one |
+| 2026-12-25 | Players choose whether they share a tribe | Owner | Replaced the proposal of one shared tribe per world |
+| 2026-12-25 | The ten ages above, one version each | Accepted | Each age has to be playable by itself |
+| 2026-12-25 | Death makes you someone else in the tribe | Accepted | Makes the tribe matter, and leaves graves to find later |
+| 2026-12-25 | Lived-in places never decay | Accepted | Nobody should lose a base they still use |
+| 2026-12-25 | The mod changes the whole game and needs its own profile; early worlds may not carry over | Accepted | Say so clearly wherever the mod is offered |
+| 2026-12-25 | Textures and models are made with code for now | Accepted | An artist can replace them later |
+| 2026-12-25 | No other mod is required | Default | Less can break on a beta loader. Revisit if a library saves real work |
