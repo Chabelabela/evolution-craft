@@ -517,7 +517,7 @@ git add -A && git commit -m "feat: give new worlds only the overworld"
 **Files:**
 - Create: `.github/workflows/checks.yml`
 
-- [ ] **Step 1: Write the workflow**
+- [x] **Step 1: Write the workflow**
 
 It runs for every push that changes more than documents, and keeps the built mod for download.
 
