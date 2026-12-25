@@ -2597,7 +2597,7 @@ git add -A && git commit -m "feat: scatter stones, flint, branches and ochre ove
 - Create: `src/main/resources/data/minecraft/tags/block/mineable/shovel.json`
 - Modify: `…/test/GroundTest.java`, `…/world/WorldContent.java`, `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/GroundTest.java`:
 
@@ -2661,12 +2661,12 @@ git add -A && git commit -m "feat: scatter stones, flint, branches and ochre ove
          return ground.stream().filter(pos -> wild.getBlockState(pos).is(block.get())).toList();
 ```
 
-- [ ] **Step 2: See that they don't compile yet**
+- [x] **Step 2: See that they don't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `DarkLineFeature`
 
-- [ ] **Step 3: Write the feature and register it with its block**
+- [x] **Step 3: Write the feature and register it with its block**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/world/DarkLineFeature.java`:
 
@@ -2767,7 +2767,7 @@ public record DarkLineFeature() implements Feature {
  
 ```
 
-- [ ] **Step 4: Give the block a name, a look, a drop and a tool**
+- [x] **Step 4: Give the block a name, a look, a drop and a tool**
 
 `src/main/resources/assets/evolutioncraft/lang/en_us.json`:
 
@@ -2834,12 +2834,12 @@ Run: `python3 tools/art.py`
 }
 ```
 
-- [ ] **Step 5: See that only the line itself is missing**
+- [x] **Step 5: See that only the line itself is missing**
 
 Run: `./gradlew runGameTestServer`
 Expected: `1 required tests failed`, with `Dark earth under only 0 of … columns`
 
-- [ ] **Step 6: Add it to the world, before ores and plants**
+- [x] **Step 6: Add it to the world, before ores and plants**
 
 `src/main/resources/data/evolutioncraft/worldgen/feature/dark_line.json`:
 
@@ -2869,12 +2869,12 @@ Expected: `1 required tests failed`, with `Dark earth under only 0 of … column
 }
 ```
 
-- [ ] **Step 7: See all pass**
+- [x] **Step 7: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 30 required tests passed`
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A && git commit -m "feat: put the dark line under all land"

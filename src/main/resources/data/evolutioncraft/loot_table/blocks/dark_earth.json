@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [{"type": "minecraft:item", "name": "evolutioncraft:dark_earth"}],
+      "condition": {"type": "minecraft:survives_explosion"}
+    }
+  ],
+  "random_sequence": "evolutioncraft:blocks/dark_earth"
+}

@@ -15,6 +15,7 @@ STONE = ["#686868", "#747474", "#7f7f7f", "#8f8f8f"]
 FLINT = ["#222020", "#2e2d2d", "#3d3c3c", "#565656"]
 BARK = ["#4c3d26", "#5f4a2b", "#745a36", "#917142"]
 OCHRE = ["#7f3e2c", "#8e4631", "#a8502f", "#bf6721"]
+SOOT = ["#151515", "#1f1e1e", "#2b2723", "#33302c", "#422e1f"]
 
 
 # Textures
@@ -82,6 +83,10 @@ def block(name, boxes=None):
     save_json(f"blockstates/{name}", {"variants": {"": [{"model": texture}] + [{"model": texture, "y": y} for y in (90, 180, 270)]}})
 
 
+def block_item(name):
+    save_json(f"items/{name}", {"model": {"type": "minecraft:model", "model": f"evolutioncraft:block/{name}"}})
+
+
 # Files
 
 def save_texture(name, image):
@@ -126,6 +131,9 @@ block("red_ochre", [
     box((4, 0, 10), (6, 1, 12)),
     box((10, 0, 4), (11, 1, 5)),
 ])
+grain("dark_earth", SOOT, seed=5, stretch=0)
+block("dark_earth")
+block_item("dark_earth")
 
 drawing("loose_stone", {"o": "#3d3d3d", "d": "#616161", "m": "#7f7f7f", "l": "#a6a6a6", "h": "#c0c0c0"}, """
 ................

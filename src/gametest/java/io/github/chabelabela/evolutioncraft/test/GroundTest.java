@@ -1,6 +1,7 @@
 package io.github.chabelabela.evolutioncraft.test;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.world.DarkLineFeature;
 import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import java.util.List;
 import java.util.function.Supplier;
@@ -15,8 +16,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 
-/** What lies on the ground of a new world. */
+/** What lies on the ground of a new world, and the dark line below it. */
 final class GroundTest {
     private static final TagKey<Biome> HAS_RED_OCHRE = TagKey.create(Registries.BIOME, EvolutionCraft.id("has_red_ochre"));
 
@@ -48,6 +51,42 @@ final class GroundTest {
             helper.assertTrue(belongs, "Red ochre far from any river at " + ochre.toShortString());
         }
         helper.succeed();
+    }
+
+    /** Only caves interrupt it. */
+    static void theDarkLineIsUnderAllLand(GameTestHelper helper) {
+        ServerLevel wild = Wild.level(helper);
+        List<BlockPos> land = Wild.ground(wild, Wild.nearest(wild, biome -> biome.is(Biomes.PLAINS)), 1)
+                .filter(pos -> wild.getBlockState(pos.below()).is(DarkLineFeature.NATURAL_GROUND))
+                .toList();
+        int withLine = 0;
+        for (BlockPos pos : land) {
+            BlockPos surface = pos.below();
+            List<Integer> depths = IntStream.rangeClosed(1, 40).filter(down -> isDarkEarth(wild, surface.below(down))).boxed().toList();
+            helper.assertTrue(depths.stream().allMatch(depth -> depth >= 7 && depth <= 9), "Dark earth " + depths + " below " + surface.toShortString());
+            helper.assertTrue(depths.size() <= 1, "More than one block of dark earth below " + surface.toShortString());
+            withLine += depths.size();
+        }
+        helper.assertTrue(withLine >= land.size() * 0.9, "Dark earth under only " + withLine + " of " + land.size() + " columns");
+        helper.succeed();
+    }
+
+    static void thereIsNoDarkLineUnderWater(GameTestHelper helper) {
+        ServerLevel wild = Wild.level(helper);
+        List<BlockPos> water = Wild.ground(wild, Wild.nearest(wild, biome -> biome.is(Biomes.OCEAN)), 0)
+                .filter(pos -> wild.getBlockState(pos.below()).is(Blocks.WATER))
+                .toList();
+        helper.assertTrue(!water.isEmpty(), "No water in an ocean");
+        for (BlockPos pos : water) {
+            BlockPos floor = wild.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR, pos).below();
+            boolean darkEarth = IntStream.rangeClosed(1, 40).anyMatch(down -> isDarkEarth(wild, floor.below(down)));
+            helper.assertTrue(!darkEarth, "Dark earth under the sea at " + floor.toShortString());
+        }
+        helper.succeed();
+    }
+
+    private static boolean isDarkEarth(ServerLevel wild, BlockPos pos) {
+        return wild.getBlockState(pos).is(WorldContent.DARK_EARTH.get());
     }
 
     private static List<BlockPos> find(ServerLevel wild, List<BlockPos> ground, Supplier<? extends Block> block) {
