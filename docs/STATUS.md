@@ -4,16 +4,23 @@ _Updated 2026-12-25. Rewritten after every piece of work, never longer than 60 l
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build step 1 of 9, "Project and world", is done and in `main`.** The mod builds and starts, and new worlds follow every rule in section 1 of the spec. There's nothing to play yet beyond walking around and picking things up.
+Version 0.1, the Stone Age, is designed and approved. **Build steps 1 and 2 of 9, "Project and world" and "Discoveries", are done.** Step 1 is in `main`, step 2 is on the branch `claude/keen-archimedes-9xjjo4`.
 
-- 36 tests in the game pass, here and on GitHub, which checks every push.
-- Seen in the real game, with pictures from `tools/play.sh`: the start in a clearing, no experience bar, a log that survives bare hands, picking up a stone, stones, flint, branches and ochre in four lands, the dark line in a cut, the warning in a world made without the mod, the end of Minecraft's tutorial, and no bar that points to others.
-- Also seen: real land where a mushroom island, a pale garden and the deep dark used to be, a dark forest without giant mushrooms, and a cave without glowing plants.
-- Not tried: a normal dedicated server, because that needs Minecraft's EULA, and only the owner can accept it.
+New since step 2:
+
+- Everyone who comes into a world founds a tribe. A discovery belongs to one player until they tell their tribe, and is lost if they die first. Ideas have to be thought through before anyone knows them.
+- The Chronicle opens with J or with a button in the inventory. It's a painted cave wall with 17 drawings, and each grows from a smudge to a finished picture.
+- **For now, nothing can be discovered without commands:** `/evolutioncraft discover`, `tell`, `think`, `learn` and `join`. The game already notices two discoveries by itself, Cooked Meat when you eat it and Hands on the Wall when you pick up red ochre. But both build on earlier ones, and those come with later steps, as do telling and thinking at the fire.
+
+How it was checked:
+
+- 56 tests in the game and 19 plain ones pass, here and on GitHub, which checks every push. Each new rule was taken away once, to see that a test notices.
+- Seen in the real game, with pictures from `tools/play.sh`: every state of a drawing, small and large windows, Minecraft's other font, keyboard and mouse, dying before telling, and coming back to a world.
+- Not tried: a normal dedicated server, because that needs Minecraft's EULA and only the owner can accept it. And two real players in one world. The tests do that with players nobody sits behind.
 
 ## Next
 
-Build step 2, "Discoveries", is planned and being built: `docs/superpowers/plans/2026-12-25-step-2-discoveries.md`. The owner gave the go-ahead. Its boxes show how far it is, and each task ends with a commit.
+Build step 3, "Stone, cord and wood" (section 3 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. **Ask the owner before starting.** It makes the first four discoveries possible without commands (Sharp Edge, Hand Axe, Cord and Bound Stone) and puts the stone shapes next to their hints in the Chronicle.
 
 ## Later
 
@@ -21,6 +28,9 @@ Build step 2, "Discoveries", is planned and being built: `docs/superpowers/plans
 
 ## Open questions for the owner
 
+- **Step 2 into `main`?** Only the owner can say so.
+- **Small choices in step 2:** the spec left four things open, for example that fish doesn't count as cooked meat. They're in the table in `docs/GAME_DESIGN.md`, marked "Default". Should any of them change?
+- **A sound for a discovery?** So far there's only a line of text, and it's easy to miss. Recommended: a short, quiet one from Minecraft.
 - **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. The owner keeps them and will change their purpose. To what is still open, so don't change them until the owner says.
 - **Licence:** none chosen, so for now nobody else may copy or change the mod. Needed before the first release.
 - **Name:** check that "Evolution Craft" is still free on Modrinth and CurseForge before the first release.
@@ -34,4 +44,4 @@ Build step 2, "Discoveries", is planned and being built: `docs/superpowers/plans
 | 2026-12-25 | Build step 1 planned and built: the project, checks on GitHub, and the world |
 | 2026-12-25 | The owner approved three more changes to the world: no fantasy landscape, no tutorial about trees, no bar that points to others. Built, and step 1 merged into `main` |
 | 2026-12-25 | The owner keeps the ice crystals and will change their purpose. Nothing built for it |
-| 2026-12-25 | The owner gave the go-ahead for build step 2. Planned it, with every step tried out in a copy first |
+| 2026-12-25 | The owner gave the go-ahead for build step 2. Planned and built it: tribes, discoveries, commands to try them, and the Chronicle |

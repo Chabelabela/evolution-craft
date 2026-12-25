@@ -27,7 +27,7 @@
 |---|---|
 | Tribes with players only | Whoever comes into the world founds a tribe of their own. Only an operator can move a player to another one, with `/evolutioncraft join` |
 | Tried out with the test commands | `/evolutioncraft discover`, `tell`, `think`, `learn` and `join`. `discover` keeps to the rules, as if it had really happened. `learn` is the command from section 12 and skips them |
-| It happens when you … | Two can really happen now: Cooked Meat, because Minecraft has meat, and Hands on the Wall, because step 1 has the ochre. The others wait for the step that brings what they need. Each is then one more hidden advancement, or one call of `Knowledge.discover` |
+| It happens when you … | The game notices two by itself now: Cooked Meat, because Minecraft has meat, and Hands on the Wall, because step 1 has the ochre. Both build on earlier discoveries that only the commands can give so far. The others wait for the step that brings what they need. Each is then one more hidden advancement, or one call of `Knowledge.discover` |
 | Eat cooked meat | Beef, pork, mutton, chicken or rabbit. Fish doesn't count, because hint and page are about meat |
 | If the trigger happens while something it needs is missing, it's reset | The hidden advancement is taken back every time, also when it counted. Someone who dies before telling has to be able to discover it again |
 | Everything your tribe knows is pooled with theirs | What a player hasn't told yet isn't. It stays theirs until they tell it |
@@ -3189,7 +3189,7 @@ final class ChronicleScreen extends Screen {
         float cellWidth = (float) wallWidth / Discovery.PLACES_IN_A_ROW;
         float cellHeight = (float) (this.neededY - 6 - this.margin) / Discovery.ROWS;
         // With some room around it, but so that every pixel of a drawing becomes a whole number of pixels on the screen.
-        // Its own size always fits, because Minecraft keeps its screens at least 320 wide and 240 high.
+        // It's never smaller than its own size, which just fits on a screen of 320 by 180.
         float pixel = 1F / this.minecraft.getWindow().getGuiScale();
         float scale = Math.max(1, (int) (0.9F * Math.min(cellWidth, cellHeight) / DRAWING / pixel) * pixel);
         float size = DRAWING * scale;
@@ -3464,11 +3464,11 @@ git add -A && git commit -m "feat: open the Chronicle"
 **Files:**
 - Modify: `README.md`, `docs/STATUS.md`, `docs/DEV_NOTES.md`, `docs/GAME_DESIGN.md`, `docs/superpowers/specs/2026-12-25-stone-age-design.md`
 
-- [ ] **Step 1: README**
+- [x] **Step 1: README**
 
 There's something to try now: say what works, and how to try it with the commands.
 
-- [ ] **Step 2: Developer notes**
+- [x] **Step 2: Developer notes**
 
 Correct what turned out wrong, and add what this step found out:
 
@@ -3478,19 +3478,19 @@ Correct what turned out wrong, and add what this step found out:
 - Plain tests: JUnit without the game, `./gradlew test`.
 - In tests in the game: `Players.join`, running commands with a callback, saving and loading again, and that private methods aren't tests.
 - `-Ptests=` only understands `*` and `?`.
-- Screens: which methods to override, `pushScreenLayer`, sizes from 320 by 240 up, buttons that draw themselves.
+- Screens: which methods to override, `pushScreenLayer`, sizes from 320 by 180 up, buttons that draw themselves.
 - A record that holds a lambda is never equal to another one.
 - The new steps for scenes, and the `wait 1` after `press`.
 
-- [ ] **Step 3: Game design and spec**
+- [x] **Step 3: Game design and spec**
 
 What this plan decided because the spec leaves it open goes into the table of decisions as "Default". The number of drawings in section 14 of the spec becomes 17.
 
-- [ ] **Step 4: Status**
+- [x] **Step 4: Status**
 
 Step 2 is done, next is the plan for step 3 (stone, cord and wood). Point the owner to the new rows in the table of decisions, and ask whether a discovery should make a sound.
 
-- [ ] **Step 5: Run everything once more, commit and push**
+- [x] **Step 5: Run everything once more, commit and push**
 
 ```bash
 ./gradlew build runGameTestServer

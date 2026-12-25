@@ -373,7 +373,7 @@ Hidden advancements detect when a discovery happens, with our own triggers only 
 
 ### Art
 
-Pixel art at 16 by 16 in Minecraft's own colours, made with code: about 25 items, 20 blocks, 8 people, one mammoth, hide clothes, the cave wall and 15 drawings.
+Pixel art at 16 by 16 in Minecraft's own colours, made with code: about 25 items, 20 blocks, 8 people, one mammoth and hide clothes. For the Chronicle, the cave wall and 17 drawings of 32 by 32, which look painted: the twelve discoveries, the three finds, the first page and the last.
 
 ## 15. When things go wrong
 

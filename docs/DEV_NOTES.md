@@ -28,12 +28,14 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | Command | Does | Takes |
 |---|---|---|
 | `./gradlew build` | Builds the mod into `build/libs`. The first time on a machine it also downloads and prepares the game | 5 seconds, the first time 3 minutes |
-| `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 20 seconds |
-| the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest` | 15 seconds |
+| `./gradlew test` | Runs the plain tests, without the game. `build` runs them too | 3 seconds |
+| `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 30 seconds |
+| the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest`. The pattern only understands `*` and `?`, so it can't list two classes | 15 seconds |
 | the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 45 seconds |
 | `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 3 minutes, one scene 1 to 2 minutes |
 | `tools/screenshot.sh picture.png` | Opens the real game up to its first screen and takes a picture | 45 seconds |
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
+| `python3 tools/chronicle_art.py` | Paints the Chronicle: the wall, the drawings and the button. Needs Pillow | 1 second |
 
 - `runGameTestServer` doesn't need Minecraft's EULA. A normal server (`runServer`) does, and accepting it is up to the owner.
 - GitHub builds and tests every push that changes more than documents. To see the result: `gh api "repos/chabelabela/evolution-craft/actions/runs?per_page=1" --jq '.workflow_runs[0] | {status, conclusion}'`
@@ -49,8 +51,9 @@ unzip -qo ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-b
 
 ## How the project is laid out
 
-- The Java packages are the parts in section 14 of the spec. So far there's `world`, and `mixin` for changes to Minecraft's own classes. Each part registers its own blocks and items, as `world/WorldContent` does.
-- `src/gametest` holds the tests and the player for scenes. They belong to the mod during development but aren't in the finished `.jar`.
+- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
+- Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`) and what's needed to end the age (`StillNeeded`).
+- `src/gametest` holds the tests inside the game and the player for scenes. They belong to the mod during development but aren't in the finished `.jar`.
 - Names (`en_us.json`) and drops (`loot_table`) are written by hand. Textures, models and blockstates come from `tools/art.py`. `ContentTest` fails when a block or item has no name, model or drop.
 
 ## The rules of the world
@@ -68,9 +71,23 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - Phantoms, patrols, village cats, sieges and wandering traders don't come from biomes. They're five separate spawners, removed with `ModifyCustomSpawnersEvent`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
 
+## Tribes and discoveries
+
+- **To add a discovery:** write its file in `data/evolutioncraft/evolutioncraft/knowledge` (place on the wall, kind, thoughts, needs), its words in `en_us.json` and its drawing in `tools/chronicle_art.py`. Then make it happen: with a hidden advancement `advancement/knowledge/<the same name>`, or by calling `Knowledge.discover(player, key)` where Minecraft has no trigger. `ChronicleTest` fails when a piece is missing.
+- **To ask what a player may do:** `Knowledge.of(player).canUse(key)`. It also works on the player's own computer, but only for that player.
+- **To keep something about a tribe:** a `Tribe` is an attachment holder like a player or a chunk. Register an `AttachmentType` with `serialize`, then use `Tribes.of(player).getData(type)` and `setData`. `tribe` itself doesn't have to change. Tribes are saved every time the world is, so nobody has to mark them as changed.
+- **When a player moves to another tribe,** `JoinedTribeEvent` comes, with the old tribe still readable.
+- The player's own computer gets a copy of what the tribe knows (`tribe_view`). The server never reads that copy, because items someone already carries can cause a discovery before the copy is there. `Knowledge` refreshes it after every change.
+- A hidden advancement is always taken back, also when it counted. That's safe inside the handler, because `getCompletedCriteria()` returns a new list.
+- What only matters on the player's own computer, such as what they've looked at, is kept with `getConnection().getSessionData()`, separately for each world and server. Its attachment type has a serializer, no `sync`, and is registered on the client only (`client/Seen`).
+- To try things out: `/evolutioncraft discover`, `tell`, `think`, `learn` and `join`. `discover` keeps to the rules, `learn` doesn't, and `learn everything` fills the wall.
+
 ## Tests inside the game
 
-- A test is a static method with a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`.
+- A test is a static method with only a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`. Private methods aren't tests.
+- `Players.join(helper)` brings in a player who's treated like a real one, and `Players.leaveAndSucceed` ends the test. Minecraft's own `makeMockServerPlayerInLevel` gives everyone the same name, so commands can't tell them apart.
+- To run a command: `server.getCommands().performPrefixedCommand(source.withCallback((success, result) -> …), "evolutioncraft …")`. The callback says whether it worked. `CommandsTest` has an example.
+- To check what's saved: `server.getDataStorage().saveAndJoin()`, then read the file again with a new `SavedDataStorage`, as `TribesTest` does. Save once before the change too. New data always counts as changed, so a test with only one save passes even if no later change would ever be saved.
 - The test server's own world is a flat desert. `Wild.level(helper)` is a second dimension with normal land and always the same seed. It only exists in tests, because `src/gametest/resources` replaces the world type that the test server uses (`flat_all_dimensions`).
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
 - Nothing bigger than that area grows in it, trees and giant mushrooms for example. A test that they don't grow would always pass there, so it belongs in `Wild`.
@@ -92,12 +109,17 @@ All of these are in the source of this version. Many guides still show older nam
 | Save data for the whole world | `SavedDataType(id, constructor, codec)` |
 | Add a datapack registry or a data map | `NewDatapackRegistryEvent`, `RegisterDataMapTypesEvent` |
 | Send messages between client and server | `RegisterPayloadHandlersEvent`, `PayloadRegistrar` |
-| Notice an advancement, or take it back | `AdvancementEvent.AdvancementEarnEvent`, `PlayerAdvancements.award` and `revoke` |
+| Notice an advancement, or take it back | `AdvancementEvent.AdvancementProgressEvent` with `getAdvancementProgress().isDone()`, and `PlayerAdvancements.revoke`. `AdvancementEarnEvent` never comes for hidden ones, which have no `display` |
+| Add a command | `RegisterCommandsEvent`, `Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)`, `ResourceArgument` for an entry of a registry |
 | Drop no experience | `EntityJoinLevelEvent`, stopping every `ExperienceOrb` |
 | Decide which tool breaks what, and how fast | `PlayerEvent.HarvestCheck`, `PlayerEvent.BreakSpeed` |
 | Know who is crafting, inside a recipe | `CommonHooks.getCraftingPlayer()` |
 | Draw on the HUD | `RegisterHudLayersEvent`, `VanillaHudLayers` (older: GUI layers) |
+| Write a line above the hotbar | On the server `player.sendOverlayMessage(…)`, on the client `minecraft.gui.hud.setOverlayMessage(…)`. It stays for 60 ticks and fades in the last 20. `HudAccessor` tells how many are left, so that a line that keeps coming back doesn't wipe away another one |
 | Make a screen | Override `extractRenderState` and `extractBackground`, draw with `GuiGraphicsExtractor` (older: `render`, `GuiGraphics`) |
+| Open a screen | `minecraft.gui.setScreen(…)`. To come back to the screen before with Escape: `minecraft.gui.pushScreenLayer(…)` |
+| Make something on a screen that can be clicked | Extend `Button` and override `extractContents`. The keyboard and the narrator work by themselves then |
+| Add a button to one of Minecraft's screens | `ScreenEvent.Init.Post` and its `addListener`. When the recipe book opens, the inventory moves without a new `Init`, so `OpenChronicle` works out the button's place each time |
 | Draw a block entity | `createRenderState`, `extractRenderState`, `submit` |
 | Add a key or an entity model | `RegisterKeyMappingsEvent`, `EntityRenderersEvent.RegisterLayerDefinitions` |
 | Add things to world generation | `worldgen/feature` (older: `configured_feature`), `worldgen/placed_feature`, and a biome modifier `neoforge:add_features` |
@@ -114,6 +136,10 @@ All of these are in the source of this version. Many guides still show older nam
 - **The height of land that isn't loaded** is the bottom of the world, without any error. Call `level.getChunk(pos)` before `getHeightmapPos`.
 - **`hasChunk` on the client's level** always says yes. Ask `level.getChunkSource().hasChunk(x, z)`.
 - **Pictures can come too early.** A busy machine draws only a few frames per second, so new land or a changed block shows up late. `wait` in a scene waits until the land is there and ten finished frames have been drawn, for up to 2 minutes. On 4 cores, play at most two scenes at the same time.
+- **A record that holds a lambda or a method reference** is never equal to another one. `PlayerKnowledge` is such a record, and because of it the Chronicle once rebuilt itself 20 times a second. Compare something simpler, as it does now.
+- **Screens have to fit into 320 by 180.** Usually Minecraft allows no less than 320 by 240. But with the option "Force Unicode Font" it rounds an odd scale up, and a window of 1280 by 720 then gives only 320 by 180. To see that, put `guiScale:3` and `forceUnicodeFont:true` into the options that `tools/play.sh` writes. Otherwise Minecraft's default window gives 427 by 240, full HD 480 by 270, and our scenes 640 by 360.
+- **In a scene, put `wait 1` after every `press` that opens a screen.** Opening one moves the mouse to the middle, and a click before that is lost.
+- **`ComponentUtils.formatList`** writes grey commas. Give it `Component.literal(", ")` as the separator for commas in the colour of the text.
 - **Speed 0 in `PlayerEvent.BreakSpeed`** makes blocks without hardness (dead coral) unbreakable, because 0 is divided by 0.
 - **The game sometimes hangs while starting** (once in about 25 starts here). The last line in the log is `Backend library: LWJGL ...`, and `jstack` gets no answer. It's a deadlock inside Minecraft's own start-up, not our code: LWJGL looks up a library (`SharedLibraryUtil.getLibraryPath`) while the online-services thread loads Java's `libextnet.so`, and each holds a lock the other needs. End it with `kill -9` and start again. Both scripts in `tools` do that by themselves.
 - **`Couldn't find matching GLX visual`:** on a virtual display the game needs `SDL_VIDEO_FORCE_EGL=1`, which both scripts set. Minecraft 26.4 opens its window with SDL, not GLFW.
@@ -129,4 +155,5 @@ On 2026-12-25, for NeoForge 26.4.1:
 ## Not tried yet
 
 - A normal dedicated server (it needs the EULA), and the mod in the normal launcher. The finished `.jar` does load in a normal NeoForge server installation. That was tried with the installation's test server, which starts there but never finishes, with or without our mod.
-- Our own entities, screens and HUD, and JUnit through ModDevGradle (`unitTest { enable() }`).
+- Our own entities and HUD, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).
+- Two real players in one world. Tests in the game do it with players nobody sits behind.

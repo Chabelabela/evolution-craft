@@ -67,7 +67,7 @@ final class ChronicleScreen extends Screen {
         float cellWidth = (float) wallWidth / Discovery.PLACES_IN_A_ROW;
         float cellHeight = (float) (this.neededY - 6 - this.margin) / Discovery.ROWS;
         // With some room around it, but so that every pixel of a drawing becomes a whole number of pixels on the screen.
-        // Its own size always fits, because Minecraft keeps its screens at least 320 wide and 240 high.
+        // It's never smaller than its own size, which just fits on a screen of 320 by 180.
         float pixel = 1F / this.minecraft.getWindow().getGuiScale();
         float scale = Math.max(1, (int) (0.9F * Math.min(cellWidth, cellHeight) / DRAWING / pixel) * pixel);
         float size = DRAWING * scale;
