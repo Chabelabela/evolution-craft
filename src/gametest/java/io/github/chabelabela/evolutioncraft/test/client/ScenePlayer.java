@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.function.BooleanSupplier;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -31,10 +32,11 @@ final class ScenePlayer {
     private static final Deque<String> STEPS = load(System.getProperty("evolutioncraft.scene"));
 
     private static boolean playing = !STEPS.isEmpty();
-    private static int pause;
     private static int worlds;
-    private static boolean entering;
-    private static boolean waiting;
+    /** How many ticks the current step has taken, how many it takes at least, and what it waits for after that. */
+    private static int ticks;
+    private static int pause;
+    private static BooleanSupplier done = () -> true;
     private static int finishedFrames;
     private static KeyMapping held;
     private static boolean turning;
@@ -57,22 +59,23 @@ final class ScenePlayer {
     @SubscribeEvent
     static void tick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
+        if (!playing || minecraft.gui.overlay() != null) {
+            return;
+        }
         if (turning) { // the mouse does both of these
             minecraft.getTutorial().onMouse(20, 0);
             minecraft.player.turn(20, 0);
         }
-        if (!playing || minecraft.gui.overlay() != null) {
+        ticks++;
+        if (ticks <= pause || !done.getAsBoolean()) {
+            if (ticks % 200 == 0) { // play.sh takes a silent game for a hung one
+                System.out.println("[scene] ... " + ticks / 20 + " seconds");
+            }
+            if (ticks > pause + 2400) {
+                throw new IllegalStateException("The last step still isn't done after 2 minutes");
+            }
             return;
         }
-        // How long a world takes to load depends on the machine
-        if (entering && (minecraft.player == null || minecraft.gui.screen() != null)) {
-            return;
-        }
-        entering = false;
-        if (pause-- > 0 || waiting && !showsEverything(minecraft)) {
-            return;
-        }
-        waiting = false;
         if (held != null) {
             held.setDown(false);
             held = null;
@@ -85,12 +88,19 @@ final class ScenePlayer {
         }
         String step = STEPS.removeFirst();
         System.out.println("[scene] " + step);
+        ticks = 0;
+        pause = 0;
+        done = () -> true;
         play(minecraft, step, step.split(" "));
     }
 
     @SubscribeEvent
     static void frame(RenderFrameEvent.Post event) {
         finishedFrames = Minecraft.getInstance().levelRenderer.hasRenderedAllSections() ? finishedFrames + 1 : 0;
+    }
+
+    private static boolean isInWorld(Minecraft minecraft) {
+        return minecraft.player != null && minecraft.gui.screen() == null;
     }
 
     /** Whether the land around the player has arrived and is on the screen. On a busy machine that takes a while. */
@@ -109,6 +119,7 @@ final class ScenePlayer {
         }
         switch (words[0]) {
             case "world" -> {
+                done = () -> isInWorld(minecraft); // first of all, because the game goes on ticking while it loads
                 if (minecraft.level != null) {
                     minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
                 }
@@ -116,12 +127,11 @@ final class ScenePlayer {
                 var settings = new LevelSettings(world(), GameType.byName(words[2]), LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
                 minecraft.createWorldOpenFlows().createFreshLevel(world(), settings, new WorldOptions(Long.parseLong(words[1]), true, false),
                         WorldPresets::createNormalWorldDimensions, new TitleScreen());
-                entering = true;
             }
             case "wait" -> {
-                waiting = true;
-                finishedFrames = 0;
                 pause = Integer.parseInt(words[1]) * 20;
+                finishedFrames = 0;
+                done = () -> showsEverything(minecraft);
             }
             case "look" -> {
                 minecraft.player.setYRot(Float.parseFloat(words[1]));
@@ -149,8 +159,8 @@ final class ScenePlayer {
                 }
             }
             case "open" -> {
+                done = () -> isInWorld(minecraft);
                 minecraft.createWorldOpenFlows().openWorld(world(), STEPS::clear);
-                entering = true;
             }
             default -> throw new IllegalArgumentException("Unknown step: " + step);
         }

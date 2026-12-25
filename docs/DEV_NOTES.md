@@ -31,7 +31,7 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 20 seconds |
 | the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest` | 15 seconds |
 | the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 45 seconds |
-| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 4 minutes, one scene 1 to 2 minutes |
+| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 3 minutes, one scene 1 to 2 minutes |
 | `tools/screenshot.sh picture.png` | Opens the real game up to its first screen and takes a picture | 45 seconds |
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
 
@@ -113,7 +113,7 @@ All of these are in the source of this version. Many guides still show older nam
 
 - **The height of land that isn't loaded** is the bottom of the world, without any error. Call `level.getChunk(pos)` before `getHeightmapPos`.
 - **`hasChunk` on the client's level** always says yes. Ask `level.getChunkSource().hasChunk(x, z)`.
-- **Pictures can come too early.** A busy machine draws only a few frames per second, so new land or a changed block shows up late. `wait` in a scene waits for the land and ten finished frames. On 4 cores, play at most two scenes at the same time.
+- **Pictures can come too early.** A busy machine draws only a few frames per second, so new land or a changed block shows up late. `wait` in a scene waits until the land is there and ten finished frames have been drawn, for up to 2 minutes. On 4 cores, play at most two scenes at the same time.
 - **Speed 0 in `PlayerEvent.BreakSpeed`** makes blocks without hardness (dead coral) unbreakable, because 0 is divided by 0.
 - **The game sometimes hangs while starting** (once in about 25 starts here). The last line in the log is `Backend library: LWJGL ...`, and `jstack` gets no answer. It's a deadlock inside Minecraft's own start-up, not our code: LWJGL looks up a library (`SharedLibraryUtil.getLibraryPath`) while the online-services thread loads Java's `libextnet.so`, and each holds a lock the other needs. End it with `kill -9` and start again. Both scripts in `tools` do that by themselves.
 - **`Couldn't find matching GLX visual`:** on a virtual display the game needs `SDL_VIDEO_FORCE_EGL=1`, which both scripts set. Minecraft 26.4 opens its window with SDL, not GLFW.

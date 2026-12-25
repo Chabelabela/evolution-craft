@@ -24,7 +24,8 @@ game_dir=build/scene
 log="$game_dir/game.log"
 mkdir -p "$game_dir"
 cat "$@" >"$game_dir/steps.txt" || exit 1
-printf 'onboardAccessibility:false\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:10\nsoundCategory_master:0.0\ntutorialStep:none\n' >"$game_dir/options.txt"
+# Scenes wait for the land within 5 chunks of the player. Minecraft only sends all of it with a view distance of 6 or more
+printf 'onboardAccessibility:false\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:6\nsoundCategory_master:0.0\ntutorialStep:none\n' >"$game_dir/options.txt"
 
 export DISPLAY=":${PLAY_DISPLAY:-98}"
 export SDL_VIDEO_FORCE_EGL=1 # without this, Minecraft 26.4 finds no usable display on Xvfb
