@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": {"type": "neoforge:any"},
+  "features": ["minecraft:glow_lichen", "minecraft:cave_vines"]
+}

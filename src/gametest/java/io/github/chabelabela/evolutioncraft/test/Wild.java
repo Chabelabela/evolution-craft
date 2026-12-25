@@ -2,6 +2,8 @@ package io.github.chabelabela.evolutioncraft.test;
 
 import com.mojang.datafixers.util.Pair;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -13,6 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /** A second dimension that only exists in tests, with the same land as a normal world (always the same seed). */
@@ -32,6 +35,14 @@ final class Wild {
             throw new IllegalStateException("No such biome within 6400 blocks");
         }
         return found.getFirst();
+    }
+
+    /** Every block of some kind in the chunks around a place, from the bottom of the world to the top. */
+    static List<BlockPos> find(ServerLevel wild, BlockPos center, int chunkRadius, Predicate<BlockState> kind) {
+        List<BlockPos> found = new ArrayList<>();
+        ChunkPos.rangeClosed(ChunkPos.containing(center), chunkRadius)
+                .forEach(chunk -> wild.getChunk(chunk.x(), chunk.z()).findBlocks(kind, (pos, state) -> found.add(pos.immutable())));
+        return found;
     }
 
     /** The first free block above the ground of every column in the chunks around a place. */
