@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_river",
+  "features": "evolutioncraft:red_ochre_by_rivers",
+  "step": "vegetal_decoration"
+}

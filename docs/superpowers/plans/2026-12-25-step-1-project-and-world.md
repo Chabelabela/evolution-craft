@@ -2252,7 +2252,7 @@ git add -A && git commit -m "feat: add loose stones, flint, fallen branches and 
 - Create in `src/main/resources/data/evolutioncraft/`: `tags/block/natural_ground.json`, `tags/worldgen/biome/has_red_ochre.json`, four files in `worldgen/feature/`, five in `worldgen/placed_feature/`, three in `neoforge/biome_modifier/`
 - Modify: `…/test/GameTests.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/GroundTest.java`:
 
@@ -2330,12 +2330,12 @@ final class GroundTest {
              NeedsToolTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:ground/*'`
 Expected: `2 required tests failed`, with `Only 0 loose stones` and `Only 0 red ochre in badlands`
 
-- [ ] **Step 3: Say where they may lie**
+- [x] **Step 3: Say where they may lie**
 
 `src/main/resources/data/evolutioncraft/tags/block/natural_ground.json`:
 
@@ -2353,7 +2353,7 @@ Expected: `2 required tests failed`, with `Only 0 loose stones` and `Only 0 red 
 }
 ```
 
-- [ ] **Step 4: Write the features, one for each thing**
+- [x] **Step 4: Write the features, one for each thing**
 
 `src/main/resources/data/evolutioncraft/worldgen/feature/loose_stone.json`:
 
@@ -2391,7 +2391,7 @@ Expected: `2 required tests failed`, with `Only 0 loose stones` and `Only 0 red 
 }
 ```
 
-- [ ] **Step 5: Say how many, and where in the chunk**
+- [x] **Step 5: Say how many, and where in the chunk**
 
 `count` is the number of tries in each chunk. Some find no free ground.
 
@@ -2543,7 +2543,7 @@ Ochre comes in patches. Rivers get more tries, because most of a river is water:
 }
 ```
 
-- [ ] **Step 6: Add them to the biomes**
+- [x] **Step 6: Add them to the biomes**
 
 `src/main/resources/data/evolutioncraft/neoforge/biome_modifier/on_the_ground.json`:
 
@@ -2578,12 +2578,12 @@ Ochre comes in patches. Rivers get more tries, because most of a river is water:
 }
 ```
 
-- [ ] **Step 7: See all pass**
+- [x] **Step 7: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 28 required tests passed`
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A && git commit -m "feat: scatter stones, flint, branches and ochre over the land"

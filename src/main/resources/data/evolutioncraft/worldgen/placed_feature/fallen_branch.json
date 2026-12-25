@@ -1,0 +1,27 @@
+{
+  "feature": "evolutioncraft:fallen_branch",
+  "placement": [
+    {"type": "minecraft:count", "count": 16},
+    {"type": "minecraft:in_square"},
+    {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"},
+    {"type": "minecraft:biome"},
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:all_of",
+        "predicates": [
+          {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"},
+          {"type": "minecraft:matching_block_tag", "tag": "evolutioncraft:natural_ground", "offset": [0, -1, 0]}
+        ]
+      }
+    },
+    {
+      "type": "minecraft:environment_scan",
+      "direction_of_search": "up",
+      "max_steps": 16,
+      "target_condition": {"type": "minecraft:matching_block_tag", "tag": "minecraft:leaves"},
+      "allowed_search_condition": {"type": "minecraft:matching_block_tag", "tag": "minecraft:air"}
+    },
+    {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}
+  ]
+}

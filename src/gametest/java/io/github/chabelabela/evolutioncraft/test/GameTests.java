@@ -31,6 +31,7 @@ final class GameTests {
             BanishedTest.class,
             ContentTest.class,
             DimensionsTest.class,
+            GroundTest.class,
             LyingBlockTest.class,
             NeedsToolTest.class,
             NoExperienceTest.class,

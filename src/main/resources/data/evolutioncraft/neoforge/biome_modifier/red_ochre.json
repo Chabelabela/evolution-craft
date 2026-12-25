@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#evolutioncraft:has_red_ochre",
+  "features": "evolutioncraft:red_ochre",
+  "step": "vegetal_decoration"
+}
