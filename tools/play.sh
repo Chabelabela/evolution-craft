@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 # Plays scenes in the real game on a virtual display and takes pictures of them.
-# For machines without a screen, such as cloud sessions.
+# For machines without a screen, such as cloud sessions. On 4 cores, play at most two at the same time.
 # Usage: tools/play.sh [scene.txt ...]     (without a scene: all of tools/scenes)
 # The pictures end up in build/scene/screenshots, and what the game said in build/scene/game.log.
 #
 # A scene has one step per line, and # starts a comment:
 #   world 1 survival   make a new world with this seed and game mode (commands are allowed)
-#   wait 5             let the game run for 5 seconds
+#   wait 5             let the game run for 5 seconds, or longer if the land around isn't on the screen yet
 #   look 90 20         turn to this yaw and pitch
+#   turn 3             turn around for 3 seconds, like with the mouse
 #   hold attack 3      hold a key for 3 seconds: attack, use, forward, sneak, jump, inventory, ...
 #   hold use 0.1       one right-click. From 0.2 seconds on, Minecraft clicks again and again
-#   /time set noon     any command
+#   /time set noon     any command. If it changes something you want to see, put a wait after it
 #   shot name          save a picture as name.png
+#   tutorial           start Minecraft's tutorial from the beginning. Without this step it's switched off
 #   leave              save the world and go back to the title screen
 #   delete data/x.dat  delete a file of the world, after leaving it
 #   open               open the world again

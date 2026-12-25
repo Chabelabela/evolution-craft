@@ -8,6 +8,7 @@ wait 6
 /fill ~-2 ~-1 ~1 ~2 ~-1 ~3 grass_block
 /setblock ~ ~1 ~2 oak_log
 look 0 0
+wait 1
 hold attack 6
 shot hands-log
 /setblock ~ ~1 ~2 dirt
