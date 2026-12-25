@@ -13,7 +13,7 @@ Version 0.1, the Stone Age, is designed and approved. **Build step 1 of 9, "Proj
 
 ## Next
 
-Build step 2, "Discoveries" (sections 2 and 17 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. **Wait for the owner's go-ahead.** They didn't want it started yet.
+Build step 2, "Discoveries", is planned and being built: `docs/superpowers/plans/2026-12-25-step-2-discoveries.md`. The owner gave the go-ahead. Its boxes show how far it is, and each task ends with a commit.
 
 ## Later
 
@@ -34,3 +34,4 @@ Build step 2, "Discoveries" (sections 2 and 17 of `docs/superpowers/specs/2026-1
 | 2026-12-25 | Build step 1 planned and built: the project, checks on GitHub, and the world |
 | 2026-12-25 | The owner approved three more changes to the world: no fantasy landscape, no tutorial about trees, no bar that points to others. Built, and step 1 merged into `main` |
 | 2026-12-25 | The owner keeps the ice crystals and will change their purpose. Nothing built for it |
+| 2026-12-25 | The owner gave the go-ahead for build step 2. Planned it, with every step tried out in a copy first |
