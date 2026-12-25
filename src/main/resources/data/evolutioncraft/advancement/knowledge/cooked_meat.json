@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "eaten": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "#evolutioncraft:cooked_meat"
+        }
+      }
+    }
+  }
+}

@@ -12,11 +12,15 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.knowledge.StillNeeded;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
+import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import java.util.List;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -98,8 +102,42 @@ final class KnowledgeTest {
         Players.leaveAndSucceed(helper, player, back);
     }
 
+    static void eatingCookedMeatIsADiscovery(GameTestHelper helper) {
+        ServerPlayer player = Players.join(helper);
+        eat(player, Items.COOKED_BEEF);
+        assertState(helper, player, "cooked_meat", HIDDEN); // too early, without Carried Fire
+
+        Players.learn(player, "carried_fire");
+        assertState(helper, player, "cooked_meat", HINTED);
+        eat(player, Items.BEEF);
+        eat(player, Items.COOKED_COD);
+        assertState(helper, player, "cooked_meat", HINTED);
+        eat(player, Items.COOKED_BEEF); // the time before didn't use it up
+        assertState(helper, player, "cooked_meat", YOURS);
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void pickingUpRedOchreIsADiscovery(GameTestHelper helper) {
+        ServerPlayer player = Players.join(helper);
+        Players.learn(player, "others_like_us", "kindling");
+        pickUp(player, WorldContent.LOOSE_STONE_ITEM.get());
+        assertState(helper, player, "hands_on_the_wall", HINTED);
+        pickUp(player, WorldContent.RED_OCHRE_ITEM.get());
+        assertState(helper, player, "hands_on_the_wall", YOURS);
+        Players.leaveAndSucceed(helper, player);
+    }
+
     /** What the server has sent to the player's own computer about their tribe. */
     private static Object shown(ServerPlayer player) {
         return player.getData(NeoForgeRegistries.ATTACHMENT_TYPES.getValue(EvolutionCraft.id("tribe_view")));
+    }
+
+    private static void eat(ServerPlayer player, Item food) {
+        new ItemStack(food).finishUsingItem(player.level(), player);
+    }
+
+    private static void pickUp(ServerPlayer player, Item item) {
+        player.getInventory().add(new ItemStack(item));
+        player.inventoryMenu.broadcastChanges();
     }
 }

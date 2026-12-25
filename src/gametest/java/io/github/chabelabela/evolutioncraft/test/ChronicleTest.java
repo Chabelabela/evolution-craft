@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.test;
 
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.KNOWN;
 
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Kind;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -51,6 +53,16 @@ final class ChronicleTest {
     static void everythingHasItsOwnPlaceOnTheWall(GameTestHelper helper) {
         List<Integer> places = all(helper).stream().map(Discovery::place).sorted().toList();
         helper.assertValueEqual(places, places.stream().distinct().toList(), "places");
+        helper.succeed();
+    }
+
+    static void everyHiddenAdvancementBelongsToADiscovery(GameTestHelper helper) {
+        List<Identifier> wrong = helper.getLevel().getServer().getAdvancements().getAllAdvancements().stream()
+                .map(advancement -> advancement.id())
+                .filter(id -> id.getNamespace().equals(EvolutionCraft.ID))
+                .filter(id -> !all(helper).containsKey(id.withPath(path -> path.replaceFirst("^knowledge/", ""))))
+                .toList();
+        helper.assertValueEqual(wrong, List.of(), "advancements without a discovery");
         helper.succeed();
     }
 

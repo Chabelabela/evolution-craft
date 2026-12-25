@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "picked_up": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "evolutioncraft:red_ochre"
+          }
+        ]
+      }
+    }
+  }
+}

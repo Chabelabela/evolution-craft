@@ -1752,7 +1752,7 @@ git add -A && git commit -m "feat: remember what players and their tribes know"
 - Create: `src/main/resources/data/evolutioncraft/tags/item/cooked_meat.json`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/DiscoveryWatcher.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/KnowledgeTest.java`:
 
@@ -1847,12 +1847,12 @@ git add -A && git commit -m "feat: remember what players and their tribes know"
          List<Kind> kinds = all(helper).stream().map(Discovery::kind).toList();
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:knowledge/*'`
 Expected: `2 required tests failed`, `eating_cooked_meat_is_a_discovery` and `picking_up_red_ochre_is_a_discovery`
 
-- [ ] **Step 3: Write the hidden advancements**
+- [x] **Step 3: Write the hidden advancements**
 
 An advancement without a `display` stays hidden: no message, no sound, and players' computers never hear of it.
 
@@ -1906,7 +1906,7 @@ An advancement without a `display` stays hidden: no message, no sound, and playe
 }
 ```
 
-- [ ] **Step 4: Turn them into discoveries**
+- [x] **Step 4: Turn them into discoveries**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/DiscoveryWatcher.java`:
 
@@ -1951,12 +1951,12 @@ final class DiscoveryWatcher {
 }
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 52 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -1965,7 +1965,7 @@ Expected: `All 52 required tests passed`
 | In `tags/item/cooked_meat.json`, add `"minecraft:cooked_cod"` | `knowledge/eating_cooked_meat_is_a_discovery` |
 | Rename `advancement/knowledge/cooked_meat.json` to `cooked_flesh.json` | `chronicle/every_hidden_advancement_belongs_to_a_discovery` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: notice eating cooked meat and picking up red ochre"
