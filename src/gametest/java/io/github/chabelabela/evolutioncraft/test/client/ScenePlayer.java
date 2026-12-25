@@ -1,5 +1,6 @@
 package io.github.chabelabela.evolutioncraft.test.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -12,6 +13,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.world.level.ChunkPos;
@@ -25,6 +28,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import org.lwjgl.sdl.SDLKeyboard;
 
 /** Plays scenes in the real game and takes pictures of them. tools/play.sh starts it and explains the steps of a scene. */
 @EventBusSubscriber(modid = EvolutionCraft.ID, value = Dist.CLIENT)
@@ -147,6 +151,24 @@ final class ScenePlayer {
                 KeyMapping.click(held.getKey());
                 held.setDown(true);
                 pause = (int) (Float.parseFloat(words[2]) * 20);
+            }
+            case "press" -> {
+                int scancode = InputConstants.getKey("key.keyboard." + words[1]).getValue();
+                var key = new KeyEvent(scancode, SDLKeyboard.SDL_GetKeyFromScancode(scancode, (short) 0, false), 0, false);
+                minecraft.keyboardHandler.keyPress(minecraft.getWindow().handle(), 1, key);
+                minecraft.keyboardHandler.keyPress(minecraft.getWindow().handle(), 0, key);
+            }
+            case "mouse" -> {
+                minecraft.mouseHandler.onMove(minecraft.getWindow().handle(), Double.parseDouble(words[1]), Double.parseDouble(words[2]), 0, 0);
+                pause = 2; // it has to arrive on the screen before a click
+            }
+            case "click" -> {
+                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), new MouseButtonInfo(1, 0), 1);
+                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), new MouseButtonInfo(1, 0), 0);
+            }
+            case "window" -> {
+                minecraft.getWindow().setWindowed(Integer.parseInt(words[1]), Integer.parseInt(words[2]));
+                pause = 10;
             }
             case "shot" -> Screenshot.grab(minecraft.gameDirectory, words[1] + ".png", minecraft.gameRenderer.mainRenderTarget(), 1, message -> {
             });

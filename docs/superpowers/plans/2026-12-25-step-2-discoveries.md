@@ -35,7 +35,7 @@
 | The first page, and one more when all three finds are told | A fourth kind of entry, `page`. It needs no telling and is there as soon as the tribe knows what it needs |
 | At the bottom is what's still needed to end the age | The three things from section 11: ten discoveries with Hands on the Wall among them, three members, and a hand print near home. Nobody can paint a hand print before step 9, so that one is always listed |
 | How far the thinking is | One stroke for every thought the idea takes, red once it's done |
-| A short line on the screen the first time it matters | "Press J to open your Chronicle", until it has been opened once in this world |
+| A short line on the screen the first time it matters | "Press J to open your Chronicle", until it has been opened once in this world. Whatever else is written in that place stays for two seconds first |
 | 15 drawings | 17. The first and the last page need something to click on too |
 
 The spec leaves these open. They're decided here, and Task 9 puts them where the owner sees them:
@@ -66,6 +66,7 @@ Java packages start with `io.github.chabelabela.evolutioncraft`, in `src/main/ja
 | `client/ChronicleScreen` | The cave wall |
 | `client/OpenChronicle` | The key, the button in the inventory, and the line that names the key |
 | `client/Seen` | What the player has looked at already |
+| `mixin/HudAccessor` | How long the line above the hotbar still stays |
 | `src/main/resources/data/evolutioncraft/evolutioncraft/knowledge/` | The 17 entries |
 | `src/main/resources/data/evolutioncraft/advancement/knowledge/` | The hidden advancements |
 | `src/main/resources/assets/evolutioncraft/lang/en_us.json` | All words |
@@ -2757,9 +2758,10 @@ Tests in the game can't see the screen, so this part is checked with pictures.
 - Modify: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/client/ScenePlayer.java`, `tools/play.sh`
 - Create: `tools/scenes/chronicle.txt`, `tools/scenes/discoveries.txt`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/client/Seen.java`, `ChronicleContent.java`, `ChronicleScreen.java`, `OpenChronicle.java`
-- Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
+- Create: `src/main/java/io/github/chabelabela/evolutioncraft/mixin/HudAccessor.java`
+- Modify: `src/main/resources/evolutioncraft.mixins.json`, `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Let scenes use keys, the mouse and other window sizes**
+- [x] **Step 1: Let scenes use keys, the mouse and other window sizes**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/client/ScenePlayer.java`:
 
@@ -2822,7 +2824,7 @@ Tests in the game can't see the screen, so this part is checked with pictures.
  #   shot name          save a picture as name.png
 ```
 
-- [ ] **Step 2: Write two scenes**
+- [x] **Step 2: Write two scenes**
 
 After `press j` there's always a `wait 1`. Opening a screen moves the mouse to the middle, and a click before that is lost.
 
@@ -2914,6 +2916,8 @@ wait 1
 hold use 0.1 # picks it up
 wait 1
 shot discoveries-ochre
+wait 3
+shot discoveries-line
 press j
 wait 1
 shot discoveries-before-dying
@@ -2953,7 +2957,7 @@ wait 1
 shot discoveries-everything
 ```
 
-- [ ] **Step 3: Remember what the player has looked at**
+- [x] **Step 3: Remember what the player has looked at**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/Seen.java`:
 
@@ -3013,7 +3017,7 @@ final class Seen {
 }
 ```
 
-- [ ] **Step 4: Decide what the Chronicle says**
+- [x] **Step 4: Decide what the Chronicle says**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/ChronicleContent.java`:
 
@@ -3111,7 +3115,7 @@ record ChronicleContent(List<Entry> entries, StillNeeded stillNeeded) {
 }
 ```
 
-- [ ] **Step 5: Paint the wall**
+- [x] **Step 5: Paint the wall**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/ChronicleScreen.java`:
 
@@ -3282,7 +3286,37 @@ final class ChronicleScreen extends Screen {
 }
 ```
 
-- [ ] **Step 6: Open it**
+- [x] **Step 6: Open it**
+
+Minecraft keeps to itself how long the line above the hotbar still stays. Without knowing that, "Press J …" would wipe away the name of a discovery, sometimes after a blink.
+
+`src/main/java/io/github/chabelabela/evolutioncraft/mixin/HudAccessor.java`:
+
+```java
+package io.github.chabelabela.evolutioncraft.mixin;
+
+import net.minecraft.client.gui.Hud;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+/** How many ticks the line above the hotbar still stays. */
+@Mixin(Hud.class)
+public interface HudAccessor {
+    @Accessor("overlayMessageTime")
+    int evolutioncraft$overlayMessageTime();
+}
+```
+
+`src/main/resources/evolutioncraft.mixins.json`:
+
+```diff
+@@ -10,4 +10,5 @@
+   ],
+   "client": [
++    "HudAccessor",
+     "MultiPlayerGameModeMixin",
+     "TutorialStepsMixin"
+```
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/OpenChronicle.java`:
 
@@ -3291,6 +3325,7 @@ package io.github.chabelabela.evolutioncraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.mixin.HudAccessor;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ImageButton;
@@ -3332,8 +3367,8 @@ final class OpenChronicle {
         while (KEY.consumeClick()) {
             minecraft.gui.setScreen(new ChronicleScreen());
         }
-        // The line fades after three seconds, so it's written again before that
-        if (minecraft.gui.screen() == null && minecraft.player.tickCount % 40 == 0 && Seen.nothing()) {
+        // A line begins to fade in its last 20 ticks. Writing ours only then keeps it steady, and gives every other line two seconds
+        if (minecraft.gui.screen() == null && ((HudAccessor) minecraft.gui.hud).evolutioncraft$overlayMessageTime() <= 20 && Seen.nothing()) {
             minecraft.gui.hud.setOverlayMessage(Component.translatable("message.evolutioncraft.open_chronicle", KEY.getTranslatedKeyMessage()), false);
         }
     }
@@ -3384,17 +3419,17 @@ final class OpenChronicle {
  }
 ```
 
-- [ ] **Step 7: See that everything still works**
+- [x] **Step 7: See that everything still works**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 57 required tests passed`
 
-- [ ] **Step 8: Play both scenes**
+- [x] **Step 8: Play both scenes**
 
 Run: `tools/play.sh tools/scenes/chronicle.txt`, then the same with `tools/scenes/discoveries.txt`
-Expected: 10 and 10 pictures in `build/scene/screenshots`
+Expected: 10 and 11 pictures in `build/scene/screenshots`
 
-- [ ] **Step 9: Look at every picture**
+- [x] **Step 9: Look at every picture**
 
 | Picture | Must show |
 |---|---|
@@ -3409,6 +3444,7 @@ Expected: 10 and 10 pictures in `build/scene/screenshots`
 | `chronicle-smallest`, `chronicle-default` | The same in the smallest window and in the one the game starts with. Nothing overlaps |
 | `discoveries-meat` | "Cooked Meat: new in your Chronicle (J)" right after eating |
 | `discoveries-ochre` | "Hands on the Wall: new in your Chronicle (J)" right after picking up the ochre |
+| `discoveries-line` | "Press J to open your Chronicle" is back, because nobody has opened it yet |
 | `discoveries-before-dying`, `discoveries-after-dying` | A half-finished hand, and then only a smudge in its place. Everything that was told is still there |
 | `discoveries-inventory`, `discoveries-inventory-moved` | A button with a red hand next to the recipe book. It moves along when the book opens |
 | `discoveries-from-inventory`, `discoveries-back-in-inventory` | The button opens the Chronicle, and Escape leads back to the inventory |
@@ -3417,7 +3453,7 @@ Expected: 10 and 10 pictures in `build/scene/screenshots`
 
 Then check the log: `grep -iE "error\]|missing (model|texture)|evolutioncraft.*(not found|failed)" build/scene/game.log` should only find two lines, about Vulkan and about sound. Those are normal on a machine without a graphics card and speakers.
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add -A && git commit -m "feat: open the Chronicle"

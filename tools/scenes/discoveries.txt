@@ -1,0 +1,64 @@
+# Two discoveries that really happen, what's left after dying and after a break, and the button in the inventory
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule immediate_respawn true
+/time set noon
+/evolutioncraft learn evolutioncraft:sharp_edge
+/evolutioncraft learn evolutioncraft:carried_fire
+/give @s cooked_beef
+/effect give @s hunger 2 250
+look 0 -40
+wait 2
+hold use 2 # eats
+shot discoveries-meat
+/evolutioncraft tell
+/evolutioncraft learn evolutioncraft:others_like_us
+/evolutioncraft learn evolutioncraft:kindling
+/fill ~-2 ~-1 ~1 ~2 ~-1 ~3 grass_block
+/fill ~-2 ~ ~1 ~2 ~2 ~3 air
+/setblock ~ ~ ~2 evolutioncraft:red_ochre
+look 0 37
+wait 1
+hold use 0.1 # picks it up
+wait 1
+shot discoveries-ochre
+wait 3
+shot discoveries-line
+press j
+wait 1
+shot discoveries-before-dying
+press escape
+/clear @s
+/kill @s # nobody has heard of the red earth
+wait 3
+press j
+wait 1
+shot discoveries-after-dying
+press escape
+press e
+wait 1
+shot discoveries-inventory
+mouse 692 334 # the recipe book, which moves everything
+click
+wait 1
+mouse 890 334
+wait 1
+shot discoveries-inventory-moved
+click
+wait 1
+shot discoveries-from-inventory
+press escape
+wait 1
+shot discoveries-back-in-inventory
+press escape
+/evolutioncraft learn everything
+wait 1
+leave
+wait 1
+open
+wait 3
+shot discoveries-no-line
+press j
+wait 1
+shot discoveries-everything

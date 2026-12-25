@@ -11,6 +11,10 @@
 #   turn 3             turn around for 3 seconds, like with the mouse
 #   hold attack 3      hold a key for 3 seconds: attack, use, forward, sneak, jump, inventory, ...
 #   hold use 0.1       one right-click. From 0.2 seconds on, Minecraft clicks again and again
+#   press j            press a key once: j, e, escape, tab, right, enter, ... This also works while a screen is open
+#   mouse 640 360      move the mouse to this point of the picture, while a screen is open
+#   click              click with the left mouse button there
+#   window 640 480     change the size of the window
 #   /time set noon     any command. If it changes something you want to see, put a wait after it
 #   shot name          save a picture as name.png
 #   tutorial           start Minecraft's tutorial from the beginning. Without this step it's switched off

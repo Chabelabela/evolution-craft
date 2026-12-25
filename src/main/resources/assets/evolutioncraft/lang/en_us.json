@@ -20,6 +20,8 @@
   "commands.evolutioncraft.tell.nothing": "%s has nothing to tell",
   "commands.evolutioncraft.think": "The tribe of %s thought about %s. Thoughts so far: %s",
   "commands.evolutioncraft.think.not_told": "The tribe of %s can't think about %s. It hasn't heard the idea, or knows it already",
+  "key.category.evolutioncraft.keys": "Evolution Craft",
+  "key.evolutioncraft.chronicle": "Open the Chronicle",
   "knowledge.evolutioncraft.awake.title": "Awake",
   "knowledge.evolutioncraft.awake.page": "I am awake. It is cold. There is no one.",
   "knowledge.evolutioncraft.sharp_edge.title": "Sharp Edge",
@@ -72,5 +74,15 @@
   "knowledge.evolutioncraft.not_the_first.title": "Not the First",
   "knowledge.evolutioncraft.not_the_first.page": "We thought that we were the first.",
   "message.evolutioncraft.discovered": "%s: new in your Chronicle (%s)",
-  "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod."
+  "message.evolutioncraft.open_chronicle": "Press %s to open your Chronicle",
+  "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod.",
+  "screen.evolutioncraft.chronicle": "Chronicle",
+  "screen.evolutioncraft.chronicle.needed": "Still needed to end this age: %s",
+  "screen.evolutioncraft.chronicle.needed.discoveries": "%s more discoveries",
+  "screen.evolutioncraft.chronicle.needed.discovery": "1 more discovery",
+  "screen.evolutioncraft.chronicle.needed.hand_print": "a hand print near home",
+  "screen.evolutioncraft.chronicle.needed.member": "1 more member",
+  "screen.evolutioncraft.chronicle.needed.members": "%s more members",
+  "screen.evolutioncraft.chronicle.told": "We think about it in the evening, at the fire.",
+  "screen.evolutioncraft.chronicle.yours": "Only I know this. If I die, it is gone. I will tell it at the fire."
 }

@@ -1,0 +1,55 @@
+# The Chronicle on the first day, every kind of entry, and other window sizes
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/time set noon
+wait 1
+shot chronicle-line
+press j
+wait 1
+shot chronicle-first
+press j
+/evolutioncraft discover evolutioncraft:sharp_edge
+wait 1
+shot chronicle-discovered
+/evolutioncraft tell
+/evolutioncraft discover evolutioncraft:hand_axe
+/evolutioncraft discover evolutioncraft:carried_fire
+/evolutioncraft discover evolutioncraft:kindling
+/evolutioncraft discover evolutioncraft:straight_stone
+/evolutioncraft tell
+/evolutioncraft think evolutioncraft:kindling 3
+/evolutioncraft discover evolutioncraft:cord
+/evolutioncraft discover evolutioncraft:hides
+/evolutioncraft discover evolutioncraft:hard_water
+wait 1
+press j
+wait 1
+mouse 270 265
+click
+wait 1
+shot chronicle-hint
+mouse 540 125
+click
+mouse 663 265 # only points at it, and gives it a faint line
+wait 1
+shot chronicle-untold
+click
+wait 1
+shot chronicle-untold-idea
+mouse 376 285
+click
+wait 1
+shot chronicle-thinking
+press right
+press right
+wait 1
+press enter
+wait 1
+shot chronicle-keyboard
+window 640 480
+wait 1
+shot chronicle-smallest
+window 854 480
+wait 1
+shot chronicle-default
