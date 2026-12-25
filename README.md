@@ -2,7 +2,7 @@
 
 A mod for Minecraft 26.4.1 with NeoForge. A tribe grows from the first sharp stone to the stars, in a realistic world where an earlier humanity did it all before.
 
-**It isn't finished, and there's no game in it yet.** So far it only has the world of the first version, the Stone Age: no monsters, villages or recipes, trees that don't fall to bare hands, and stones, flint and branches to pick up from the ground. [docs/STATUS.md](docs/STATUS.md) says what comes next.
+**It isn't finished, and there's no game in it yet.** So far it only has the world of the first version, the Stone Age: no monsters, villages, fantasy lands or recipes, trees that don't fall to bare hands, and stones, flint and branches to pick up from the ground. [docs/STATUS.md](docs/STATUS.md) says what comes next.
 
 ## Try it
 

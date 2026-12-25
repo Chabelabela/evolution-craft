@@ -31,7 +31,7 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 20 seconds |
 | the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest` | 15 seconds |
 | the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 45 seconds |
-| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 2 to 3 minutes, one scene 1 minute |
+| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 4 minutes, one scene 1 to 2 minutes |
 | `tools/screenshot.sh picture.png` | Opens the real game up to its first screen and takes a picture | 45 seconds |
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
 
@@ -60,6 +60,10 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - They only change new worlds. A world that already has a Nether keeps it.
 - The filter in `pack.mcmeta` removes every recipe and advancement in the `minecraft` namespace, so ours must be in `evolutioncraft`. It only covers packs that load before ours. NeoForge brings its own copies of some vanilla files, so the mod has to load after NeoForge (`ordering = "AFTER"` in `neoforge.mods.toml`).
 - Minecraft calls a world without a Nether and an End experimental and shows warnings. Data can't change that, so `WorldDimensionsMixin` does.
+- Which land belongs to which climate is code, not data, and the same for every normal world type. `OverworldBiomeBuilderMixin` puts real land in place of the three fantasy lands. The world type "Single Biome" still offers them, because there the player picks one.
+- `neoforge:remove_features` only reaches what a biome lists itself. Giant mushrooms are inside `dark_forest_vegetation` and grow from bone meal too, and some glow berries are inside `moss_patch_ceiling`. Those features are replaced with `{"type": "minecraft:no_op"}`, which places nothing, wherever it's used.
+- The default of a game rule is code too. `GameRulesMixin` changes it for `locator_bar`, so a player or server can still switch the bar on.
+- `TutorialStepsMixin` ends Minecraft's tutorial after its first step, moving and looking around. The player's settings remember the next step, so without the mod the tutorial goes on from there.
 - Every new creature passes through `EntityType.create`. Vanilla returns null there for monsters on peaceful difficulty, so everything that calls it can cope with that. `Banished` uses it.
 - Phantoms, patrols, village cats, sieges and wandering traders don't come from biomes. They're five separate spawners, removed with `ModifyCustomSpawnersEvent`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
@@ -69,6 +73,7 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - A test is a static method with a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`.
 - The test server's own world is a flat desert. `Wild.level(helper)` is a second dimension with normal land and always the same seed. It only exists in tests, because `src/gametest/resources` replaces the world type that the test server uses (`flat_all_dimensions`).
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
+- Nothing bigger than that area grows in it, trees and giant mushrooms for example. A test that they don't grow would always pass there, so it belongs in `Wild`.
 - `assertEntityNotPresent` without a position only looks inside that area, so it passes when the creature is next to it. `assertEntitiesPresent(type, pos, 0, distance)` looks around a place.
 - A test that has only failed to compile hasn't proved anything. Take its rule away once, see it fail, and put the rule back. In step 1 this uncovered three checks that looked at nothing, and two rules without any test.
 - The same seed gives the same land and caves, but slightly different trees each time, in plain Minecraft too. The start of a new world is a clearing, so it moves with them. Don't expect exact places or numbers.
@@ -107,6 +112,8 @@ All of these are in the source of this version. Many guides still show older nam
 ## Traps
 
 - **The height of land that isn't loaded** is the bottom of the world, without any error. Call `level.getChunk(pos)` before `getHeightmapPos`.
+- **`hasChunk` on the client's level** always says yes. Ask `level.getChunkSource().hasChunk(x, z)`.
+- **Pictures can come too early.** A busy machine draws only a few frames per second, so new land or a changed block shows up late. `wait` in a scene waits for the land and ten finished frames. On 4 cores, play at most two scenes at the same time.
 - **Speed 0 in `PlayerEvent.BreakSpeed`** makes blocks without hardness (dead coral) unbreakable, because 0 is divided by 0.
 - **The game sometimes hangs while starting** (once in about 25 starts here). The last line in the log is `Backend library: LWJGL ...`, and `jstack` gets no answer. It's a deadlock inside Minecraft's own start-up, not our code: LWJGL looks up a library (`SharedLibraryUtil.getLibraryPath`) while the online-services thread loads Java's `libextnet.so`, and each holds a lock the other needs. End it with `kill -9` and start again. Both scripts in `tools` do that by themselves.
 - **`Couldn't find matching GLX visual`:** on a virtual display the game needs `SDL_VIDEO_FORCE_EGL=1`, which both scripts set. Minecraft 26.4 opens its window with SDL, not GLFW.

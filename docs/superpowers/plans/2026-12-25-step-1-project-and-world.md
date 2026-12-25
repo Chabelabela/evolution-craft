@@ -34,7 +34,7 @@
 | The world spawn moves to the nearest starting land | To the nearest clearing in it. The game rule `respawn_radius` becomes 0 in new worlds, because Minecraft otherwise moves players up to 10 blocks away and often onto a treetop |
 | Lying on the ground | Per chunk about 3 stones and 1 or 2 flint, in forests 1 to 3 branches (always under leaves), and small patches of ochre |
 
-**Not in this step, because the spec doesn't cover it and the owner has to decide:** fantasy landscape such as the deep dark and giant mushrooms, Minecraft's tutorial that says to punch a tree, and the bar that points to other players. Task 14 puts them into `docs/STATUS.md`.
+**Not in this step, because the spec doesn't cover it and the owner has to decide:** fantasy landscape such as the deep dark and giant mushrooms, Minecraft's tutorial that says to punch a tree, and the bar that points to other players. Task 14 puts them into `docs/STATUS.md`. _The owner decided the same day to change all three. That was built right after this plan and is in section 1 of the spec._
 
 ## Files
 

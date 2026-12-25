@@ -110,4 +110,7 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-25 | Textures and models are made with code for now | Accepted | An artist can replace them later |
 | 2026-12-25 | The Stone Age spec is approved | Owner | Build it in the order of its section 17 |
 | 2026-12-25 | After the first version, the ruins of the last humanity are what gets expanded most | Owner | Version 0.1 keeps its one kind of ruin. What to add is still open |
+| 2026-12-25 | No fantasy landscape: the deep dark, mushroom islands, the pale garden, giant mushrooms and glowing cave plants are gone | Accepted | Rule 6. Real land takes their place. Later versions can't change land that's already explored |
+| 2026-12-25 | Minecraft's tutorial ends after moving and looking around | Accepted | The rest tells players to punch a tree and make planks, and neither works here |
+| 2026-12-25 | The bar that points to other players is off | Accepted | It gives away where everyone is, and it sits where the warmth display goes. A server can still switch it on |
 | 2026-12-25 | No other mod is required | Default | Less can break on a beta loader. Revisit if a library saves real work |

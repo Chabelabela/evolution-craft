@@ -27,13 +27,18 @@ A player starts alone, learns to live in the Stone Age, gathers a tribe, finds t
 | New worlds only have the overworld | Our own version of the `minecraft:normal` world type |
 | No monsters, villagers or fantasy creatures | A biome modifier removes everything in the tag `evolutioncraft:banished`. Phantoms, patrols, sieges, traders and village cats are switched off, and a check stops any that would appear another way |
 | No vanilla structures | The 52 `has_structure` biome tags are replaced with empty ones |
+| No fantasy landscape | No deep dark, mushroom islands or pale garden, no giant mushrooms, and no glowing plants in caves. Real land takes their place, see below |
 | No vanilla recipes or advancements | A `filter` in the mod's `pack.mcmeta` |
 | No experience or enchanting | Experience doesn't drop. The warmth display takes the bar's place |
 | Trees, stone and ore can't be broken by hand | Tag `evolutioncraft:needs_tool` |
+| Minecraft's tutorial ends after moving and looking around | The rest tells players to punch a tree and make planks, and neither works here |
+| The bar that points to other players is off | The game rule `locator_bar` is off by default. The bar gives away where everyone is, and it sits where the warmth display goes |
 
 All of section 1 was built in step 1. How each rule was read in detail is at the top of `docs/superpowers/plans/2026-12-25-step-1-project-and-world.md`.
 
 **Banished:** every monster except the ocelot (a real animal that Minecraft lists as a monster), and also allay, happy ghast, mooshroom, glow squid, sniffer, strider, skeleton horse, trader llama, wandering trader, villager and the iron, snow and copper golems. Commands and spawn eggs still work.
+
+**Real land instead of fantasy:** where Minecraft would put a mushroom island there's an island with the land that fits its climate, from snowy plains to desert. The pale garden becomes a dark forest, and in the deep dark the caves simply go on. Bone meal doesn't make a mushroom giant either.
 
 **Where you start:** the world spawn moves to the nearest biome in `evolutioncraft:starting_land` (plains, sunflower plains, forest, flower forest, birch forest, meadow, savanna).
 
