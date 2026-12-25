@@ -17,6 +17,7 @@
 - All code here ran in a throwaway project first, so copy it exactly. If something doesn't fit, look the name up in the game's source (`docs/DEV_NOTES.md` says where it is), not in a guide.
 - Run everything from the root of the repository. `java` should be 21 (for Gradle), and Java 25 has to be installed (for the game).
 - `./gradlew runGameTestServer` runs all tests and takes about 20 seconds. `./gradlew runGameTestServer -Ptests='evolutioncraft:banished/*'` runs one class, here `BanishedTest`. A failed test prints a line with its name and `failed at`, followed by the reason.
+- A test that only failed to compile hasn't proved anything yet. Once it passes, take its rule away for a moment (for example the `@SubscribeEvent`), see the test fail, and put the rule back.
 - Where a step says how many tests pass, one of them is Minecraft's own `minecraft:always_pass`.
 - Blocks marked `diff` show a change to a file that exists already. All others are complete new files.
 
@@ -754,7 +755,7 @@ git add -A && git commit -m "feat: remove vanilla structures, dungeons, recipes 
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/world/Banished.java`, `…/mixin/EntityTypeMixin.java`
 - Modify: `…/test/GameTests.java`, `src/main/resources/evolutioncraft.mixins.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/BanishedTest.java`:
 
@@ -779,6 +780,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.village.VillageSiege;
+import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.npc.CatSpawner;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTraderSpawner;
 import net.minecraft.world.level.CustomSpawner;
@@ -840,10 +842,11 @@ final class BanishedTest {
 
     static void lightningLeavesAPigAPig(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
-        helper.spawn(EntityTypes.PIG, pos, EntitySpawnReason.COMMAND);
+        Pig pig = helper.spawn(EntityTypes.PIG, pos, EntitySpawnReason.COMMAND);
         helper.spawn(EntityTypes.LIGHTNING_BOLT, pos, EntitySpawnReason.TRIGGERED);
-        helper.runAfterDelay(20, () -> {
-            helper.assertEntityNotPresent(EntityTypes.ZOMBIFIED_PIGLIN);
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(pig.isAlive(), "The pig turned into something else");
+            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "The lightning missed the pig");
             helper.succeed();
         });
     }
@@ -853,7 +856,7 @@ final class BanishedTest {
         helper.setBlock(new BlockPos(1, 2, 1), Blocks.SNOW_BLOCK);
         helper.setBlock(new BlockPos(1, 3, 1), Blocks.CARVED_PUMPKIN);
         helper.runAfterDelay(5, () -> {
-            helper.assertEntityNotPresent(EntityTypes.SNOW_GOLEM);
+            helper.assertEntitiesPresent(EntityTypes.SNOW_GOLEM, new BlockPos(1, 1, 1), 0, 3);
             helper.assertBlockPresent(Blocks.CARVED_PUMPKIN, new BlockPos(1, 3, 1));
             helper.succeed();
         });
@@ -872,12 +875,12 @@ final class BanishedTest {
              RecipesTest.class,
 ```
 
-- [ ] **Step 2: See that they don't compile yet**
+- [x] **Step 2: See that they don't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `Banished`
 
-- [ ] **Step 3: Write the list, and the class that uses it**
+- [x] **Step 3: Write the list, and the class that uses it**
 
 `src/main/resources/data/evolutioncraft/tags/entity_type/banished.json`:
 
@@ -966,12 +969,12 @@ public final class Banished {
 }
 ```
 
-- [ ] **Step 4: See what still gets in**
+- [x] **Step 4: See what still gets in**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:banished/*'`
 Expected: `4 required tests failed`: biomes, the ways in, the pig and the snow golem. The list and the spawners are done.
 
-- [ ] **Step 5: Take them out of the biomes, and stop every other way**
+- [x] **Step 5: Take them out of the biomes, and stop every other way**
 
 `src/main/resources/data/evolutioncraft/neoforge/biome_modifier/banish.json`:
 
@@ -1027,12 +1030,12 @@ abstract class EntityTypeMixin {
    ],
 ```
 
-- [ ] **Step 6: See all pass**
+- [x] **Step 6: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 12 required tests passed`
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: keep monsters, villagers and fantasy creatures out"
@@ -1060,9 +1063,10 @@ import net.minecraft.world.phys.Vec3;
 
 final class NoExperienceTest {
     static void orbsNeverAppear(GameTestHelper helper) {
-        ExperienceOrb.award(helper.getLevel(), Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1))), 100);
+        BlockPos pos = new BlockPos(1, 2, 1);
+        ExperienceOrb.award(helper.getLevel(), Vec3.atCenterOf(helper.absolutePos(pos)), 100);
         helper.runAfterDelay(2, () -> {
-            helper.assertEntityNotPresent(EntityTypes.EXPERIENCE_ORB);
+            helper.assertEntitiesPresent(EntityTypes.EXPERIENCE_ORB, pos, 0, 3);
             helper.succeed();
         });
     }
@@ -1418,6 +1422,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ServerLevelData;
@@ -1425,13 +1430,34 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 final class StartingLandTest {
-    static void aNewWorldStartsInAClearing(GameTestHelper helper) {
+    static void aNewWorldStartsInLivableLand(GameTestHelper helper) {
         ServerLevel wild = Wild.level(helper);
         ServerLevelData data = wild.getServer().getWorldData().overworldData();
         var event = NeoForge.EVENT_BUS.post(new LevelEvent.CreateSpawnPosition(wild, data));
         helper.assertTrue(event.isCanceled(), "Minecraft still chooses the spawn itself");
 
-        BlockPos start = data.getRespawnData().pos();
+        assertClearing(helper, wild, data.getRespawnData().pos());
+        helper.assertValueEqual(wild.getGameRules().get(GameRules.RESPAWN_RADIUS), 0, "spread of the players around the spawn");
+        helper.succeed();
+    }
+
+    /** Most ground in a forest is under trees, so here it really has to search. */
+    static void inAForestItFindsAClearing(GameTestHelper helper) {
+        ServerLevel wild = Wild.level(helper);
+        BlockPos forest = Wild.nearest(wild, biome -> biome.is(Biomes.BIRCH_FOREST));
+        for (int spot = 0; spot < 9; spot++) {
+            BlockPos center = forest.offset((spot % 3 - 1) * 24, 0, (spot / 3 - 1) * 24);
+            assertClearing(helper, wild, StartingLand.findClearing(wild, center).orElseThrow());
+        }
+        helper.succeed();
+    }
+
+    static void withoutStartingLandMinecraftChooses(GameTestHelper helper) {
+        helper.assertValueEqual(StartingLand.find(helper.getLevel()), Optional.empty(), "start in a world that is all desert");
+        helper.succeed();
+    }
+
+    private static void assertClearing(GameTestHelper helper, ServerLevel wild, BlockPos start) {
         helper.assertTrue(wild.getBiome(start).is(StartingLand.TAG), "The start is in " + wild.getBiome(start).getRegisteredName());
         for (BlockPos column : BlockPos.betweenClosed(start.offset(-2, 0, -2), start.offset(2, 0, 2))) {
             wild.getChunk(column);
@@ -1439,13 +1465,6 @@ final class StartingLandTest {
             helper.assertTrue(Math.abs(top.getY() - start.getY()) <= 1, "Something high at " + top.toShortString());
             helper.assertTrue(wild.getBlockState(top.below()).is(BlockTags.SUBSTRATE_OVERWORLD), "No earth at " + top.toShortString());
         }
-        helper.assertValueEqual(wild.getGameRules().get(GameRules.RESPAWN_RADIUS), 0, "spread of the players around the spawn");
-        helper.succeed();
-    }
-
-    static void withoutStartingLandMinecraftChooses(GameTestHelper helper) {
-        helper.assertValueEqual(StartingLand.find(helper.getLevel()), Optional.empty(), "start in a world that is all desert");
-        helper.succeed();
     }
 }
 ```
@@ -1543,11 +1562,13 @@ public final class StartingLand {
         ServerChunkCache chunks = level.getChunkSource();
         BlockPos origin = chunks.getGenerator().getOrigin(chunks.randomState()).getMiddleBlockPosition(level.getSeaLevel());
         Pair<BlockPos, Holder<Biome>> land = level.findClosestBiome3d(biome -> biome.is(TAG), origin, LAND_RADIUS, 32, 64);
-        if (land == null) {
-            return Optional.empty();
-        }
+        return land == null ? Optional.empty() : findClearing(level, land.getFirst());
+    }
+
+    /** The nearest clearing. If there's none, the nearest open ground has to do. */
+    public static Optional<BlockPos> findClearing(ServerLevel level, BlockPos center) {
         BlockPos firstOpenGround = null;
-        for (BlockPos column : BlockPos.spiralAround(land.getFirst(), GROUND_RADIUS, Direction.EAST, Direction.SOUTH)) {
+        for (BlockPos column : BlockPos.spiralAround(center, GROUND_RADIUS, Direction.EAST, Direction.SOUTH)) {
             BlockPos top = top(level, column);
             if (isOpenGround(level, top)) {
                 if (isClearing(level, top)) {
@@ -1587,7 +1608,7 @@ public final class StartingLand {
 - [ ] **Step 5: See all pass**
 
 Run: `./gradlew runGameTestServer`
-Expected: `All 19 required tests passed`
+Expected: `All 20 required tests passed`
 
 - [ ] **Step 6: Commit**
 
@@ -2198,7 +2219,7 @@ Expected: `19`
 - [ ] **Step 8: See all pass**
 
 Run: `./gradlew runGameTestServer`
-Expected: `All 25 required tests passed`
+Expected: `All 26 required tests passed`
 
 - [ ] **Step 9: Commit**
 
@@ -2542,7 +2563,7 @@ Ochre comes in patches. Rivers get more tries, because most of a river is water:
 - [ ] **Step 7: See all pass**
 
 Run: `./gradlew runGameTestServer`
-Expected: `All 27 required tests passed`
+Expected: `All 28 required tests passed`
 
 - [ ] **Step 8: Commit**
 
@@ -2833,7 +2854,7 @@ Expected: `1 required tests failed`, with `Dark earth under only 0 of … column
 - [ ] **Step 7: See all pass**
 
 Run: `./gradlew runGameTestServer`
-Expected: `All 29 required tests passed`
+Expected: `All 30 required tests passed`
 
 - [ ] **Step 8: Commit**
 
@@ -2965,7 +2986,7 @@ public final class WorldOrigin extends SavedData {
 - [ ] **Step 4: See all pass**
 
 Run: `./gradlew runGameTestServer`
-Expected: `All 30 required tests passed`
+Expected: `All 31 required tests passed`
 
 - [ ] **Step 5: Commit**
 
@@ -3335,6 +3356,7 @@ Take out what the project itself now shows (the build files, the example of a te
 - The same seed gives the same land and caves but slightly different trees each time, in plain Minecraft too. Tests must not expect exact places or numbers.
 - Speed 0 in `PlayerEvent.BreakSpeed` makes a block without hardness unbreakable (0 divided by 0).
 - A world without the Nether and the End counts as experimental. Data can't change that, only the mixin.
+- `assertEntityNotPresent` without a position only looks inside the test's own area, which is a single block here, and so it always passes. Use `assertEntitiesPresent(type, pos, 0, distance)`.
 - Entity types are constants in `EntityTypes`, not `EntityType`. `Block.column` makes a shape, `BlockSoundSets` holds the sounds, `PushReaction.POPPED` was `DESTROY`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
 
@@ -3350,4 +3372,4 @@ git add -A && git commit -m "docs: record that build step 1 is done"
 git push -u origin HEAD
 ```
 
-Expected: `BUILD SUCCESSFUL`, `All 30 required tests passed`, and a green run on GitHub.
+Expected: `BUILD SUCCESSFUL`, `All 31 required tests passed`, and a green run on GitHub.

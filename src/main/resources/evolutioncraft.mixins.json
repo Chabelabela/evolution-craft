@@ -3,6 +3,7 @@
   "package": "io.github.chabelabela.evolutioncraft.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "EntityTypeMixin",
     "WorldDimensionsMixin"
   ],
   "injectors": {
