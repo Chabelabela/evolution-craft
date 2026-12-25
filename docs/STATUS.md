@@ -13,8 +13,7 @@ Version 0.1, the Stone Age, is designed and approved. **Build step 1 of 9, "Proj
 
 ## Next
 
-1. Ask the owner about the ice crystals, the first question below. Taking them out is a small change.
-2. Write the plan for build step 2, "Discoveries" (sections 2 and 17 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`), with the `writing-plans` skill, and build it.
+Build step 2, "Discoveries" (sections 2 and 17 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. **Wait for the owner's go-ahead.** They didn't want it started yet.
 
 ## Later
 
@@ -22,7 +21,7 @@ Version 0.1, the Stone Age, is designed and approved. **Build step 1 of 9, "Proj
 
 ## Open questions for the owner
 
-- **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. They aren't plants, so the last decision doesn't cover them. Suggestion: take them out as well, because later versions can't change land that has already been explored.
+- **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. The owner keeps them and will change their purpose. To what is still open, so don't change them until the owner says.
 - **Licence:** none chosen, so for now nobody else may copy or change the mod. Needed before the first release.
 - **Name:** check that "Evolution Craft" is still free on Modrinth and CurseForge before the first release.
 
@@ -34,3 +33,4 @@ Version 0.1, the Stone Age, is designed and approved. **Build step 1 of 9, "Proj
 | 2026-12-25 | Spec approved, everything merged into `main`. New wish: expand the last humanity's ruins later |
 | 2026-12-25 | Build step 1 planned and built: the project, checks on GitHub, and the world |
 | 2026-12-25 | The owner approved three more changes to the world: no fantasy landscape, no tutorial about trees, no bar that points to others. Built, and step 1 merged into `main` |
+| 2026-12-25 | The owner keeps the ice crystals and will change their purpose. Nothing built for it |
