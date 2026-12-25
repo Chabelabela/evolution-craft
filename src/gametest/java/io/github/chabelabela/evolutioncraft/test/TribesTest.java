@@ -1,5 +1,10 @@
 package io.github.chabelabela.evolutioncraft.test;
 
+import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
+import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
+
+import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
+import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.tribe.Tribe;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import java.util.Set;
@@ -29,18 +34,27 @@ final class TribesTest {
         Players.leaveAndSucceed(helper, one, other);
     }
 
-    static void tribesAreSaved(GameTestHelper helper) {
+    static void tribesAreSavedWithWhatTheyKnow(GameTestHelper helper) {
         ServerPlayer one = Players.join(helper);
         ServerPlayer other = Players.join(helper);
         MinecraftServer server = helper.getLevel().getServer();
         server.getDataStorage().saveAndJoin(); // The first save always works. What changes after it has to be saved too
 
         Tribes.join(one, Tribes.of(other));
+        Players.learn(one, "sharp_edge", "carried_fire");
+        Knowledge.discover(one, discovery("kindling"));
+        Knowledge.discover(one, discovery("hides"));
+        Knowledge.tell(one);
+        Knowledge.think(one, discovery("kindling"), 3);
+        var knowledge = Knowledge.of(one).tribe();
+        assertState(helper, one, "kindling", DiscoveryState.TOLD);
         server.getDataStorage().saveAndJoin();
 
         var file = new SavedDataStorage(server.getWorldPath(LevelResource.DATA), server.getFixerUpper(), server.registryAccess());
         Tribe loaded = file.get(Tribes.TYPE).of(one.getUUID());
         helper.assertValueEqual(loaded.players(), Set.of(one.getUUID(), other.getUUID()), "players after loading");
+        helper.assertValueEqual(Knowledge.of(loaded), knowledge, "knowledge after loading");
+        helper.assertValueEqual(Knowledge.of(loaded).ideas().firstEntry().getKey(), discovery("kindling"), "the idea it heard first");
         Players.leaveAndSucceed(helper, one, other);
     }
 }

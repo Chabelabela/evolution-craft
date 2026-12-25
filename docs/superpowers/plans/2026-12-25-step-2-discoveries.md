@@ -1235,7 +1235,7 @@ git add -A && git commit -m "feat: add the discoveries of the Stone Age and thei
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/KnowledgeContent.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/Players.java`:
 
@@ -1480,12 +1480,12 @@ The new test here plays the whole age: it discovers whatever is possible until n
              LyingBlockTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:knowledge/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `Knowledge`
 
-- [ ] **Step 3: Save and send it**
+- [x] **Step 3: Save and send it**
 
 A tribe has one attachment, a player has two: what they haven't told yet, and a copy of what their tribe knows. The copy is only for the player's own screen. The server never reads it, because it can be missing for a moment while someone comes into the world.
 
@@ -1583,7 +1583,7 @@ public final class KnowledgeContent {
 }
 ```
 
-- [ ] **Step 4: Let it grow**
+- [x] **Step 4: Let it grow**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Knowledge.java`:
 
@@ -1721,12 +1721,12 @@ public final class Knowledge {
  }
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 49 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -1738,7 +1738,7 @@ Expected: `All 49 required tests passed`
 | In `Knowledge.show(MinecraftServer, Tribe)`, add `.limit(1)` before `.forEach` | `knowledge/what_one_player_tells_everyone_in_the_tribe_knows` |
 | In `great_beast.json`, `bound_stone` to `bond_stone` | `chronicle/everything_can_be_discovered` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: remember what players and their tribes know"

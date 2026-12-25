@@ -1,0 +1,120 @@
+package io.github.chabelabela.evolutioncraft.knowledge;
+
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.tribe.JoinedTribeEvent;
+import io.github.chabelabela.evolutioncraft.tribe.Tribe;
+import io.github.chabelabela.evolutioncraft.tribe.Tribes;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.SequencedSet;
+import net.minecraft.core.Registry;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+/** What players and their tribes know, and how it grows. Asking works on both sides, on the client only about its own player. */
+@EventBusSubscriber(modid = EvolutionCraft.ID)
+public final class Knowledge {
+    private Knowledge() {
+    }
+
+    public static PlayerKnowledge<ResourceKey<Discovery>> of(Player player) {
+        return new PlayerKnowledge<>(discoveries(player)::getValue, player.getData(KnowledgeContent.UNTOLD), tribeView(player).knowledge());
+    }
+
+    public static TribeKnowledge<ResourceKey<Discovery>> of(Tribe tribe) {
+        return tribe.getData(KnowledgeContent.TRIBE);
+    }
+
+    /** What the player's tribe still needs to end the age. */
+    public static StillNeeded stillNeeded(Player player) {
+        TribeView tribe = tribeView(player);
+        int discoveries = (int) discoveries(player).listElements()
+                .filter(discovery -> discovery.value().kind() == Kind.HANDS_ON || discovery.value().kind() == Kind.IDEA)
+                .filter(discovery -> tribe.knowledge().known().contains(discovery.key()))
+                .count();
+        // Nobody can paint a hand print yet, that comes in a later step
+        return StillNeeded.with(discoveries, tribe.knowledge().known().contains(Discovery.HANDS_ON_THE_WALL), tribe.members(), false);
+    }
+
+    /** Something happened to this player. Whether it counts depends on what they know already. */
+    public static boolean discover(ServerPlayer player, ResourceKey<Discovery> discovery) {
+        if (!of(player).canHappen(discovery)) {
+            return false;
+        }
+        SequencedSet<ResourceKey<Discovery>> untold = new LinkedHashSet<>(player.getData(KnowledgeContent.UNTOLD));
+        untold.add(discovery);
+        player.setData(KnowledgeContent.UNTOLD, untold);
+        player.sendOverlayMessage(Component.translatable("message.evolutioncraft.discovered",
+                Discovery.text(discovery, "title"), Component.keybind("key.evolutioncraft.chronicle")));
+        return true;
+    }
+
+    /** The player tells the tribe everything it hasn't heard yet. Returns what that was. */
+    public static List<ResourceKey<Discovery>> tell(ServerPlayer player) {
+        List<ResourceKey<Discovery>> told = List.copyOf(player.getData(KnowledgeContent.UNTOLD));
+        change(player, of(player).tell());
+        player.removeData(KnowledgeContent.UNTOLD);
+        return told;
+    }
+
+    /** The player's tribe thinks about an idea that it has heard. */
+    public static void think(ServerPlayer player, ResourceKey<Discovery> idea, int thoughts) {
+        change(player, of(player).tribe().think(idea, thoughts, discoveries(player).getValueOrThrow(idea).thoughts()));
+    }
+
+    /** The player's tribe knows this from now on, whatever it needs. */
+    public static void learn(ServerPlayer player, ResourceKey<Discovery> discovery) {
+        change(player, of(player).tribe().learn(discovery));
+    }
+
+    private static void change(ServerPlayer player, TribeKnowledge<ResourceKey<Discovery>> knowledge) {
+        Tribe tribe = Tribes.of(player);
+        tribe.setData(KnowledgeContent.TRIBE, knowledge);
+        show(player.level().getServer(), tribe);
+    }
+
+    private static Registry<Discovery> discoveries(Player player) {
+        return player.registryAccess().lookupOrThrow(Discovery.REGISTRY);
+    }
+
+    private static TribeView tribeView(Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            Tribe tribe = Tribes.of(serverPlayer);
+            return new TribeView(of(tribe), tribe.players().size());
+        }
+        return player.getData(KnowledgeContent.TRIBE_VIEW);
+    }
+
+    private static void show(MinecraftServer server, Tribe tribe) {
+        tribe.playersOnline(server).forEach(Knowledge::show);
+    }
+
+    private static void show(ServerPlayer player) {
+        player.setData(KnowledgeContent.TRIBE_VIEW, tribeView(player));
+    }
+
+    @SubscribeEvent
+    static void showAfterLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        show(event.getEntity());
+    }
+
+    @SubscribeEvent
+    static void showAfterDying(PlayerEvent.PlayerRespawnEvent event) {
+        show(event.getEntity());
+    }
+
+    /** Whoever joins a tribe brings everything their old one knows. */
+    @SubscribeEvent
+    static void poolWhatBothTribesKnow(JoinedTribeEvent event) {
+        MinecraftServer server = event.player().level().getServer();
+        event.tribe().setData(KnowledgeContent.TRIBE, of(event.tribe()).pool(of(event.before())));
+        show(server, event.tribe());
+        show(server, event.before());
+    }
+}

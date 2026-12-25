@@ -58,5 +58,6 @@
   "knowledge.evolutioncraft.hard_water.page": "A piece of water that does not melt. It bites better than any stone we have broken. We did not break this one.",
   "knowledge.evolutioncraft.not_the_first.title": "Not the First",
   "knowledge.evolutioncraft.not_the_first.page": "We thought that we were the first.",
+  "message.evolutioncraft.discovered": "%s: new in your Chronicle (%s)",
   "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod."
 }

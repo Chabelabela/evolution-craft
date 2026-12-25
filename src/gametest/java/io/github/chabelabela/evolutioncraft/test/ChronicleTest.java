@@ -1,14 +1,34 @@
 package io.github.chabelabela.evolutioncraft.test;
 
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.KNOWN;
+
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Kind;
+import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerPlayer;
 
 /** Things that are easy to forget when adding a discovery. */
 final class ChronicleTest {
+    /** Also finds needs that are misspelled, or that go round in a circle. */
+    static void everythingCanBeDiscovered(GameTestHelper helper) {
+        ServerPlayer player = Players.join(helper);
+        List<ResourceKey<Discovery>> possible;
+        do {
+            possible = all(helper).registryKeySet().stream().filter(discovery -> Knowledge.of(player).canHappen(discovery)).toList();
+            possible.forEach(discovery -> Knowledge.learn(player, discovery));
+        } while (!possible.isEmpty());
+        List<ResourceKey<Discovery>> never = all(helper).registryKeySet().stream()
+                .filter(discovery -> Knowledge.of(player).state(discovery) != KNOWN)
+                .toList();
+        helper.assertValueEqual(never, List.of(), "what nobody can ever discover");
+        Players.leaveAndSucceed(helper, player);
+    }
+
     static void everythingHasItsWords(GameTestHelper helper) {
         List<String> missing = new ArrayList<>();
         all(helper).listElements().forEach(discovery -> {

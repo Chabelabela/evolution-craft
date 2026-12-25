@@ -1,11 +1,16 @@
 package io.github.chabelabela.evolutioncraft.test;
 
 import com.mojang.authlib.GameProfile;
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
+import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
+import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 
@@ -31,5 +36,19 @@ final class Players {
             helper.getLevel().getServer().getPlayerList().remove(player);
         }
         helper.succeed();
+    }
+
+    static ResourceKey<Discovery> discovery(String name) {
+        return ResourceKey.create(Discovery.REGISTRY, EvolutionCraft.id(name));
+    }
+
+    static void learn(ServerPlayer player, String... names) {
+        for (String name : names) {
+            Knowledge.learn(player, discovery(name));
+        }
+    }
+
+    static void assertState(GameTestHelper helper, ServerPlayer player, String name, DiscoveryState expected) {
+        helper.assertValueEqual(Knowledge.of(player).state(discovery(name)), expected, name);
     }
 }

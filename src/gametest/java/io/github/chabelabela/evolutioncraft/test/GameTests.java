@@ -34,6 +34,7 @@ final class GameTests {
             ContentTest.class,
             DimensionsTest.class,
             GroundTest.class,
+            KnowledgeTest.class,
             LocatorBarTest.class,
             LyingBlockTest.class,
             NeedsToolTest.class,
