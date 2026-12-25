@@ -1,0 +1,9 @@
+# The warning in a world that wasn't made with the mod
+world 1 survival
+wait 5
+leave
+wait 2
+delete data/evolutioncraft/origin.dat
+open
+wait 6
+shot other-world

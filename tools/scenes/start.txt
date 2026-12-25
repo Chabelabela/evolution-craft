@@ -1,0 +1,13 @@
+# A new player's first look around
+world 1 survival
+wait 8
+shot start-south
+look 90 10
+wait 1
+shot start-west
+look 180 10
+wait 1
+shot start-north
+look 270 10
+wait 1
+shot start-east

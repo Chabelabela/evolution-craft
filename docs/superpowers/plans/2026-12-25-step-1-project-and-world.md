@@ -3019,7 +3019,7 @@ git add -A && git commit -m "feat: warn in worlds that were made without the mod
 - Create: `tools/scenes/start.txt`, `tools/scenes/hands.txt`, `tools/scenes/lands.txt`, `tools/scenes/other-world.txt`
 - Modify: `build.gradle`
 
-- [ ] **Step 1: Write the player**
+- [x] **Step 1: Write the player**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/client/ScenePlayer.java`:
 
@@ -3156,7 +3156,7 @@ final class ScenePlayer {
              type = 'gameTestServer'
 ```
 
-- [ ] **Step 2: Write the script that starts it**
+- [x] **Step 2: Write the script that starts it**
 
 `tools/play.sh`:
 
@@ -3232,7 +3232,7 @@ exit 1
 
 Run: `chmod +x tools/play.sh`
 
-- [ ] **Step 3: Write the scenes**
+- [x] **Step 3: Write the scenes**
 
 `tools/scenes/start.txt`:
 
@@ -3291,24 +3291,30 @@ world 0 creative
 wait 5
 /gamerule send_command_feedback false
 /time set noon
-/spreadplayers -150 -120 0 12 under 80 false @s
-wait 8
-look 0 35
-wait 1
+/tp 105 150 48
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 30
+wait 3
 shot lands-forest
-/spreadplayers 960 576 0 8 under 80 false @s
-wait 8
-look 0 35
-wait 1
+/tp 200 150 220
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
+shot lands-savanna
+/tp 981 150 563
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
 shot lands-stony-shore
-/spreadplayers 544 -1664 0 8 false @s
-wait 8
-look 0 35
-wait 1
+/tp 612 150 -1720
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
 shot lands-badlands
-/spreadplayers 96 96 0 8 under 80 false @s
-wait 5
 /gamemode spectator
+/tp 96 150 96
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
 /fill ~2 ~-14 ~-12 ~14 ~10 ~12 air
 /effect give @s night_vision 1000 0 true
 /tp @s ~13 ~-6 ~ 90 5
@@ -3330,12 +3336,12 @@ wait 6
 shot other-world
 ```
 
-- [ ] **Step 4: Play them all**
+- [x] **Step 4: Play them all**
 
 Run: `tools/play.sh`
-Expected: after 2 to 3 minutes, a list of 13 pictures in `build/scene/screenshots`.
+Expected: after 2 to 3 minutes, a list of 14 pictures in `build/scene/screenshots`.
 
-- [ ] **Step 5: Look at every picture**
+- [x] **Step 5: Look at every picture**
 
 | Picture | Must show |
 |---|---|
@@ -3344,12 +3350,14 @@ Expected: after 2 to 3 minutes, a list of 13 pictures in `build/scene/screenshot
 | `hands-dirt` | The earth is gone |
 | `hands-lying` | From left to right: flint, a branch, a stone, ochre |
 | `hands-stone-taken` | The stone is gone from the ground and is in the first slot |
-| `lands-*` | Stones and flint on the ground. A cut with one dark layer that rises and falls by a block |
+| `lands-forest` | Stones, flint and a branch |
+| `lands-savanna`, `lands-stony-shore`, `lands-badlands` | Stones and red ochre |
+| `lands-dark-line` | A cut through the ground with one dark layer, which rises and falls by a block |
 | `other-world` | The warning in the chat, in gold |
 
-Then check that nothing is broken: `grep -E "ERROR|missing" build/scene/game.log` should only find lines about Vulkan and sound, which are normal without a graphics card.
+Then check that nothing is broken: `grep -iE "error\]|missing (model|texture)" build/scene/game.log` should only find two lines, about Vulkan and about sound. Those are normal on a machine without a graphics card and speakers.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "tools: play scenes in the real game and take pictures"

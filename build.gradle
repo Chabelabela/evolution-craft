@@ -31,6 +31,12 @@ neoForge {
         client {
             client()
         }
+        scene {
+            client()
+            gameDirectory = layout.buildDirectory.dir('scene')
+            programArguments.addAll '--width', '1280', '--height', '720'
+            systemProperty 'evolutioncraft.scene', file('build/scene/steps.txt').path
+        }
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'evolutioncraft'

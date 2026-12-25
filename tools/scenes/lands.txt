@@ -1,0 +1,34 @@
+# What lies around in different lands, and a cut through the ground with the dark line
+world 0 creative
+wait 5
+/gamerule send_command_feedback false
+/time set noon
+/tp 105 150 48
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 30
+wait 3
+shot lands-forest
+/tp 200 150 220
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
+shot lands-savanna
+/tp 981 150 563
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
+shot lands-stony-shore
+/tp 612 150 -1720
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~ 0 35
+wait 3
+shot lands-badlands
+/gamemode spectator
+/tp 96 150 96
+wait 3
+/execute as @s positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
+/fill ~2 ~-14 ~-12 ~14 ~10 ~12 air
+/effect give @s night_vision 1000 0 true
+/tp @s ~13 ~-6 ~ 90 5
+wait 3
+shot lands-dark-line
