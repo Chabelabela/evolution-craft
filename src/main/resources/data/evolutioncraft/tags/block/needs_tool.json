@@ -1,0 +1,4 @@
+{
+  "values": ["#minecraft:logs", "#minecraft:mineable/pickaxe"],
+  "remove": ["#minecraft:ice", "minecraft:ice_crystal", "minecraft:icicle"]
+}

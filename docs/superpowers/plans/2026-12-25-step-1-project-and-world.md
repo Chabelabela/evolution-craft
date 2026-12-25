@@ -131,8 +131,8 @@ neoForge {
         gameTestServer {
             type = 'gameTestServer'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'evolutioncraft'
-            if (project.hasProperty('tests')) { // -Ptests='evolutioncraft:banished/*' runs only these
-                programArguments.addAll '--tests', project.property('tests')
+            if (project.hasProperty('tests')) { // -Ptests='evolutioncraft:banished/*' runs only these, and -Prepeat=20 each 20 times
+                programArguments.addAll '--tests', project.property('tests'), '--repeatCount', project.findProperty('repeat') ?: '1'
             }
         }
     }
@@ -267,6 +267,7 @@ git commit -m "feat: add a Gradle project that builds an empty mod"
 
 **Files:**
 - Create: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/GameTests.java`, `…/test/DimensionsTest.java`
+- Create: `src/gametest/resources/data/evolutioncraft/structure/empty.nbt`
 - Create: six files in `src/main/resources/data/minecraft/worldgen/world_preset/`
 - Create: `src/main/resources/evolutioncraft.mixins.json`, `src/main/java/io/github/chabelabela/evolutioncraft/mixin/WorldDimensionsMixin.java`
 - Modify: `src/main/resources/META-INF/neoforge.mods.toml`
@@ -318,8 +319,9 @@ final class GameTests {
     @SubscribeEvent
     static void registerTests(RegisterGameTestsEvent event) {
         var environment = event.registerEnvironment(EvolutionCraft.id("plain"));
+        // Every test gets an empty area of 5 by 5 by 5 blocks. Outside of it the world may stand still.
         // 16 blocks between tests, so that creatures and items from one don't end up in another
-        var data = new TestData<>(environment, Level.OVERWORLD, Identifier.withDefaultNamespace("empty"),
+        var data = new TestData<>(environment, Level.OVERWORLD, EvolutionCraft.id("empty"),
                 200, 1, true, Rotation.NONE, false, 1, 1, false, 16);
         forEachTest((name, test) -> event.registerTest(name,
                 new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, name), data)));
@@ -358,6 +360,23 @@ final class GameTests {
         throw (E) e;
     }
 }
+```
+
+Minecraft only keeps the area of a test awake, and its own empty area is a single block. This makes a bigger one:
+
+```bash
+python3 - <<'PY'
+import gzip
+from pathlib import Path
+
+vanilla = gzip.decompress(Path("build/mcsrc/data/minecraft/structure/empty.nbt").read_bytes())
+size = b"\x04size\x03\x00\x00\x00\x03"  # a list with the name "size" and three numbers
+one, five = (n.to_bytes(4, "big") * 3 for n in (1, 5))
+assert vanilla.count(size + one) == 1
+area = Path("src/gametest/resources/data/evolutioncraft/structure/empty.nbt")
+area.parent.mkdir(parents=True, exist_ok=True)
+area.write_bytes(gzip.compress(vanilla.replace(size + one, size + five), mtime=0))
+PY
 ```
 
 - [x] **Step 2: Write the first tests**
@@ -844,10 +863,9 @@ final class BanishedTest {
         BlockPos pos = new BlockPos(1, 1, 1);
         Pig pig = helper.spawn(EntityTypes.PIG, pos, EntitySpawnReason.COMMAND);
         helper.spawn(EntityTypes.LIGHTNING_BOLT, pos, EntitySpawnReason.TRIGGERED);
-        helper.runAfterDelay(3, () -> {
+        helper.succeedWhen(() -> {
             helper.assertTrue(pig.isAlive(), "The pig turned into something else");
-            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "The lightning missed the pig");
-            helper.succeed();
+            helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "The lightning hasn't struck the pig");
         });
     }
 
@@ -1175,7 +1193,7 @@ Expected: `BUILD SUCCESSFUL`
 - Create: `src/main/resources/data/evolutioncraft/tags/block/needs_tool.json`, `src/main/java/io/github/chabelabela/evolutioncraft/world/NeedsTool.java`
 - Modify: `…/test/GameTests.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/NeedsToolTest.java`:
 
@@ -1250,12 +1268,12 @@ final class NeedsToolTest {
              RecipesTest.class,
 ```
 
-- [ ] **Step 2: See that they don't compile yet**
+- [x] **Step 2: See that they don't compile yet**
 
 Run: `./gradlew runGameTestServer`
 Expected: `error: cannot find symbol` for `NeedsTool`
 
-- [ ] **Step 3: Write the rule**
+- [x] **Step 3: Write the rule**
 
 Vanilla's pickaxe list covers stone and ore. Ice is on it too, but a hand can break ice.
 
@@ -1307,12 +1325,12 @@ public final class NeedsTool {
 }
 ```
 
-- [ ] **Step 4: See all pass**
+- [x] **Step 4: See all pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 17 required tests passed`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -m "feat: stop bare hands from breaking trees, stone and ore"
@@ -3356,7 +3374,9 @@ Take out what the project itself now shows (the build files, the example of a te
 - The same seed gives the same land and caves but slightly different trees each time, in plain Minecraft too. Tests must not expect exact places or numbers.
 - Speed 0 in `PlayerEvent.BreakSpeed` makes a block without hardness unbreakable (0 divided by 0).
 - A world without the Nether and the End counts as experimental. Data can't change that, only the mixin.
-- `assertEntityNotPresent` without a position only looks inside the test's own area, which is a single block here, and so it always passes. Use `assertEntitiesPresent(type, pos, 0, distance)`.
+- Only the area of a test (`evolutioncraft:empty`, 5 by 5 by 5 blocks) is sure to be awake. Outside of it creatures may stand still, and that depends on where the test happens to run.
+- `assertEntityNotPresent` without a position only looks inside that area, so it passes if the creature is next to it. `assertEntitiesPresent(type, pos, 0, distance)` looks around a place.
+- A single run says little about whether a test is reliable. `-Ptests='evolutioncraft:*' -Prepeat=20` runs each one 20 times.
 - Entity types are constants in `EntityTypes`, not `EntityType`. `Block.column` makes a shape, `BlockSoundSets` holds the sounds, `PushReaction.POPPED` was `DESTROY`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
 
