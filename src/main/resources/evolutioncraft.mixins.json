@@ -4,11 +4,13 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "EntityTypeMixin",
+    "GameRulesMixin",
     "OverworldBiomeBuilderMixin",
     "WorldDimensionsMixin"
   ],
   "client": [
-    "MultiPlayerGameModeMixin"
+    "MultiPlayerGameModeMixin",
+    "TutorialStepsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
