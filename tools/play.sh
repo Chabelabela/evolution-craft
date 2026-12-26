@@ -17,7 +17,7 @@
 #   mouse 640 360      move the mouse to this point of the picture, while a screen is open
 #   click              click with the left mouse button there
 #   click right        the same with the right button, which puts down only one item of a stack
-#   window 640 480     change the size of the window
+#   window 640 480     change the size of the window. The next world starts with 1280 by 720 again
 #   /time set noon     any command. If it changes something you want to see, put a wait after it
 #   shot name          save a picture as name.png
 #   tutorial           start Minecraft's tutorial from the beginning. Without this step it's switched off

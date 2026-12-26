@@ -4455,7 +4455,13 @@ A light strike needs two keys at once. And in the inventory, the right button pu
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/client/ScenePlayer.java`:
 
 ```diff
-@@ -153,4 +153,8 @@
+@@ -128,4 +128,5 @@
+                     minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
+                 }
++                minecraft.getWindow().setWindowed(1280, 720); // the scene before may have changed it, and every mouse step counts on this size
+                 worlds++;
+                 var settings = new LevelSettings(world(), GameType.byName(words[2]), LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
+@@ -153,4 +154,8 @@
                  pause = (int) (Float.parseFloat(words[2]) * 20);
              }
 +            case "down", "up" -> {
@@ -4464,7 +4470,7 @@ A light strike needs two keys at once. And in the inventory, the right button pu
 +            }
              case "press" -> {
                  int scancode = InputConstants.getKey("key.keyboard." + words[1]).getValue();
-@@ -164,6 +168,7 @@
+@@ -164,6 +169,7 @@
              }
              case "click" -> {
 -                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), new MouseButtonInfo(1, 0), 1);
@@ -4479,7 +4485,7 @@ A light strike needs two keys at once. And in the inventory, the right button pu
 `tools/play.sh`:
 
 ```diff
-@@ -12,7 +12,10 @@
+@@ -12,8 +12,11 @@
  #   hold attack 3      hold a key for 3 seconds: attack, use, forward, sneak, jump, inventory, ...
  #   hold use 0.1       one right-click. From 0.2 seconds on, Minecraft clicks again and again
 +#   down sneak         press a key and keep it down, for example while other keys are held
@@ -4487,9 +4493,11 @@ A light strike needs two keys at once. And in the inventory, the right button pu
  #   press j            press a key once: j, e, escape, tab, right, enter, ... This also works while a screen is open
  #   mouse 640 360      move the mouse to this point of the picture, while a screen is open
  #   click              click with the left mouse button there
+-#   window 640 480     change the size of the window
 +#   click right        the same with the right button, which puts down only one item of a stack
- #   window 640 480     change the size of the window
++#   window 640 480     change the size of the window. The next world starts with 1280 by 720 again
  #   /time set noon     any command. If it changes something you want to see, put a wait after it
+ #   shot name          save a picture as name.png
 ```
 
 - [x] **Step 2: Write five scenes**

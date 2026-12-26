@@ -127,6 +127,7 @@ final class ScenePlayer {
                 if (minecraft.level != null) {
                     minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
                 }
+                minecraft.getWindow().setWindowed(1280, 720); // the scene before may have changed it, and every mouse step counts on this size
                 worlds++;
                 var settings = new LevelSettings(world(), GameType.byName(words[2]), LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
                 minecraft.createWorldOpenFlows().createFreshLevel(world(), settings, new WorldOptions(Long.parseLong(words[1]), true, false),
