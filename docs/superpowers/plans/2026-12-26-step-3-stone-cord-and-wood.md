@@ -5062,6 +5062,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -5121,12 +5122,17 @@ final class FlintCoreRenderer implements BlockEntityRenderer<FlintCore, FlintCor
         }
     }
 
+    /** What the next click would break off. */
     private static Cells aboutToBreak(FlintCore core) {
         Minecraft minecraft = Minecraft.getInstance();
-        boolean strikes = minecraft.player.getMainHandItem().is(CraftingContent.LOOSE_STONE) || minecraft.player.getOffhandItem().is(CraftingContent.LOOSE_STONE);
-        return strikes && minecraft.hitResult instanceof BlockHitResult hit && hit.getBlockPos().equals(core.getBlockPos())
-                ? core.aim(minecraft.player, hit.getLocation(), hit.getDirection())
-                : Cells.NONE;
+        if (!(minecraft.hitResult instanceof BlockHitResult hit) || !hit.getBlockPos().equals(core.getBlockPos())) {
+            return Cells.NONE;
+        }
+        Player player = minecraft.player;
+        boolean emptyHandGoesFirst = player.getMainHandItem().isEmpty() && core.hasSomethingForAnEmptyHand(player);
+        boolean strikes = player.getMainHandItem().is(CraftingContent.LOOSE_STONE)
+                || player.getOffhandItem().is(CraftingContent.LOOSE_STONE) && !emptyHandGoesFirst;
+        return strikes ? core.aim(player, hit.getLocation(), hit.getDirection()) : Cells.NONE;
     }
 
     @Override
