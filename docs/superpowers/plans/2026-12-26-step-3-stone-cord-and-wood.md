@@ -90,7 +90,7 @@ Java packages start with `io.github.chabelabela.evolutioncraft`, in `src/main/ja
 - Create: `src/test/java/io/github/chabelabela/evolutioncraft/crafting/ShapingStoneTest.java`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/Cells.java`, `Strike.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/test/java/io/github/chabelabela/evolutioncraft/crafting/ShapingStoneTest.java`:
 
@@ -202,12 +202,12 @@ class ShapingStoneTest {
 }
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew test`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `Cells` and `Strike`
 
-- [ ] **Step 3: Write the rules**
+- [x] **Step 3: Write the rules**
 
 The 64 cells fit into one `long`, so a stone is small to save and to send, and comparing two is quick.
 
@@ -347,12 +347,12 @@ public record Strike(int x, int y, int dx, int dy, int depth) {
 }
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew test && grep -ho 'tests="[0-9]*"' build/test-results/test/*.xml`
 Expected: `BUILD SUCCESSFUL`, then 7, 11, 2 and 6 tests
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -361,7 +361,7 @@ Expected: `BUILD SUCCESSFUL`, then 7, 11, 2 and 6 tests
 | In `Strike.at`, take away `&& fromSide <= distance` | `theNearestOpenSideIsHit` |
 | In `Strike.at`, take away `!stone.has(cellX - strike.dx, cellY - strike.dy) &&` | `theMiddleAndTheGroundCannotBeHit` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the rules for striking a stone"
