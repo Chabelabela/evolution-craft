@@ -1,6 +1,6 @@
 # Status
 
-_Updated 2026-12-25. Rewritten after every piece of work, never longer than 60 lines._
+_Updated 2026-12-26. Rewritten after every piece of work, never longer than 60 lines._
 
 ## Now
 
@@ -20,7 +20,7 @@ How it was checked:
 
 ## Next
 
-Build step 3, "Stone, cord and wood" (section 3 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. The owner gave the go-ahead on 2026-12-25. It makes the first four discoveries possible without commands (Sharp Edge, Hand Axe, Cord and Bound Stone) and puts the stone shapes next to their hints in the Chronicle.
+Build step 3, "Stone, cord and wood", task by task as `docs/superpowers/plans/2026-12-26-step-3-stone-cord-and-wood.md` says. What's done has a tick there. All of its code has been tried out already, so copy it exactly. The owner gave the go-ahead on 2026-12-25. It makes the first four discoveries possible without commands (Sharp Edge, Hand Axe, Cord and Bound Stone) and puts the stone shapes next to their hints in the Chronicle.
 
 ## Later
 
@@ -43,3 +43,4 @@ Build step 3, "Stone, cord and wood" (section 3 of `docs/superpowers/specs/2026-
 | 2026-12-25 | The owner keeps the ice crystals and will change their purpose. Nothing built for it |
 | 2026-12-25 | The owner gave the go-ahead for build step 2. Planned and built it: tribes, discoveries, commands to try them, and the Chronicle |
 | 2026-12-25 | The owner had step 2 merged into `main`, decided that a discovery makes no sound, and gave the go-ahead for build step 3 |
+| 2026-12-26 | Build step 3 planned. All of its code was tried out in a copy first |
