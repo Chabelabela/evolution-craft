@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_table",
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {"type": "minecraft:match_block", "blocks": "#evolutioncraft:gives_fibre"},
+      {"type": "minecraft:match_tool", "predicate": {"items": "evolutioncraft:flint_flake"}}
+    ]
+  },
+  "table": "evolutioncraft:fibre"
+}

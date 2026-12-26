@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "evolutioncraft:thatch_slab",
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": 2,
+              "condition": {"type": "minecraft:match_block", "blocks": "evolutioncraft:thatch_slab", "state": {"type": "double"}}
+            },
+            {"type": "minecraft:explosion_decay"}
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "evolutioncraft:blocks/thatch_slab"
+}

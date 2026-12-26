@@ -2770,7 +2770,7 @@ git add -A && git commit -m "feat: show the outline of a shape, and let a tribe 
 - Create: `src/main/resources/data/neoforge/data_maps/block/flammable.json`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ToolsTest.java`:
 
@@ -2925,12 +2925,12 @@ final class BasketAndThatchTest {
              CommandsTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:basket_and_thatch/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `Basket`
 
-- [ ] **Step 3: Cut fibre from grass**
+- [x] **Step 3: Cut fibre from grass**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/FlintFlakeItem.java`:
 
@@ -3017,7 +3017,7 @@ Grass is Minecraft's own, so its drops aren't replaced. A loot modifier adds to 
 }
 ```
 
-- [ ] **Step 4: Add the basket and thatch**
+- [x] **Step 4: Add the basket and thatch**
 
 The basket is a container like Minecraft's barrel and opens its screen with two rows.
 
@@ -3296,7 +3296,7 @@ Thatch burns like Minecraft's hay, and the basket like its scaffolding:
 }
 ```
 
-- [ ] **Step 5: Names and pictures**
+- [x] **Step 5: Names and pictures**
 
 `src/main/resources/assets/evolutioncraft/lang/en_us.json`:
 
@@ -3465,12 +3465,12 @@ Thatch burns like Minecraft's hay, and the basket like its scaffolding:
 Run: `python3 tools/art.py`
 Expected: pictures of `plant_fibre`, `cord`, `thatch` and `basket`, and the models and blockstates of the basket and of thatch, its slab and its stairs
 
-- [ ] **Step 6: See them pass**
+- [x] **Step 6: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 87 required tests passed`
 
-- [ ] **Step 7: Break it once**
+- [x] **Step 7: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -3483,7 +3483,7 @@ Expected: `All 87 required tests passed`
 | In `loot_table/blocks/thatch_slab.json`, `"count": 2` to 1 | `basket_and_thatch/two_thatch_slabs_give_two` |
 | In `flammable.json`, take away the basket | `basket_and_thatch/they_burn_like_hay` |
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add -A && git commit -m "feat: cut fibre from grass, and add cord, basket and thatch"

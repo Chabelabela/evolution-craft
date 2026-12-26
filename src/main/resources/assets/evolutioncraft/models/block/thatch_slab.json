@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "evolutioncraft:block/thatch",
+    "top": "evolutioncraft:block/thatch",
+    "side": "evolutioncraft:block/thatch"
+  }
+}

@@ -14,10 +14,14 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -54,13 +58,32 @@ public final class CraftingContent {
             () -> new BlockEntityType<>(FlintCore::new, FLINT_CORE.get()));
 
     // Tools
-    public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerSimpleItem("flint_flake", () -> tool(20, 2, 2));
+    public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerItem("flint_flake", FlintFlakeItem::new, () -> tool(20, 2, 2));
     public static final DeferredItem<Item> HAND_AXE = ITEMS.registerSimpleItem("hand_axe", () -> tool(60, 4, 1.2));
     public static final DeferredItem<Item> SCRAPER = ITEMS.registerSimpleItem("scraper", () -> tool(30, 1, 2));
     public static final DeferredItem<Item> SPEAR_POINT = ITEMS.registerSimpleItem("spear_point");
     // The numbers for jabbing and charging are those of Minecraft's stone spear
     public static final DeferredItem<Item> FLINT_SPEAR = ITEMS.registerSimpleItem("flint_spear",
             () -> new Item.Properties().spear(FLINT, 0.75F, 0.82F, 0.7F, 4.5F, 13, 9, 5.1F, 13.75F, 4.6F));
+
+    // Grass and what's made of it
+    public static final TagKey<Block> GIVES_FIBRE = TagKey.create(Registries.BLOCK, EvolutionCraft.id("gives_fibre"));
+    public static final DeferredItem<Item> PLANT_FIBRE = ITEMS.registerSimpleItem("plant_fibre");
+    public static final DeferredItem<Item> CORD = ITEMS.registerSimpleItem("cord");
+    public static final DeferredBlock<BasketBlock> BASKET = BLOCKS.registerBlock("basket", BasketBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_YELLOW)
+            .sound(BlockSoundSets.SCAFFOLDING)
+            .strength(0.5F));
+    public static final DeferredItem<BlockItem> BASKET_ITEM = ITEMS.registerSimpleBlockItem(BASKET);
+    static final Supplier<BlockEntityType<Basket>> BASKET_ENTITY = BLOCK_ENTITIES.register("basket",
+            () -> new BlockEntityType<>(Basket::new, BASKET.get()));
+    public static final DeferredBlock<Block> THATCH = BLOCKS.registerSimpleBlock("thatch", CraftingContent::thatch);
+    public static final DeferredItem<BlockItem> THATCH_ITEM = ITEMS.registerSimpleBlockItem(THATCH);
+    public static final DeferredBlock<SlabBlock> THATCH_SLAB = BLOCKS.registerBlock("thatch_slab", SlabBlock::new, CraftingContent::thatch);
+    public static final DeferredItem<BlockItem> THATCH_SLAB_ITEM = ITEMS.registerSimpleBlockItem(THATCH_SLAB);
+    public static final DeferredBlock<StairBlock> THATCH_STAIRS = BLOCKS.registerBlock("thatch_stairs",
+            properties -> new StairBlock(THATCH.get().defaultBlockState(), properties), CraftingContent::thatch);
+    public static final DeferredItem<BlockItem> THATCH_STAIRS_ITEM = ITEMS.registerSimpleBlockItem(THATCH_STAIRS);
 
     /** On a tribe: how often it has made each shape. A player has a copy of it, for their own screen. */
     static final Supplier<AttachmentType<Map<ResourceKey<KnappingShape>, Integer>>> SHAPES_MADE = ATTACHMENTS.register("shapes_made", () -> {
@@ -92,5 +115,9 @@ public final class CraftingContent {
                         .add(Attributes.ATTACK_DAMAGE, moreDamage, EquipmentSlotGroup.MAINHAND)
                         .add(Attributes.ATTACK_SPEED, moreSpeed, EquipmentSlotGroup.MAINHAND)
                         .build());
+    }
+
+    private static BlockBehaviour.Properties thatch() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).sound(BlockSoundSets.GRASS).strength(0.5F);
     }
 }

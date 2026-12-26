@@ -1,0 +1,8 @@
+{
+  "values": {
+    "evolutioncraft:basket": {"ignite_odds": 60, "burn_odds": 60},
+    "evolutioncraft:thatch": {"ignite_odds": 60, "burn_odds": 20},
+    "evolutioncraft:thatch_slab": {"ignite_odds": 60, "burn_odds": 20},
+    "evolutioncraft:thatch_stairs": {"ignite_odds": 60, "burn_odds": 20}
+  }
+}

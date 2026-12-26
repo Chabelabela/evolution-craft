@@ -16,6 +16,8 @@ FLINT = ["#222020", "#2e2d2d", "#3d3c3c", "#565656"]
 BARK = ["#4c3d26", "#5f4a2b", "#745a36", "#917142"]
 OCHRE = ["#7f3e2c", "#8e4631", "#a8502f", "#bf6721"]
 SOOT = ["#151515", "#1f1e1e", "#2b2723", "#33302c", "#422e1f"]
+STRAW = ["#6a5423", "#8c7330", "#ab903d", "#c4a94c", "#d9c268"]
+REED = ["#64512a", "#7d6733", "#94803f", "#ab954e", "#c3ad63"]
 CHALK = ["#a39c8c", "#b3ac9b", "#c2bbaa", "#cfc9b9"]
 
 # The letters in the drawings of stone tools, from the outline to the light on the sharp edge
@@ -40,6 +42,34 @@ def grain(name, palette, seed, stretch=1):
         for x in range(16):
             share = ranked.index(smooth[y][x]) / 256
             image.putpixel((x, y), rgba(palette[int(share * len(palette))]))
+    save_texture(f"block/{name}", image)
+
+
+def straw(name, palette, seed):
+    """Two layers of straws that hang down. The ragged ends of each layer throw a shadow on the one below it."""
+    dice = random.Random(seed)
+    image = Image.new("RGBA", (16, 16))
+    layers = [[(dice.choice([3, 3, 4] if x % 2 else [1, 2, 2]), dice.randrange(3)) for x in range(16)] for _ in range(2)]
+    for top, layer in zip((0, 8), layers):
+        for x, (shade, longer) in enumerate(layer):
+            for y in range(top + 3, top + 8):
+                image.putpixel((x, y), rgba(palette[max(1, shade - (dice.random() < 0.15))]))
+    for top, layer, below in zip((0, 8), layers, reversed(layers)):
+        for x, (shade, longer) in enumerate(layer):
+            end = top + 8 + longer
+            for y in range(top + 8, top + 11):
+                image.putpixel((x, y % 16), rgba(palette[shade if y < end else 0 if y == end else max(1, below[x][0] - 1)]))
+    save_texture(f"block/{name}", image)
+
+
+def weave(name, palette):
+    """Flat strands that go over and under each other, two pixels high and four wide."""
+    image = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            along = (x + 4 * (y // 2 % 2)) % 8  # every second strand goes over where the one above it goes under
+            shade = [2, 3, 3, 2, 1, 0, 0, 1][along] + (1 if y % 2 == 0 and along < 4 else 0)
+            image.putpixel((x, y), rgba(palette[shade]))
     save_texture(f"block/{name}", image)
 
 
@@ -139,6 +169,28 @@ def block(name, boxes=None):
     save_json(f"blockstates/{name}", {"variants": {"": [{"model": texture}] + [{"model": texture, "y": y} for y in (90, 180, 270)]}})
 
 
+def slab_and_stairs(name):
+    """Both have the texture of the full block. The angles are the same as in Minecraft's own stairs."""
+    full = f"evolutioncraft:block/{name}"
+    for kind in ("slab", "slab_top", "stairs", "inner_stairs", "outer_stairs"):
+        save_json(f"models/block/{name}_{kind}", {"parent": f"minecraft:block/{kind}", "textures": dict.fromkeys(("bottom", "top", "side"), full)})
+    slab = {"bottom": f"{full}_slab", "top": f"{full}_slab_top", "double": full}
+    save_json(f"blockstates/{name}_slab", {"variants": {f"type={kind}": {"model": model} for kind, model in slab.items()}})
+    variants = {}
+    for turn, facing in enumerate(("east", "south", "west", "north")):
+        for half in ("bottom", "top"):
+            for shape in ("straight", "inner_left", "inner_right", "outer_left", "outer_right"):
+                corner = {"straight": 0, "left": -1 if half == "bottom" else 0, "right": 0 if half == "bottom" else 1}[shape.split("_")[-1]]
+                model = {"model": f"{full}_{shape.split('_')[0]}_stairs" if "_" in shape else f"{full}_stairs"}
+                angles = {"x": 180 if half == "top" else 0, "y": (turn + corner) % 4 * 90}
+                if any(angles.values()):
+                    model |= {axis: angle for axis, angle in angles.items() if angle} | {"uvlock": True}
+                variants[f"facing={facing},half={half},shape={shape}"] = model
+    save_json(f"blockstates/{name}_stairs", {"variants": variants})
+    block_item(f"{name}_slab")
+    block_item(f"{name}_stairs")
+
+
 def block_item(name):
     save_json(f"items/{name}", {"model": {"type": "minecraft:model", "model": f"evolutioncraft:block/{name}"}})
 
@@ -228,7 +280,43 @@ drawing("red_ochre", {"o": "#492319", "d": "#7f3e2c", "m": "#a8502f", "l": "#bf6
 ................
 """)
 
+drawing("plant_fibre", {"o": "#2f3d1a", "d": "#4a5f27", "m": "#658036", "l": "#86a04a", "h": "#a9bd6a"}, """
+................
+..........o..o..
+.....o...olo.lo.
+....olo..omoolo.
+.....olo.omoomo.
+..o...omoomomo..
+.olo..odmhmomo..
+..olo..omlmdo...
+...omo.odmmo....
+....odoommdo....
+.....oddmdo.....
+......omddo.....
+.....omdodo.....
+....omdo.odo....
+....odo...o.....
+.....o..........
+""")
 CORD = {"o": "#3d3118", "d": "#6b5728", "m": "#8f783a", "l": "#b39a55", "h": "#cdb878"}
+drawing("cord", CORD, """
+................
+................
+.....oooooo.....
+...oolhdlhdoo...
+..olhdoooooldo..
+..ohdo.....ohlo.
+.oldo.......odo.
+.ohlo.......olo.
+.olhdo.....ohdo.
+..odlhooooolho..
+...oodhldhldo...
+....oooooolhdo..
+..........oolho.
+............odlo
+.............oo.
+................
+""")
 drawing("flint_flake", KNAPPED, """
 ................
 ................
@@ -311,6 +399,26 @@ spear("flint_spear", KNAPPED | {"c": CORD["m"], "k": CORD["h"], "b": CORD["o"]},
 bckcoo..
 .cbk....
 """, wood=["#281e0b", "#493615", "#755821", "#896727"])
+
+straw("thatch", STRAW, seed=6)
+save_json("models/block/thatch", {"parent": "minecraft:block/cube_all", "textures": {"all": "evolutioncraft:block/thatch"}})
+save_json("blockstates/thatch", {"variants": {"": {"model": "evolutioncraft:block/thatch"}}})
+block_item("thatch")
+slab_and_stairs("thatch")
+
+weave("basket", REED)
+block("basket", [
+    box((3, 0, 3), (13, 1, 13)),
+    box((2, 0, 2), (14, 9, 3)),
+    box((2, 0, 13), (14, 9, 14)),
+    box((2, 0, 3), (3, 9, 13)),
+    box((13, 0, 3), (14, 9, 13)),
+    box((1.5, 8, 1.5), (14.5, 10, 3)),
+    box((1.5, 8, 13), (14.5, 10, 14.5)),
+    box((1.5, 8, 3), (3, 10, 13)),
+    box((13, 8, 3), (14.5, 10, 13)),
+])
+block_item("basket")
 
 flint_core()
 save_json("models/block/flint_core", {"textures": {"particle": "evolutioncraft:block/loose_flint"}})

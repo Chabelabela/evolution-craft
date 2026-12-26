@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/basket"
+      },
+      {
+        "model": "evolutioncraft:block/basket",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/basket",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/basket",
+        "y": 270
+      }
+    ]
+  }
+}

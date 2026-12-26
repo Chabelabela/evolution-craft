@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "evolutioncraft:block/thatch_slab"
+    },
+    "type=top": {
+      "model": "evolutioncraft:block/thatch_slab_top"
+    },
+    "type=double": {
+      "model": "evolutioncraft:block/thatch"
+    }
+  }
+}
