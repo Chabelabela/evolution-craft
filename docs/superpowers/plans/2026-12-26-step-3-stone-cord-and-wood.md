@@ -4930,6 +4930,8 @@ shot tools-4-hand-axe
 hold hotbar.3 0.1
 wait 1
 shot tools-5-spear
+# From the front, the fibre on the ground would float between the camera and the player
+/kill @e[type=item]
 press f5
 press f5
 wait 1
@@ -5611,11 +5613,11 @@ git add -A && git commit -m "feat: show the flint on the ground, and say which b
 **Files:**
 - Modify: `README.md`, `docs/STATUS.md`, `docs/DEV_NOTES.md`, `docs/GAME_DESIGN.md`
 
-- [ ] **Step 1: README**
+- [x] **Step 1: README**
 
 For the first time there's something to play without commands. Say what, step by step, from the flint on the ground to the felled tree, and which commands still stand in for the fire.
 
-- [ ] **Step 2: Developer notes**
+- [x] **Step 2: Developer notes**
 
 Correct what turned out wrong, and add what this step found out:
 
@@ -5628,15 +5630,15 @@ Correct what turned out wrong, and add what this step found out:
 - In tests in the game: `Players.click`, filling the grid, taking the result, the recipe book, survival mode.
 - In scenes: `down` and `up`, no animals, trees made by command.
 
-- [ ] **Step 3: Game design**
+- [x] **Step 3: Game design**
 
 What this plan decided because the spec leaves it open goes into the table of decisions as "Default".
 
-- [ ] **Step 4: Status**
+- [x] **Step 4: Status**
 
 Step 3 is done, next is the plan for step 4 (fire, cold and food). Point the owner to the new rows in the table of decisions.
 
-- [ ] **Step 5: Run everything once more, commit and push**
+- [x] **Step 5: Run everything once more, commit and push**
 
 ```bash
 ./gradlew build runGameTestServer

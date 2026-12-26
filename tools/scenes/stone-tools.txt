@@ -49,6 +49,8 @@ shot tools-4-hand-axe
 hold hotbar.3 0.1
 wait 1
 shot tools-5-spear
+# From the front, the fibre on the ground would float between the camera and the player
+/kill @e[type=item]
 press f5
 press f5
 wait 1

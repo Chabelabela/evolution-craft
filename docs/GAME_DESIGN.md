@@ -120,3 +120,11 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-25 | Cooked fish doesn't count for Cooked Meat | Default | Its hint and its page are about meat |
 | 2026-12-25 | When you play alone, the game pauses while the Chronicle is open | Default | As with Minecraft's own books |
 | 2026-12-25 | No other mod is required | Default | Less can break on a beta loader. Revisit if a library saves real work |
+| 2026-12-26 | A shape of stone counts whichever way round it lies. Its outline points away from you and can be switched off again | Default | The spec doesn't say either |
+| 2026-12-26 | While the outline of a mastered shape is on the stone, strikes that would spoil that shape do nothing | Default | Holding the button strikes too, and a slip shouldn't break the stone. Without the outline you can strike as you like |
+| 2026-12-26 | Breaking a stone on the ground gives what it is: the whole flint, the finished tool, or 2 flakes | Default | Nobody should lose a finished tool by hitting it |
+| 2026-12-26 | The recipe book shows what your discoveries open. No message says so | Default | Minecraft's message comes with a sound |
+| 2026-12-26 | Only real trees fall, so there have to be leaves on them that nobody put there. The whole tree falls even if the axe breaks on the way, and everything lands at its foot | Default | A house made of logs has to stay up |
+| 2026-12-26 | The hand axe cuts one log as fast as Minecraft's wooden axe. It hits 1.2 times per second, the flake and the scraper 2 times | Default | The spec only gives uses and damage |
+| 2026-12-26 | Ferns and dry grass give fibre too | Default | They look like something you could twist |
+| 2026-12-26 | Thatch and baskets burn. A basket that's broken drops what was in it | Default | Thatch burns like Minecraft's hay |

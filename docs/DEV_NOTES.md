@@ -31,8 +31,8 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | `./gradlew test` | Runs the plain tests, without the game. `build` runs them too | 3 seconds |
 | `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 30 seconds |
 | the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest`. The pattern only understands `*` and `?`, so it can't list two classes | 15 seconds |
-| the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 45 seconds |
-| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With a file name it plays only that scene. The script explains how to write one | 3 minutes, one scene 1 to 2 minutes |
+| the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 2 minutes |
+| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With file names it plays only those. The script explains how to write one | 8 minutes, one scene 1 to 2 minutes |
 | `tools/screenshot.sh picture.png` | Opens the real game up to its first screen and takes a picture | 45 seconds |
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
 | `python3 tools/chronicle_art.py` | Paints the Chronicle: the wall, the drawings and the button. Needs Pillow | 1 second |
@@ -51,8 +51,8 @@ unzip -qo ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-b
 
 ## How the project is laid out
 
-- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
-- Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`) and what's needed to end the age (`StillNeeded`).
+- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge`, `crafting` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
+- Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`), what's needed to end the age (`StillNeeded`), and what a strike breaks off a stone (`Cells`, `Strike`).
 - `src/gametest` holds the tests inside the game and the player for scenes. They belong to the mod during development but aren't in the finished `.jar`.
 - Names (`en_us.json`) and drops (`loot_table`) are written by hand. Textures, models and blockstates come from `tools/art.py`. `ContentTest` fails when a block or item has no name, model or drop.
 
@@ -77,17 +77,30 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - **To ask what a player may do:** `Knowledge.of(player).canUse(key)`. It also works on the player's own computer, but only for that player.
 - **To keep something about a tribe:** a `Tribe` is an attachment holder like a player or a chunk. Register an `AttachmentType` with `serialize`, then use `Tribes.of(player).getData(type)` and `setData`. `tribe` itself doesn't have to change. Tribes are saved every time the world is, so nobody has to mark them as changed.
 - **When a player moves to another tribe,** `JoinedTribeEvent` comes, with the old tribe still readable.
+- **When a player may know something else,** `KnowledgeChangedEvent` comes, also when they enter the world and when they wake up after dying. That's the moment to refresh whatever their own computer shows.
 - The player's own computer gets a copy of what the tribe knows (`tribe_view`). The server never reads that copy, because items someone already carries can cause a discovery before the copy is there. `Knowledge` refreshes it after every change.
 - A hidden advancement is always taken back, also when it counted. That's safe inside the handler, because `getCompletedCriteria()` returns a new list.
 - What only matters on the player's own computer, such as what they've looked at, is kept with `getConnection().getSessionData()`, separately for each world and server. Its attachment type has a serializer, no `sync`, and is registered on the client only (`client/Seen`).
 - To try things out: `/evolutioncraft discover`, `tell`, `think`, `learn` and `join`. `discover` keeps to the rules, `learn` doesn't, and `learn everything` fills the wall.
 
+## Stone, wood and recipes
+
+- **To add a shape of stone:** a file in `data/evolutioncraft/evolutioncraft/knapping_shape` with its `cells`, what it `makes`, the discovery it's `drawn_at` in the Chronicle and, if finishing it is one, its `discovery`. `ShapesTest` fails when it takes more than 8 strikes, `ChronicleTest` when it names a discovery that doesn't exist.
+- **To add a recipe:** a file in `data/evolutioncraft/recipe`, and its id under `opens` in the discovery it belongs to. The recipe book shows it from then on. If that discovery is an idea, nobody can make it before the tribe has thought it through. Set `"show_notification": false`, because Minecraft announces new recipes with a sound. `MadeInTheHandsTest` finds recipes that no discovery opens, or that aren't quiet.
+- **A tool that also goes into the grid** extends `StoneTool`. It then loses one use there, and the recipe book takes it even when it's worn.
+- **How often a tribe has made a shape** is in `ShapesMade`, on the tribe, with a copy on each player for their screen.
+- The flint on the ground is drawn from its cells by `FlintCoreRenderer`. Its model file only says what its dust looks like.
+- `tools/art.py` has helpers for items (`drawing`), spears, slabs and stairs.
+- There's room for one short line above the hotbar, and `ShortLine` decides which. Add a new one in `HowTo.line`. It should only come while it matters and is new to the player.
+
 ## Tests inside the game
 
 - A test is a static method with only a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`. Private methods aren't tests.
-- `Players.join(helper)` brings in a player who's treated like a real one, and `Players.leaveAndSucceed` ends the test. Minecraft's own `makeMockServerPlayerInLevel` gives everyone the same name, so commands can't tell them apart.
+- `Players.join(helper)` brings in a player who's treated like a real one, and `Players.leaveAndSucceed` ends the test. Minecraft's own `makeMockServerPlayerInLevel` gives everyone the same name, so commands can't tell them apart. They're in survival mode, although the world of the tests is a creative one.
+- `Players.click` right-clicks a point of a block with what's in the main hand. To hold a button, click and then call `player.doTick()` once per tick.
+- To make something in the grid: `player.inventoryMenu.getInputGridSlots().get(slot).set(stack)`. What it makes is in `getResultSlot()` at once, and `clicked(InventoryMenu.RESULT_SLOT, 0, ContainerInput.PICKUP, player)` takes it. The recipe book is `handlePlacement`. `MadeInTheHandsTest` has examples of all three.
 - To run a command: `server.getCommands().performPrefixedCommand(source.withCallback((success, result) -> …), "evolutioncraft …")`. The callback says whether it worked. `CommandsTest` has an example.
-- To check what's saved: `server.getDataStorage().saveAndJoin()`, then read the file again with a new `SavedDataStorage`, as `TribesTest` does. Save once before the change too. New data always counts as changed, so a test with only one save passes even if no later change would ever be saved.
+- To check what's saved: `server.getDataStorage().saveAndJoin()`, then read the file again with a new `SavedDataStorage`. For a tribe, `Players.savedAndLoadedTribe` does both. Save once before the change too. New data always counts as changed, so a test with only one save passes even if no later change would ever be saved.
 - The test server's own world is a flat desert. `Wild.level(helper)` is a second dimension with normal land and always the same seed. It only exists in tests, because `src/gametest/resources` replaces the world type that the test server uses (`flat_all_dimensions`).
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
 - Nothing bigger than that area grows in it, trees and giant mushrooms for example. A test that they don't grow would always pass there, so it belongs in `Wild`.
@@ -102,7 +115,7 @@ All of these are in the source of this version. Many guides still show older nam
 | To | Use |
 |---|---|
 | Allow or stop a single spawn | `FinalizeSpawnEvent` for natural ones, `Banished` for a kind of creature that must never appear |
-| Name an entity type, or ask for its tags | Constants in `EntityTypes` (older: `EntityType`), `BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).is(tag)` |
+| Name an entity type, or ask for its tags | Constants in `EntityTypes` (older: `EntityType`; for block entities `BlockEntityTypes`), `BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(type).is(tag)` |
 | Read what a biome spawns | `biome.getAttributes().applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY)`. Spawns are an environment attribute now |
 | Choose the world spawn, or where someone wakes after dying | `LevelEvent.CreateSpawnPosition`, `PlayerRespawnPositionEvent` |
 | Save data on a player, entity, chunk or block entity | `AttachmentType` with `serialize`, `copyOnDeath` and `sync` |
@@ -113,14 +126,23 @@ All of these are in the source of this version. Many guides still show older nam
 | Add a command | `RegisterCommandsEvent`, `Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)`, `ResourceArgument` for an entry of a registry |
 | Drop no experience | `EntityJoinLevelEvent`, stopping every `ExperienceOrb` |
 | Decide which tool breaks what, and how fast | `PlayerEvent.HarvestCheck`, `PlayerEvent.BreakSpeed` |
-| Know who is crafting, inside a recipe | `CommonHooks.getCraftingPlayer()` |
+| Stop a recipe for one player | A mixin, see `CraftingMenuMixin`. `CommonHooks.getCraftingPlayer()` doesn't help: it's only set while the grid works out what stays behind, and null while it works out what it makes |
+| Leave something behind in the grid | Override `getCraftingRemainder(ItemInstance)` in the item |
+| Notice that somebody made something | The trigger `minecraft:recipe_crafted` with the key `recipes`. A wrong key in an advancement stops the whole world from loading |
+| Do something with Minecraft's own item on a block | `UseItemOnBlockEvent` in the phase `ITEM_AFTER_BLOCK`, and `cancelWithResult` |
+| Do something while the button is held | `player.startUsingItem(hand)` in the item's `useOn`, then `onUseTick`. See the trap about quick clicks |
+| Do something when a block breaks | `BreakBlockEvent` (older: `BlockEvent.BreakEvent`), or the item's `mineBlock`, which comes just before the block goes and only in survival mode. Drops see the tool as it was before |
+| Add drops to one of Minecraft's blocks | A file in `loot_modifiers` with `neoforge:add_table`. All files there are loaded, there's no list to add them to |
+| Make a block burn | `data/neoforge/data_maps/block/flammable.json` |
 | Draw on the HUD | `RegisterHudLayersEvent`, `VanillaHudLayers` (older: GUI layers) |
 | Write a line above the hotbar | On the server `player.sendOverlayMessage(…)`, on the client `minecraft.gui.hud.setOverlayMessage(…)`. It stays for 60 ticks and fades in the last 20. `HudAccessor` tells how many are left, so that a line that keeps coming back doesn't wipe away another one |
 | Make a screen | Override `extractRenderState` and `extractBackground`, draw with `GuiGraphicsExtractor` (older: `render`, `GuiGraphics`) |
 | Open a screen | `minecraft.gui.setScreen(…)`. To come back to the screen before with Escape: `minecraft.gui.pushScreenLayer(…)` |
 | Make something on a screen that can be clicked | Extend `Button` and override `extractContents`. The keyboard and the narrator work by themselves then |
 | Add a button to one of Minecraft's screens | `ScreenEvent.Init.Post` and its `addListener`. When the recipe book opens, the inventory moves without a new `Init`, so `OpenChronicle` works out the button's place each time |
-| Draw a block entity | `createRenderState`, `extractRenderState`, `submit` |
+| Draw a block entity | `createRenderState`, `extractRenderState`, `submit`. Register the renderer in `ClientRegistries.BLOCK_ENTITY_RENDERER` with `RegisterEvent`, under the id of the block entity (older: `EntityRenderersEvent.RegisterRenderers`). The block's `getRenderShape` has to be `INVISIBLE`, and `dynamicShape()` if its shape depends on the block entity |
+| Add a line to an item's tooltip | `ItemTooltipEvent`. The name is line 0. The player can be null |
+| Save an entry of a datapack registry by its name | `RegistryFixedCodec`, now in `net.minecraft.core.registries.codec` |
 | Add a key or an entity model | `RegisterKeyMappingsEvent`, `EntityRenderersEvent.RegisterLayerDefinitions` |
 | Add things to world generation | `worldgen/feature` (older: `configured_feature`), `worldgen/placed_feature`, and a biome modifier `neoforge:add_features` |
 | Write a loot table | `condition` with one object, `modifier` with one object or a list (older: `conditions`, `functions`) |
@@ -138,12 +160,18 @@ All of these are in the source of this version. Many guides still show older nam
 - **Pictures can come too early.** A busy machine draws only a few frames per second, so new land or a changed block shows up late. `wait` in a scene waits until the land is there and ten finished frames have been drawn, for up to 2 minutes. On 4 cores, play at most two scenes at the same time.
 - **A record that holds a lambda or a method reference** is never equal to another one. `PlayerKnowledge` is such a record, and because of it the Chronicle once rebuilt itself 20 times a second. Compare something simpler, as it does now.
 - **Screens have to fit into 320 by 180.** Usually Minecraft allows no less than 320 by 240. But with the option "Force Unicode Font" it rounds an odd scale up, and a window of 1280 by 720 then gives only 320 by 180. To see that, put `guiScale:3` and `forceUnicodeFont:true` into the options that `tools/play.sh` writes. Otherwise Minecraft's default window gives 427 by 240, full HD 480 by 270, and our scenes 640 by 360.
-- **In a scene, put `wait 1` after every `press` that opens a screen.** Opening one moves the mouse to the middle, and a click before that is lost.
+- **In a scene, put `wait 1` after every `press` that opens a screen.** Opening one moves the mouse to the middle, and a click before that is lost. Between `look` and `shot` it's needed too, otherwise the picture still shows the old view.
+- **Animals push the player,** and then every look in a scene misses. Begin with `/gamerule spawn_mobs false` and `/kill @e[type=!player]`, and put the player in the middle of a block. Build trees by command: leaves of a grown one can be at head height, and then the player crawls. Drops fly in random directions, so cut grass at the player's own feet.
+- **A new world doesn't always start at the same place,** even with the same seed. How far a loose stone or flint lies to one side depends on the place, so a scene that clicks on one has to go to a fixed place first, as `first-hour.txt` does.
+- **What a right-click asks, in this order:** the event `RightClickBlock`, the item's `onItemUseFirst`, the block's `useItemOn` and `useWithoutItem` (neither while sneaking with something in a hand), then the item's `useOn`. `useWithoutItem` also comes when there's something in the hand that does nothing here. The other hand is only asked when the main hand did nothing.
+- **While an item counts as used, clicks are lost.** The server's word that it's in use can arrive after the button was let go, and then the next quick click does nothing. So `LooseStoneItem` only calls `startUsingItem` on the server when holding the button really does something.
+- **`new ItemStack(deferredItem, 2)`** doesn't compile, because two constructors fit. Use `deferredItem.toStack(2)`.
+- **`Item.Properties.spear`** needs a material whose repair tag exists. An empty tag file is enough.
 - **`ComponentUtils.formatList`** writes grey commas. Give it `Component.literal(", ")` as the separator for commas in the colour of the text.
 - **Speed 0 in `PlayerEvent.BreakSpeed`** makes blocks without hardness (dead coral) unbreakable, because 0 is divided by 0.
 - **The game sometimes hangs while starting** (once in about 25 starts here). The last line in the log is `Backend library: LWJGL ...`, and `jstack` gets no answer. It's a deadlock inside Minecraft's own start-up, not our code: LWJGL looks up a library (`SharedLibraryUtil.getLibraryPath`) while the online-services thread loads Java's `libextnet.so`, and each holds a lock the other needs. End it with `kill -9` and start again. Both scripts in `tools` do that by themselves.
 - **`Couldn't find matching GLX visual`:** on a virtual display the game needs `SDL_VIDEO_FORCE_EGL=1`, which both scripts set. Minecraft 26.4 opens its window with SDL, not GLFW.
-- **`Failed to create backend Vulkan` and `Failed to open OpenAL device`** in the log are normal on a machine without a graphics card or sound. The game carries on with OpenGL and without sound.
+- **`Failed to create backend Vulkan` and `Failed to open OpenAL device`** in the log are normal on a machine without a graphics card or sound. The game carries on with OpenGL and without sound. `ClosedChannelException` at the moment when a scene leaves its world is normal too: Minecraft was still sending something.
 
 ## Other mods
 

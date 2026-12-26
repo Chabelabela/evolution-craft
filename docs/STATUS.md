@@ -4,23 +4,26 @@ _Updated 2026-12-26. Rewritten after every piece of work, never longer than 60 l
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build steps 1 and 2 of 9, "Project and world" and "Discoveries", are done and in `main`.** Step 3 is being built on the branch `claude/keen-archimedes-9xjjo4`.
+Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 3 of 9 are done.** Steps 1 and 2 are in `main`. Step 3, "Stone, cord and wood", is on the branch `claude/keen-archimedes-9xjjo4` and waits for the owner's OK to go into `main`.
 
-New since step 2:
+New in step 3:
 
-- Everyone who comes into a world founds a tribe. A discovery belongs to one player until they tell their tribe, and is lost if they die first. Ideas have to be thought through before anyone knows them.
-- The Chronicle opens with J or with a button in the inventory. It's a painted cave wall with 17 drawings, and each grows from a smudge to a finished picture.
-- **For now, nothing can be discovered without commands:** `/evolutioncraft discover`, `tell`, `think`, `learn` and `join`. The game already notices two discoveries by itself, Cooked Meat when you eat it and Hands on the Wall when you pick up red ochre. But both build on earlier ones, and those come with later steps, as do telling and thinking at the fire.
+- **The first four discoveries happen by playing:** Sharp Edge, Hand Axe, Cord and Bound Stone. README, "The first hour", says how.
+- A flint on the ground is struck into a hand axe, a scraper or a spear point. After three of a kind, the tribe can make that shape by holding the button.
+- Grass gives fibre, fibre gives cord, and nine things can be made in the inventory's grid, from a basket to a flint spear. A hand axe brings down whole trees.
+- Tooltips, and a short line above the hotbar, say which button does what.
+- **Commands still stand in for the fire:** `/evolutioncraft tell` and `think`. And the scraper has nothing to scrape yet, because hides come with the next two steps.
+- Small things that the spec leaves open are decided in the table of `docs/GAME_DESIGN.md`, in the rows marked "Default". The owner can change any of them.
 
 How it was checked:
 
-- 56 tests in the game and 19 plain ones pass, here and on GitHub, which checks every push. Each new rule was taken away once, to see that a test notices.
-- Seen in the real game, with pictures from `tools/play.sh`: every state of a drawing, small and large windows, Minecraft's other font, keyboard and mouse, dying before telling, and coming back to a world.
-- Not tried: a normal dedicated server, because that needs Minecraft's EULA and only the owner can accept it. And two real players in one world. The tests do that with players nobody sits behind.
+- 101 tests in the game and 27 plain ones pass, here and on GitHub, which checks every push. Each new rule was taken away once, to see that a test notices.
+- Seen in the real game, with pictures from `tools/play.sh`: the whole first hour in one go, from picking up a flint to the flint spear. Then each part more closely: shaping, mastering, all tools and tooltips, felling, a hut of thatch, the basket, the recipe book, and a small window.
+- Not tried: how it sounds, because there are no speakers here. A normal dedicated server, because that needs Minecraft's EULA and only the owner can accept it. And two real players in one world.
 
 ## Next
 
-Build step 3, "Stone, cord and wood", task by task as `docs/superpowers/plans/2026-12-26-step-3-stone-cord-and-wood.md` says. What's done has a tick there. All of its code has been tried out already, so copy it exactly. The owner gave the go-ahead on 2026-12-25. It makes the first four discoveries possible without commands (Sharp Edge, Hand Axe, Cord and Bound Stone) and puts the stone shapes next to their hints in the Chronicle.
+Build step 4, "Fire, cold and food" (sections 4 and 5 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. **It needs the owner's go-ahead first.** From then on you tell your tribe at the fire and not with a command. Thinking in the evening follows in step 6.
 
 ## Later
 
@@ -28,6 +31,7 @@ Build step 3, "Stone, cord and wood", task by task as `docs/superpowers/plans/20
 
 ## Open questions for the owner
 
+- **Flakes:** every flint leaves 2 or 3 of them, and they don't stack, because each one wears. After three flints they fill the hotbar. If that's annoying when you play, a flint could give fewer.
 - **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. The owner keeps them and will change their purpose. To what is still open, so don't change them until the owner says.
 - **Licence:** none chosen, so for now nobody else may copy or change the mod. Needed before the first release.
 - **Name:** check that "Evolution Craft" is still free on Modrinth and CurseForge before the first release.
@@ -43,4 +47,4 @@ Build step 3, "Stone, cord and wood", task by task as `docs/superpowers/plans/20
 | 2026-12-25 | The owner keeps the ice crystals and will change their purpose. Nothing built for it |
 | 2026-12-25 | The owner gave the go-ahead for build step 2. Planned and built it: tribes, discoveries, commands to try them, and the Chronicle |
 | 2026-12-25 | The owner had step 2 merged into `main`, decided that a discovery makes no sound, and gave the go-ahead for build step 3 |
-| 2026-12-26 | Build step 3 planned. All of its code was tried out in a copy first |
+| 2026-12-26 | Build step 3 planned and built: shaping stone, cord, basket, thatch, spears and felling trees |
