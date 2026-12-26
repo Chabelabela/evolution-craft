@@ -4,7 +4,7 @@ _Updated 2026-12-26. Rewritten after every piece of work, never longer than 60 l
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 3 of 9 are done.** Steps 1 and 2 are in `main`. Step 3, "Stone, cord and wood", is on the branch `claude/keen-archimedes-9xjjo4` and waits for the owner's OK to go into `main`.
+Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 3 of 9 are done and in `main`.** The newest is step 3, "Stone, cord and wood".
 
 New in step 3:
 
@@ -19,7 +19,8 @@ How it was checked:
 
 - 101 tests in the game and 27 plain ones pass, here and on GitHub, which checks every push. Each new rule was taken away once, to see that a test notices.
 - Seen in the real game, with pictures from `tools/play.sh`: the whole first hour in one go, from picking up a flint to the flint spear. Then each part more closely: shaping, mastering, all tools and tooltips, felling, a hut of thatch, the basket, the recipe book, and a small window.
-- Not tried: how it sounds, because there are no speakers here. A normal dedicated server, because that needs Minecraft's EULA and only the owner can accept it. And two real players in one world.
+- The finished `.jar` runs on a normal dedicated server, and two real players joined it at the same time.
+- Not tried: how it sounds, because there are no speakers here. And whether two real players can do everything together: they've only joined so far.
 
 ## Next
 
@@ -48,3 +49,4 @@ Build step 4, "Fire, cold and food" (sections 4 and 5 of `docs/superpowers/specs
 | 2026-12-25 | The owner gave the go-ahead for build step 2. Planned and built it: tribes, discoveries, commands to try them, and the Chronicle |
 | 2026-12-25 | The owner had step 2 merged into `main`, decided that a discovery makes no sound, and gave the go-ahead for build step 3 |
 | 2026-12-26 | Build step 3 planned and built: shaping stone, cord, basket, thatch, spears and felling trees |
+| 2026-12-26 | The owner had step 3 merged into `main` and allowed Claude to accept Minecraft's EULA for tests. Tried the mod on a normal server |

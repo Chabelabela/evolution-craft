@@ -115,6 +115,7 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-25 | The bar that points to other players is off | Accepted | It gives away where everyone is, and it sits where the warmth display goes. A server can still switch it on |
 | 2026-12-25 | The ice crystals in ice caves stay, with a different purpose | Owner | Which purpose is still open. Until then they're as in plain Minecraft |
 | 2026-12-25 | A discovery makes no sound | Owner | It was suggested because the line above the hotbar is easy to miss |
+| 2026-12-26 | Claude may accept Minecraft's EULA for the owner where a test needs it | Owner | A normal server doesn't start without it |
 | 2026-12-25 | A discovery writes its name above the hotbar. In the Chronicle, a red dot marks what you haven't looked at yet, and it opens there | Default | The spec doesn't say how you notice that something is new |
 | 2026-12-25 | What isn't finished says in the Chronicle what to do with it: "Only I know this. If I die, it is gone. I will tell it at the fire." and "We think about it in the evening, at the fire." | Default | Two lines that aren't in the spec |
 | 2026-12-25 | Cooked fish doesn't count for Cooked Meat | Default | Its hint and its page are about meat |

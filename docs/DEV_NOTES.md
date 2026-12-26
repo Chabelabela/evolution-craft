@@ -37,8 +37,24 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
 | `python3 tools/chronicle_art.py` | Paints the Chronicle: the wall, the drawings and the button. Needs Pillow | 1 second |
 
-- `runGameTestServer` doesn't need Minecraft's EULA. A normal server (`runServer`) does, and accepting it is up to the owner.
+- `runGameTestServer` doesn't need Minecraft's EULA. A normal server does, and the owner allowed Claude on 2026-12-26 to accept it for tests.
 - GitHub builds and tests every push that changes more than documents. To see the result: `gh api "repos/chabelabela/evolution-craft/actions/runs?per_page=1" --jq '.workflow_runs[0] | {status, conclusion}'`
+
+### A normal server
+
+The finished `.jar` on a server as players would run it, in an empty folder outside the project and with Java 25:
+
+```bash
+curl -sSfLO https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.5-beta/neoforge-26.4.1.5-beta-installer.jar
+java -jar neoforge-26.4.1.5-beta-installer.jar --installServer .   # 8 seconds
+mkdir mods && cp /path/to/the/project/build/libs/evolutioncraft-*.jar mods/
+echo eula=true > eula.txt
+printf 'server-ip=127.0.0.1\nonline-mode=false\nwhite-list=false\nlevel-seed=1\n' > server.properties   # only this machine can reach it
+./run.sh nogui
+```
+
+- **Without `white-list=false` nobody gets in.** It's on by default in 26.4. And `whitelist add` doesn't help players of a development client: it looks the name up at Mojang and writes down the id of the real account with that name.
+- `An exception occurred processing Appender DebugFile` in the log is Minecraft's own: it tries a network library for Macs.
 
 ### The game's source
 
@@ -182,6 +198,6 @@ On 2026-12-25, for NeoForge 26.4.1:
 
 ## Not tried yet
 
-- A normal dedicated server (it needs the EULA), and the mod in the normal launcher. The finished `.jar` does load in a normal NeoForge server installation. That was tried with the installation's test server, which starts there but never finishes, with or without our mod.
+- The mod in the normal launcher.
 - Our own entities and HUD, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).
-- Two real players in one world. Tests in the game do it with players nobody sits behind.
+- Two real players doing things together. Two have joined a normal server, and tests in the game do the rest with players nobody sits behind.
