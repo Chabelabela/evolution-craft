@@ -9,6 +9,7 @@ import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
 import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.knowledge.StillNeeded;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
@@ -120,7 +121,7 @@ final class KnowledgeTest {
     static void pickingUpRedOchreIsADiscovery(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
         Players.learn(player, "others_like_us", "kindling");
-        pickUp(player, WorldContent.LOOSE_STONE_ITEM.get());
+        pickUp(player, CraftingContent.LOOSE_STONE.get());
         assertState(helper, player, "hands_on_the_wall", HINTED);
         pickUp(player, WorldContent.RED_OCHRE_ITEM.get());
         assertState(helper, player, "hands_on_the_wall", YOURS);

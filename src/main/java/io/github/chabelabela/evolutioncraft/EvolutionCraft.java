@@ -1,5 +1,6 @@
 package io.github.chabelabela.evolutioncraft;
 
+import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.knowledge.KnowledgeContent;
 import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +25,7 @@ public final class EvolutionCraft {
     public EvolutionCraft(IEventBus modBus) {
         WorldContent.register(modBus);
         KnowledgeContent.register(modBus);
+        CraftingContent.register(modBus);
         TABS.register(modBus);
     }
 
@@ -35,7 +37,7 @@ public final class EvolutionCraft {
     private static CreativeModeTab tabWithEverything() {
         return CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.evolutioncraft"))
-                .icon(WorldContent.LOOSE_STONE_ITEM::toStack)
+                .icon(CraftingContent.HAND_AXE::toStack)
                 .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream()
                         .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ID))
                         .forEach(output::accept))

@@ -379,7 +379,7 @@ They come before the shaping, so that a finished shape has something to become.
 - Create: `src/main/resources/data/evolutioncraft/tags/item/repairs_flint_tools.json`, `src/main/resources/data/minecraft/tags/item/spears.json`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ToolsTest.java`:
 
@@ -503,12 +503,12 @@ The loose stone moves from `world` to `crafting`, because only `crafting` can sa
              WorldOriginTest.class);
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:tools/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `CraftingContent`
 
-- [ ] **Step 3: Register the tools**
+- [x] **Step 3: Register the tools**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/CraftingContent.java`:
 
@@ -626,7 +626,7 @@ A spear's material has to name what repairs it, and the tag has to exist. Nothin
 }
 ```
 
-- [ ] **Step 4: Names and pictures**
+- [x] **Step 4: Names and pictures**
 
 `src/main/resources/assets/evolutioncraft/lang/en_us.json`:
 
@@ -799,12 +799,12 @@ A spear has two pictures, a small one for the inventory and a bigger one for the
 Run: `python3 tools/art.py`
 Expected: pictures and models of `flint_flake`, `hand_axe`, `scraper`, `spear_point` and `flint_spear`
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 59 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change in `CraftingContent` | Must fail |
 |---|---|
@@ -812,7 +812,7 @@ Expected: `All 59 required tests passed`
 | In `FLINT`, 80 to 60 | `tools/uses_and_damage_are_those_of_the_spec` |
 | In `tool`, take away the line with `Weapon` | `tools/hitting_an_animal_wears_them` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the stone tools"

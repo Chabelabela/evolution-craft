@@ -43,6 +43,7 @@ final class GameTests {
             RecipesTest.class,
             RemovedFromLandTest.class,
             StartingLandTest.class,
+            ToolsTest.class,
             TribesTest.class,
             WorldOriginTest.class);
 

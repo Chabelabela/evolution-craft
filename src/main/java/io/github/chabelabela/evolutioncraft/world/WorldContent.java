@@ -26,8 +26,7 @@ public final class WorldContent {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, EvolutionCraft.ID);
 
-    // Not block items: later, right-clicking with them does other things than putting them back down
-    public static final DeferredItem<Item> LOOSE_STONE_ITEM = ITEMS.registerSimpleItem("loose_stone");
+    // Not a block item: later, right-clicking with it does other things than putting it back down
     public static final DeferredItem<Item> RED_OCHRE_ITEM = ITEMS.registerSimpleItem("red_ochre");
 
     public static final DeferredBlock<LyingBlock> LOOSE_STONE = lying("loose_stone", MapColor.STONE, BlockSoundSets.STONE, Block.column(7, 0, 3));

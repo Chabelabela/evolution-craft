@@ -1,5 +1,6 @@
 package io.github.chabelabela.evolutioncraft.test;
 
+import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.world.LyingBlock;
 import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import java.util.Map;
@@ -19,7 +20,7 @@ final class LyingBlockTest {
     private static final BlockPos GROUND = new BlockPos(1, 1, 1);
     private static final BlockPos POS = GROUND.above();
     private static final Map<Supplier<LyingBlock>, Supplier<Item>> ITEMS = Map.of(
-            WorldContent.LOOSE_STONE, WorldContent.LOOSE_STONE_ITEM,
+            WorldContent.LOOSE_STONE, CraftingContent.LOOSE_STONE,
             WorldContent.LOOSE_FLINT, () -> Items.FLINT,
             WorldContent.FALLEN_BRANCH, () -> Items.STICK,
             WorldContent.RED_OCHRE, WorldContent.RED_OCHRE_ITEM);
@@ -48,7 +49,7 @@ final class LyingBlockTest {
         player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)));
         helper.useBlock(POS, player);
         helper.assertBlockPresent(Blocks.AIR, POS); // the same click mustn't put down the dirt in the player's hand
-        helper.succeedWhen(() -> helper.assertItemEntityPresent(WorldContent.LOOSE_STONE_ITEM.get(), POS, 3));
+        helper.succeedWhen(() -> helper.assertItemEntityPresent(CraftingContent.LOOSE_STONE.get(), POS, 3));
     }
 
     static void theyFallWhenTheGroundGoes(GameTestHelper helper) {

@@ -1,0 +1,56 @@
+package io.github.chabelabela.evolutioncraft.crafting;
+
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Weapon;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Everything the crafting part registers. */
+public final class CraftingContent {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
+
+    private static final ToolMaterial FLINT = new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 80, 1, 5, 5,
+            TagKey.create(Registries.ITEM, EvolutionCraft.id("repairs_flint_tools")));
+
+    // Shaping stone
+    public static final DeferredItem<Item> LOOSE_STONE = ITEMS.registerSimpleItem("loose_stone");
+
+    // Tools
+    public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerSimpleItem("flint_flake", () -> tool(20, 2, 2));
+    public static final DeferredItem<Item> HAND_AXE = ITEMS.registerSimpleItem("hand_axe", () -> tool(60, 4, 1.2));
+    public static final DeferredItem<Item> SCRAPER = ITEMS.registerSimpleItem("scraper", () -> tool(30, 1, 2));
+    public static final DeferredItem<Item> SPEAR_POINT = ITEMS.registerSimpleItem("spear_point");
+    // The numbers for jabbing and charging are those of Minecraft's stone spear
+    public static final DeferredItem<Item> FLINT_SPEAR = ITEMS.registerSimpleItem("flint_spear",
+            () -> new Item.Properties().spear(FLINT, 0.75F, 0.82F, 0.7F, 4.5F, 13, 9, 5.1F, 13.75F, 4.6F));
+
+    private CraftingContent() {
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+    }
+
+    private static Item.Properties tool(int uses, double damage, double attacksPerSecond) {
+        // An empty hand does 1 damage, 4 times per second. The rest is what the tool adds
+        var moreDamage = new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage - 1, AttributeModifier.Operation.ADD_VALUE);
+        var moreSpeed = new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, attacksPerSecond - 4, AttributeModifier.Operation.ADD_VALUE);
+        return new Item.Properties().durability(uses)
+                .component(DataComponents.WEAPON, new Weapon(1))
+                .attributes(ItemAttributeModifiers.builder()
+                        .add(Attributes.ATTACK_DAMAGE, moreDamage, EquipmentSlotGroup.MAINHAND)
+                        .add(Attributes.ATTACK_SPEED, moreSpeed, EquipmentSlotGroup.MAINHAND)
+                        .build());
+    }
+}
