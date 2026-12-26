@@ -3,8 +3,10 @@
   "package": "io.github.chabelabela.evolutioncraft.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "CraftingMenuMixin",
     "EntityTypeMixin",
     "GameRulesMixin",
+    "InventoryMixin",
     "OverworldBiomeBuilderMixin",
     "WorldDimensionsMixin"
   ],

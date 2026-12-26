@@ -1,4 +1,10 @@
 {
   "place": 1,
-  "kind": "hands_on"
+  "kind": "hands_on",
+  "opens": [
+    "evolutioncraft:wooden_spear",
+    "evolutioncraft:thatch",
+    "evolutioncraft:thatch_slab",
+    "evolutioncraft:thatch_stairs"
+  ]
 }

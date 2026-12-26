@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["evolutioncraft:thatch", "evolutioncraft:thatch", "evolutioncraft:cord"],
+  "result": {"id": "minecraft:straw_bed", "count": 2},
+  "show_notification": false
+}

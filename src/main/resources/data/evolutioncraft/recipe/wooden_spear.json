@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["minecraft:stick", "evolutioncraft:flint_flake"],
+  "result": {"id": "minecraft:wooden_spear"},
+  "show_notification": false
+}

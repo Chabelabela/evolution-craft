@@ -59,8 +59,8 @@ public final class CraftingContent {
 
     // Tools
     public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerItem("flint_flake", FlintFlakeItem::new, () -> tool(20, 2, 2));
-    public static final DeferredItem<Item> HAND_AXE = ITEMS.registerSimpleItem("hand_axe", () -> tool(60, 4, 1.2));
-    public static final DeferredItem<Item> SCRAPER = ITEMS.registerSimpleItem("scraper", () -> tool(30, 1, 2));
+    public static final DeferredItem<Item> HAND_AXE = ITEMS.registerItem("hand_axe", StoneTool::new, () -> tool(60, 4, 1.2));
+    public static final DeferredItem<Item> SCRAPER = ITEMS.registerItem("scraper", StoneTool::new, () -> tool(30, 1, 2));
     public static final DeferredItem<Item> SPEAR_POINT = ITEMS.registerSimpleItem("spear_point");
     // The numbers for jabbing and charging are those of Minecraft's stone spear
     public static final DeferredItem<Item> FLINT_SPEAR = ITEMS.registerSimpleItem("flint_spear",

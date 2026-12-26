@@ -3,13 +3,12 @@ package io.github.chabelabela.evolutioncraft.crafting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Cuts grass. The fibre comes from the loot modifier fibre_from_grass. */
-final class FlintFlakeItem extends Item {
+final class FlintFlakeItem extends StoneTool {
     FlintFlakeItem(Properties properties) {
         super(properties);
     }

@@ -3,5 +3,8 @@
   "kind": "hands_on",
   "needs": [
     "evolutioncraft:sharp_edge"
+  ],
+  "opens": [
+    "evolutioncraft:sticks"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": ["evolutioncraft:plant_fibre", "evolutioncraft:plant_fibre", "evolutioncraft:plant_fibre", "evolutioncraft:plant_fibre"],
+  "result": {"id": "evolutioncraft:thatch"},
+  "show_notification": false
+}

@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "twisted": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "evolutioncraft:cord"
+      }
+    }
+  }
+}

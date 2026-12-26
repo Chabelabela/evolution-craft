@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["#minecraft:logs", "evolutioncraft:hand_axe"],
+  "result": {"id": "minecraft:stick", "count": 4},
+  "show_notification": false
+}

@@ -3503,7 +3503,7 @@ git add -A && git commit -m "feat: cut fibre from grass, and add cord, basket an
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/mixin/CraftingMenuMixin.java`, `InventoryMixin.java`
 - Modify: `src/main/resources/evolutioncraft.mixins.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/MadeInTheHandsTest.java`:
 
@@ -3701,12 +3701,12 @@ final class MadeInTheHandsTest {
              NoExperienceTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:made_in_the_hands/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `opens()`
 
-- [ ] **Step 3: Let tools wear in the grid**
+- [x] **Step 3: Let tools wear in the grid**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/StoneTool.java`:
 
@@ -3766,7 +3766,7 @@ public class StoneTool extends Item {
      // The numbers for jabbing and charging are those of Minecraft's stone spear
 ```
 
-- [ ] **Step 4: Write the recipes**
+- [x] **Step 4: Write the recipes**
 
 None of them has a shape, so it doesn't matter where in the grid things lie. `show_notification` is off everywhere, because Minecraft would announce a new recipe with a sound, and a discovery makes no sound.
 
@@ -3878,7 +3878,7 @@ None of them has a shape, so it doesn't matter where in the grid things lie. `sh
 }
 ```
 
-- [ ] **Step 5: Notice when somebody twists cord**
+- [x] **Step 5: Notice when somebody twists cord**
 
 The key is `recipes`, and it can also take a list or a tag. With a wrong key the whole world doesn't start.
 
@@ -3897,7 +3897,7 @@ The key is `recipes`, and it can also take a list or a tag. With a wrong key the
 }
 ```
 
-- [ ] **Step 6: Say which discovery opens which recipe**
+- [x] **Step 6: Say which discovery opens which recipe**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Discovery.java`:
 
@@ -3990,7 +3990,7 @@ The key is `recipes`, and it can also take a list or a tag. With a wrong key the
  }
 ```
 
-- [ ] **Step 7: Keep to it**
+- [x] **Step 7: Keep to it**
 
 Neither NeoForge nor Minecraft has an event for "this grid makes nothing for this player", so it takes a mixin. The grid in the inventory and a crafting table both go through the same method. The second mixin is needed because the recipe book passes over everything that's a little worn, and after the first use every stone tool is.
 
@@ -4111,12 +4111,12 @@ abstract class InventoryMixin {
      "WorldDimensionsMixin"
 ```
 
-- [ ] **Step 8: See them pass**
+- [x] **Step 8: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 95 required tests passed`
 
-- [ ] **Step 9: Break it once**
+- [x] **Step 9: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -4129,7 +4129,7 @@ Expected: `All 95 required tests passed`
 | In `recipe/cord.json`, take away `show_notification` | `made_in_the_hands/no_recipe_announces_itself` |
 | In `recipe/thatch_slab.json`, `"count": 4` to 2 | `made_in_the_hands/everything_in_the_spec_can_be_made` |
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add -A && git commit -m "feat: make things in the hands, once the tribe knows how"

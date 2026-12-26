@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["minecraft:stick", "evolutioncraft:spear_point", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:flint_spear"},
+  "show_notification": false
+}

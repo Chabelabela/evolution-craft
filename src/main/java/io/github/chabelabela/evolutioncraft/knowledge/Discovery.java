@@ -7,17 +7,21 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.crafting.Recipe;
 
 /**
  * One entry in the Chronicle: a file in data/evolutioncraft/evolutioncraft/knowledge.
  * Its texts are in the language file, its picture is textures/gui/chronicle, and the hidden advancement that notices when it happens is advancement/knowledge.
  *
  * @param place its place on the cave wall, counted from the upper left, row by row
+ * @param opens the recipes that the recipe book shows from then on
  */
-public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Discovery>> needs) implements Definition<ResourceKey<Discovery>> {
+public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Discovery>> needs, List<ResourceKey<Recipe<?>>> opens)
+        implements Definition<ResourceKey<Discovery>> {
     public static final ResourceKey<Registry<Discovery>> REGISTRY = ResourceKey.createRegistryKey(EvolutionCraft.id("knowledge"));
 
     /** How many places the cave wall has. */
@@ -31,7 +35,8 @@ public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Dis
                     Codec.intRange(0, ROWS * PLACES_IN_A_ROW - 1).fieldOf("place").forGetter(Discovery::place),
                     ExtraCodecs.<Kind>legacyEnum(name -> Kind.valueOf(name.toUpperCase(Locale.ROOT))).fieldOf("kind").forGetter(Discovery::kind),
                     ExtraCodecs.NON_NEGATIVE_INT.optionalFieldOf("thoughts", 0).forGetter(Discovery::thoughts),
-                    ResourceKey.codec(REGISTRY).listOf().optionalFieldOf("needs", List.of()).forGetter(Discovery::needs))
+                    ResourceKey.codec(REGISTRY).listOf().optionalFieldOf("needs", List.of()).forGetter(Discovery::needs),
+                    ResourceKey.codec(Registries.RECIPE).listOf().optionalFieldOf("opens", List.of()).forGetter(Discovery::opens))
             .apply(instance, Discovery::new)).validate(discovery -> discovery.kind == Kind.IDEA == discovery.thoughts > 0
                     ? DataResult.success(discovery)
                     : DataResult.error(() -> "An idea takes thoughts, and nothing else does"));

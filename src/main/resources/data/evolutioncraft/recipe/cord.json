@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["evolutioncraft:plant_fibre", "evolutioncraft:plant_fibre", "evolutioncraft:plant_fibre"],
+  "result": {"id": "evolutioncraft:cord"},
+  "show_notification": false
+}

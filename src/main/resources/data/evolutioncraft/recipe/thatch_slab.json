@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": ["evolutioncraft:thatch", "evolutioncraft:thatch"],
+  "result": {"id": "evolutioncraft:thatch_slab", "count": 4},
+  "show_notification": false
+}

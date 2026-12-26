@@ -3,5 +3,10 @@
   "kind": "hands_on",
   "needs": [
     "evolutioncraft:sharp_edge"
+  ],
+  "opens": [
+    "evolutioncraft:cord",
+    "evolutioncraft:basket",
+    "evolutioncraft:straw_bed"
   ]
 }

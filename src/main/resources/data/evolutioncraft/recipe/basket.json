@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["evolutioncraft:cord", "evolutioncraft:cord", "evolutioncraft:cord", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:basket"},
+  "show_notification": false
+}

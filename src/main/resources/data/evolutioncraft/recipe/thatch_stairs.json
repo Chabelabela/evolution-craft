@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": ["evolutioncraft:thatch", "evolutioncraft:thatch", "evolutioncraft:thatch"],
+  "result": {"id": "evolutioncraft:thatch_stairs", "count": 3},
+  "show_notification": false
+}
