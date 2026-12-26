@@ -24,6 +24,7 @@ public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Dis
     public static final int ROWS = 4;
     public static final int PLACES_IN_A_ROW = 5;
 
+    public static final ResourceKey<Discovery> SHARP_EDGE = ResourceKey.create(REGISTRY, EvolutionCraft.id("sharp_edge"));
     public static final ResourceKey<Discovery> HANDS_ON_THE_WALL = ResourceKey.create(REGISTRY, EvolutionCraft.id("hands_on_the_wall"));
 
     static final Codec<Discovery> CODEC = RecordCodecBuilder.<Discovery>create(instance -> instance.group(

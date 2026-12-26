@@ -16,6 +16,7 @@ FLINT = ["#222020", "#2e2d2d", "#3d3c3c", "#565656"]
 BARK = ["#4c3d26", "#5f4a2b", "#745a36", "#917142"]
 OCHRE = ["#7f3e2c", "#8e4631", "#a8502f", "#bf6721"]
 SOOT = ["#151515", "#1f1e1e", "#2b2723", "#33302c", "#422e1f"]
+CHALK = ["#a39c8c", "#b3ac9b", "#c2bbaa", "#cfc9b9"]
 
 # The letters in the drawings of stone tools, from the outline to the light on the sharp edge
 KNAPPED = {"o": "#0e0e0e", "d": "#222020", "m": "#2e2d2d", "n": "#3d3c3c", "l": "#565656", "h": "#7f7f7f", "w": "#b4b4b4"}
@@ -79,6 +80,31 @@ def spear(name, colours, rows, wood):
     in_hand = {"type": "minecraft:model", "model": f"evolutioncraft:item/{name}_in_hand"}
     model = {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [flat], "fallback": in_hand}
     save_json(f"items/{name}", {"model": model, "swap_animation_scale": 1.95})
+
+
+def flint_core():
+    """
+    What the flint on the ground is drawn with, two pixels for each of its cells. Left: the top of the stone, below it its sides:
+    first the crust of an untouched flint, then a fresh break. Right: the same top, as bright as it gets.
+    """
+    dice = random.Random(6)
+    image = Image.new("RGBA", (32, 32))
+    for y in range(8):
+        for x in range(8):
+            shade = dice.choice([1, 2, 2, 3])
+            for dx, dy, step in ((0, 0, 1), (1, 0, 0), (0, 1, 0), (1, 1, -1)):  # each cell is a small dent
+                dark = ["#1b1a1a", *FLINT, "#6b6b6b"][shade + step]
+                light = ["#6f747a", "#858a90", "#9a9fa5", "#afb4b9", "#c5c9cd", "#dadde0"][shade + step]
+                image.putpixel((2 * x + dx, 2 * y + dy), rgba(dark))
+                image.putpixel((2 * x + dx + 16, 2 * y + dy), rgba(light))
+    for x in range(16):
+        for y in range(3):
+            image.putpixel((x, 16 + y), rgba(dice.choice(CHALK)))
+            image.putpixel((x, 20 + y), rgba(dice.choice(FLINT)))
+    for x in range(16, 32):
+        for y in range(16, 32):
+            image.putpixel((x, y), (255, 255, 255, 255))
+    save_texture("entity/flint_core", image)
 
 
 # Models
@@ -285,3 +311,7 @@ spear("flint_spear", KNAPPED | {"c": CORD["m"], "k": CORD["h"], "b": CORD["o"]},
 bckcoo..
 .cbk....
 """, wood=["#281e0b", "#493615", "#755821", "#896727"])
+
+flint_core()
+save_json("models/block/flint_core", {"textures": {"particle": "evolutioncraft:block/loose_flint"}})
+save_json("blockstates/flint_core", {"variants": {"": {"model": "evolutioncraft:block/flint_core"}}})

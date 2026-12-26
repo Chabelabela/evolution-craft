@@ -1,6 +1,7 @@
 package io.github.chabelabela.evolutioncraft.crafting;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -12,20 +13,37 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Weapon;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 /** Everything the crafting part registers. */
 public final class CraftingContent {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EvolutionCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EvolutionCraft.ID);
 
     private static final ToolMaterial FLINT = new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 80, 1, 5, 5,
             TagKey.create(Registries.ITEM, EvolutionCraft.id("repairs_flint_tools")));
 
     // Shaping stone
-    public static final DeferredItem<Item> LOOSE_STONE = ITEMS.registerSimpleItem("loose_stone");
+    public static final DeferredItem<Item> LOOSE_STONE = ITEMS.registerItem("loose_stone", LooseStoneItem::new);
+    public static final DeferredBlock<FlintCoreBlock> FLINT_CORE = BLOCKS.registerBlock("flint_core", FlintCoreBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_GRAY)
+            .sound(BlockSoundSets.CALCITE)
+            .strength(0.5F)
+            .noCollision()
+            .dynamicShape()
+            .pushReaction(PushReaction.POPPED));
+    static final Supplier<BlockEntityType<FlintCore>> FLINT_CORE_ENTITY = BLOCK_ENTITIES.register("flint_core",
+            () -> new BlockEntityType<>(FlintCore::new, FLINT_CORE.get()));
 
     // Tools
     public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerSimpleItem("flint_flake", () -> tool(20, 2, 2));
@@ -40,7 +58,9 @@ public final class CraftingContent {
     }
 
     public static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         modBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(KnappingShape.REGISTRY, KnappingShape.CODEC, KnappingShape.CODEC));
     }
 

@@ -1105,7 +1105,7 @@ git add -A && git commit -m "feat: add the shapes that a stone can get"
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/CraftingContent.java`, `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Discovery.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/Players.java`:
 
@@ -1378,12 +1378,12 @@ final class FlintCoreTest {
              KnowledgeTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:flint_core/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `FlintCore`
 
-- [ ] **Step 3: Work out what a stone can still become**
+- [x] **Step 3: Work out what a stone can still become**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/Outline.java`:
 
@@ -1424,7 +1424,7 @@ public record Outline(Holder<KnappingShape> shape, int turn) {
 }
 ```
 
-- [ ] **Step 4: Put the flint on the ground**
+- [x] **Step 4: Put the flint on the ground**
 
 The block entity keeps the cells and does the striking. The block only passes clicks on to it.
 
@@ -1756,7 +1756,7 @@ final class PutDownFlint {
 }
 ```
 
-- [ ] **Step 5: Strike it**
+- [x] **Step 5: Strike it**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/LooseStoneItem.java`:
 
@@ -1860,7 +1860,7 @@ final class LooseStoneItem extends Item {
  
 ```
 
-- [ ] **Step 6: Name and picture**
+- [x] **Step 6: Name and picture**
 
 The flint isn't drawn from a model but from its cells (Task 9), so its model only says what its dust looks like. The picture is what the cells are drawn with.
 
@@ -1926,12 +1926,12 @@ The flint isn't drawn from a model but from its cells (Task 9), so its model onl
 Run: `python3 tools/art.py`
 Expected: `textures/entity/flint_core.png`, a model and a blockstate
 
-- [ ] **Step 7: See them pass**
+- [x] **Step 7: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 71 required tests passed`
 
-- [ ] **Step 8: Break it once**
+- [x] **Step 8: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -1948,7 +1948,7 @@ Expected: `All 71 required tests passed`
 | In `PutDownFlint`, take away `level.getBlockState(event.getPos()).is(core.getBlock()) \|\|` | `flint_core/sneaking_puts_a_flint_down` |
 | In `spear_point.json`, take away `discovery` | `flint_core/a_finished_spear_point_is_an_idea_once_its_needs_are_met` |
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: shape a flint on the ground"

@@ -7,13 +7,18 @@ import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 /** Players who came into the world like real ones, only that nobody sits behind them. */
 final class Players {
@@ -38,6 +43,13 @@ final class Players {
             helper.getLevel().getServer().getPlayerList().remove(player);
         }
         helper.succeed();
+    }
+
+    /** A right-click with what's in the main hand, on a point of the block that's measured from its lowest corner. */
+    static void click(GameTestHelper helper, ServerPlayer player, BlockPos block, Vec3 point, Direction side) {
+        BlockPos pos = helper.absolutePos(block);
+        BlockHitResult hit = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(point), side, pos, false);
+        player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
     }
 
     static ResourceKey<Discovery> discovery(String name) {
