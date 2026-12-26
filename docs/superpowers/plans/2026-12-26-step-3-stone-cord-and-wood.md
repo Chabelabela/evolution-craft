@@ -4143,7 +4143,7 @@ git add -A && git commit -m "feat: make things in the hands, once the tribe know
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/HandAxeItem.java`
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/CraftingContent.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/FellingTest.java`:
 
@@ -4282,12 +4282,12 @@ final class FellingTest {
              GroundTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:felling/*'`
 Expected: `5 required tests failed`. `in_creative_mode_only_one_log_goes` passes already, because that's what Minecraft does by itself.
 
-- [ ] **Step 3: Fell trees**
+- [x] **Step 3: Fell trees**
 
 Minecraft calls `mineBlock` just before it takes the block away, and only in survival mode. The search for logs starts from the block that's being cut, also on the player's own computer, because both sides have to agree on how long it takes.
 
@@ -4413,12 +4413,12 @@ final class HandAxeItem extends StoneTool {
      public static final DeferredItem<Item> SPEAR_POINT = ITEMS.registerSimpleItem("spear_point");
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 101 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change in `HandAxeItem` | Must fail |
 |---|---|
@@ -4430,7 +4430,7 @@ Expected: `All 101 required tests passed`
 | In `mineBlock`, take away `axe.hurtAndBreak(logs.size(), …)` | `felling/every_log_above_the_cut_comes_down` |
 | In `bringDown`, `popResource(level, foot, drop)` to `popResource(level, log, drop)` | `felling/every_log_above_the_cut_comes_down` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: fell trees with a hand axe"

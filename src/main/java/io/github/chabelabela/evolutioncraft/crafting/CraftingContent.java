@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.crafting;
 
 import com.mojang.serialization.Codec;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -59,7 +61,9 @@ public final class CraftingContent {
 
     // Tools
     public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerItem("flint_flake", FlintFlakeItem::new, () -> tool(20, 2, 2));
-    public static final DeferredItem<Item> HAND_AXE = ITEMS.registerItem("hand_axe", StoneTool::new, () -> tool(60, 4, 1.2));
+    public static final DeferredItem<Item> HAND_AXE = ITEMS.registerItem("hand_axe", HandAxeItem::new, () -> tool(60, 4, 1.2)
+            .delayedComponent(DataComponents.TOOL, context -> new Tool(
+                    List.of(Tool.Rule.minesAndDrops(context.getOrThrow(BlockTags.MINEABLE_WITH_AXE), 2)), 1, 1, true)));
     public static final DeferredItem<Item> SCRAPER = ITEMS.registerItem("scraper", StoneTool::new, () -> tool(30, 1, 2));
     public static final DeferredItem<Item> SPEAR_POINT = ITEMS.registerSimpleItem("spear_point");
     // The numbers for jabbing and charging are those of Minecraft's stone spear
