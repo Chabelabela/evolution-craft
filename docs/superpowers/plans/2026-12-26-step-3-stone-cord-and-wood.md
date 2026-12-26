@@ -827,7 +827,7 @@ git add -A && git commit -m "feat: add the stone tools"
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/CraftingContent.java`
 - Create: `hand_axe.json`, `scraper.json` and `spear_point.json` in `src/main/resources/data/evolutioncraft/evolutioncraft/knapping_shape/`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 The first one tries every possible strike and counts the fewest that finish each shape. It also helps later ages: whoever adds a shape that takes more than 8 strikes gets told.
 
@@ -941,12 +941,12 @@ class ShapesTest {
          List<Kind> kinds = all(helper).stream().map(Discovery::kind).toList();
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew test`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `KnappingShape`
 
-- [ ] **Step 3: Say what a shape is**
+- [x] **Step 3: Say what a shape is**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/KnappingShape.java`:
 
@@ -1015,7 +1015,7 @@ public record KnappingShape(Cells cells, Holder<Item> makes, Optional<ResourceKe
  
 ```
 
-- [ ] **Step 4: Write the three shapes**
+- [x] **Step 4: Write the three shapes**
 
 The scraper has no `discovery`. Hides only happens when somebody picks up a raw hide, but the drawing is next to its hint.
 
@@ -1078,19 +1078,19 @@ The scraper has no `discovery`. Hides only happens when somebody picks up a raw 
 }
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew test runGameTestServer && grep -ho 'tests="[0-9]*"' build/test-results/test/*.xml`
 Expected: `All 60 required tests passed`, `BUILD SUCCESSFUL`, then 1, 7, 11, 2 and 6 tests
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
 | In `hand_axe.json`, the last row to `...##...` | `everyShapeCanBeFinishedInAtMostEightStrikes`, because the numbers aren't those of the spec any more |
 | In `scraper.json`, `hides` to `hide` | `chronicle/every_shape_of_stone_belongs_to_a_discovery` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the shapes that a stone can get"

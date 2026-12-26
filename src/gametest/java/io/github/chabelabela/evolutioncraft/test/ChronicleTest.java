@@ -3,11 +3,13 @@ package io.github.chabelabela.evolutioncraft.test;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.KNOWN;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.crafting.KnappingShape;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Kind;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
@@ -72,6 +74,15 @@ final class ChronicleTest {
                 .filter(id -> !all(helper).containsKey(id.withPath(path -> path.replaceFirst("^knowledge/", ""))))
                 .toList();
         helper.assertValueEqual(wrong, List.of(), "advancements without a discovery");
+        helper.succeed();
+    }
+
+    static void everyShapeOfStoneBelongsToADiscovery(GameTestHelper helper) {
+        List<Identifier> wrong = helper.getLevel().registryAccess().lookupOrThrow(KnappingShape.REGISTRY).stream()
+                .flatMap(shape -> Stream.concat(Stream.of(shape.drawnAt()), shape.discovery().stream()))
+                .filter(discovery -> !all(helper).containsKey(discovery))
+                .map(ResourceKey::identifier).toList();
+        helper.assertValueEqual(wrong, List.of(), "discoveries that a shape names but that don't exist");
         helper.succeed();
     }
 

@@ -1,0 +1,15 @@
+{
+  "cells": [
+    "...##...",
+    "...##...",
+    "..####..",
+    "..####..",
+    "..####..",
+    "..####..",
+    "...##...",
+    "...##..."
+  ],
+  "makes": "evolutioncraft:spear_point",
+  "drawn_at": "evolutioncraft:bound_stone",
+  "discovery": "evolutioncraft:bound_stone"
+}

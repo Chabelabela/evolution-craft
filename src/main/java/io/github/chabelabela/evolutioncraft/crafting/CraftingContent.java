@@ -15,6 +15,7 @@ import net.minecraft.world.item.component.Weapon;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 /** Everything the crafting part registers. */
 public final class CraftingContent {
@@ -40,6 +41,7 @@ public final class CraftingContent {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
+        modBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(KnappingShape.REGISTRY, KnappingShape.CODEC, KnappingShape.CODEC));
     }
 
     private static Item.Properties tool(int uses, double damage, double attacksPerSecond) {
