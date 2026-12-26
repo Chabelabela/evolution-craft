@@ -1,0 +1,88 @@
+package io.github.chabelabela.evolutioncraft.client;
+
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
+import io.github.chabelabela.evolutioncraft.crafting.FlintCore;
+import io.github.chabelabela.evolutioncraft.crafting.ShapesMade;
+import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
+import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
+import io.github.chabelabela.evolutioncraft.knowledge.PlayerKnowledge;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import org.jspecify.annotations.Nullable;
+
+/** Which button does what. The Chronicle only hints, so this says it plainly: in the tooltips, and above the hotbar the first time it matters. */
+@EventBusSubscriber(modid = EvolutionCraft.ID, value = Dist.CLIENT)
+final class HowTo {
+    private static final Component USE = Component.keybind("key.use");
+    private static final Component ATTACK = Component.keybind("key.attack");
+    private static final Component SNEAK = Component.keybind("key.sneak");
+
+    private HowTo() {
+    }
+
+    @SubscribeEvent
+    static void addToTooltip(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.is(Items.FLINT)) {
+            add(event, "flint", SNEAK, USE);
+        } else if (stack.is(CraftingContent.LOOSE_STONE)) {
+            add(event, "loose_stone.light", SNEAK, USE);
+            add(event, "loose_stone", USE);
+        } else if (stack.is(CraftingContent.FLINT_FLAKE)) {
+            add(event, "flint_flake", ATTACK);
+        } else if (stack.is(CraftingContent.HAND_AXE)) {
+            add(event, "hand_axe", ATTACK);
+        } else if (stack.is(ItemTags.SPEARS)) {
+            add(event, "spear.charge", USE);
+            add(event, "spear.jab", ATTACK);
+        }
+    }
+
+    /** Right below the item's name. */
+    private static void add(ItemTooltipEvent event, String name, Object... buttons) {
+        event.getToolTip().add(1, Component.translatable("tooltip.evolutioncraft." + name, buttons).withStyle(ChatFormatting.GRAY));
+    }
+
+    /** What matters right now and is new to this player. */
+    static @Nullable Component line(Minecraft minecraft, LocalPlayer player) {
+        if (!(minecraft.hitResult instanceof BlockHitResult target)) { // it's also one of these when nothing is within reach
+            return null;
+        }
+        PlayerKnowledge<ResourceKey<Discovery>> knowledge = Knowledge.of(player);
+        if (player.level().getBlockEntity(target.getBlockPos()) instanceof FlintCore core) {
+            return knowledge.canUse(Discovery.SHARP_EDGE) ? aboutTheStone(core, player) : line("strike", USE);
+        }
+        if (!knowledge.canUse(Discovery.SHARP_EDGE)) {
+            return player.getMainHandItem().is(Items.FLINT) || player.getOffhandItem().is(Items.FLINT) ? line("put_down", SNEAK, USE) : null;
+        }
+        boolean aboutToCut = player.getMainHandItem().is(CraftingContent.FLINT_FLAKE) && player.level().getBlockState(target.getBlockPos()).is(CraftingContent.GIVES_FIBRE);
+        return aboutToCut && !knowledge.canUse(Discovery.CORD) ? line("cut", ATTACK) : null;
+    }
+
+    private static @Nullable Component aboutTheStone(FlintCore core, LocalPlayer player) {
+        int made = ShapesMade.total(player);
+        if (core.finished().isPresent()) {
+            return made == 1 ? line("take", USE) : null;
+        }
+        if (core.outline() == null) {
+            return made > 0 && made < ShapesMade.MASTERED && core.hasSomethingForAnEmptyHand(player) ? line("outline", USE) : null;
+        }
+        return core.canBeFinishedBy(player) && ShapesMade.count(player, core.outline().shape()) == ShapesMade.MASTERED ? line("finish", USE) : null;
+    }
+
+    private static Component line(String name, Object... buttons) {
+        return Component.translatable("message.evolutioncraft.how." + name, buttons);
+    }
+}

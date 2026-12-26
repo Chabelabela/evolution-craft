@@ -86,6 +86,12 @@
   "knowledge.evolutioncraft.not_the_first.title": "Not the First",
   "knowledge.evolutioncraft.not_the_first.page": "We thought that we were the first.",
   "message.evolutioncraft.discovered": "%s: new in your Chronicle (%s)",
+  "message.evolutioncraft.how.cut": "%s with a flint flake: cut the grass",
+  "message.evolutioncraft.how.finish": "Hold %s to finish it",
+  "message.evolutioncraft.how.outline": "%s with an empty hand: show the shape",
+  "message.evolutioncraft.how.put_down": "%s + %s on the ground: put the flint down",
+  "message.evolutioncraft.how.strike": "%s with a loose stone: strike the flint",
+  "message.evolutioncraft.how.take": "%s with an empty hand: pick up the finished tool",
   "message.evolutioncraft.open_chronicle": "Press %s to open your Chronicle",
   "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod.",
   "screen.evolutioncraft.chronicle": "Chronicle",
@@ -96,5 +102,12 @@
   "screen.evolutioncraft.chronicle.needed.member": "1 more member",
   "screen.evolutioncraft.chronicle.needed.members": "%s more members",
   "screen.evolutioncraft.chronicle.told": "We think about it in the evening, at the fire.",
-  "screen.evolutioncraft.chronicle.yours": "Only I know this. If I die, it is gone. I will tell it at the fire."
+  "screen.evolutioncraft.chronicle.yours": "Only I know this. If I die, it is gone. I will tell it at the fire.",
+  "tooltip.evolutioncraft.flint": "%s + %s on the ground: put it down",
+  "tooltip.evolutioncraft.flint_flake": "%s on grass: cut fibre",
+  "tooltip.evolutioncraft.hand_axe": "%s on a trunk: fell the tree",
+  "tooltip.evolutioncraft.loose_stone": "%s on a flint on the ground: strike it",
+  "tooltip.evolutioncraft.loose_stone.light": "%s + %s: strike it lightly",
+  "tooltip.evolutioncraft.spear.charge": "Hold %s: charge",
+  "tooltip.evolutioncraft.spear.jab": "%s: jab"
 }

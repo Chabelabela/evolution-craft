@@ -1,0 +1,125 @@
+# The outline of a shape that the tribe has made before, and finishing one by holding the button
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+wait 1
+/execute at @s align xyz run tp @s ~0.5 ~ ~0.5 180 56
+/item replace entity @s hotbar.0 with flint 5
+/item replace entity @s hotbar.1 with evolutioncraft:loose_stone
+wait 1
+press j # so that it stops saying which key opens the Chronicle
+wait 1
+press escape
+# The first hand axe
+hold hotbar.1 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.2 0.1
+down sneak
+look 172.6 40.5
+hold use 0.1
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 162.4 51.3
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+down sneak
+look 159.3 48.3
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+hold use 0.1
+/clear @s evolutioncraft:flint_flake
+# The second hand axe
+hold hotbar.1 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+shot mastering-1-outline-line
+hold use 0.1
+wait 1
+shot mastering-2-outline
+hold hotbar.2 0.1
+down sneak
+look 172.6 40.5
+hold use 0.1
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 162.4 51.3
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+down sneak
+look 159.3 48.3
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+hold use 0.1
+/clear @s evolutioncraft:flint_flake
+# The third hand axe
+hold hotbar.1 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+hold use 0.1
+wait 1
+hold hotbar.2 0.1
+down sneak
+look 172.6 40.5
+hold use 0.1
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 162.4 51.3
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+down sneak
+look 159.3 48.3
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+shot mastering-3-finished-with-outline
+hold use 0.1
+/clear @s evolutioncraft:flint_flake
+# Now the tribe has mastered it, so holding the button is enough
+hold hotbar.1 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+hold use 0.1
+hold hotbar.2 0.1
+wait 3
+shot mastering-4-hold-line
+hold use 1
+shot mastering-5-holding
+hold use 2.5
+wait 1
+shot mastering-6-held

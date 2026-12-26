@@ -1,0 +1,174 @@
+# The first hour as the README tells it, from picking up a flint to the flint spear. No item is given by command
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+# Always the same place. Flints lie a little to one side, how far depends on the place, and new worlds don't always start at the same one
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 56
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+wait 1
+# A stone and two flints
+/setblock ~ ~ ~-1 evolutioncraft:loose_stone
+wait 1
+hold use 0.1
+/setblock ~ ~ ~-1 evolutioncraft:loose_flint
+wait 1
+hold use 0.1
+/setblock ~ ~ ~-1 evolutioncraft:loose_flint
+wait 1
+hold use 0.1
+wait 1
+shot hour-1-picked-up
+# A hand axe, with a look at its shape after the first strike
+hold hotbar.2 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.1 0.1
+down sneak
+look 172.6 40.5
+hold use 0.1
+up sneak
+press j
+wait 1
+mouse 370 130
+click
+wait 1
+shot hour-2-chronicle
+press escape
+down sneak
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 162.4 51.3
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+down sneak
+look 159.3 48.3
+hold use 0.1
+up sneak
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+hold use 0.1
+wait 1
+shot hour-3-hand-axe
+# Fibre from grass at the player's feet, so that none of it falls out of reach
+hold hotbar.3 0.1
+look 180 90
+/setblock ~ ~ ~ short_grass
+wait 1
+hold attack 0.1
+/setblock ~ ~ ~ short_grass
+wait 1
+hold attack 0.1
+/setblock ~ ~ ~ short_grass
+wait 1
+hold attack 0.1
+wait 1
+# Cord: pick the fibres up, put one into each of three places, and the rest back
+press e
+wait 1
+mouse 676 494
+click
+mouse 676 246
+click right
+mouse 712 246
+click right
+mouse 676 282
+click right
+mouse 676 494
+click
+wait 1
+shot hour-4-cord
+mouse 788 266
+click
+mouse 712 494
+click
+# Put a flake away. They don't stack, and the spear point needs an empty hand later
+mouse 604 494
+click
+mouse 496 378
+click
+press escape
+wait 1
+# A spear point from the second flint
+hold hotbar.2 0.1
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+hold hotbar.1 0.1
+down sneak
+look 172.6 40.5
+hold use 0.1
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 170.7 50.1
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+look 159.3 55.7
+hold use 0.1
+look 202.8 58.1
+hold use 0.1
+look 163.6 60.9
+hold use 0.1
+hold hotbar.9 0.1
+look 180 56.2
+wait 1
+shot hour-5-spear-point
+hold use 0.1
+wait 1
+# The two commands that stand in for the fire
+/evolutioncraft tell
+/evolutioncraft think evolutioncraft:bound_stone 6
+# A tree. Its logs lie around the stump, so jump over it
+/fill ~ ~ ~-4 ~ ~5 ~-4 oak_log
+/fill ~-2 ~3 ~-6 ~2 ~4 ~-2 oak_leaves[distance=1] keep
+/fill ~-1 ~5 ~-5 ~1 ~6 ~-3 oak_leaves[distance=1] keep
+hold hotbar.5 0.1
+look 180 0
+wait 1
+hold attack 4.5
+down jump
+hold forward 1.5
+up jump
+wait 2
+shot hour-6-logs
+# Sticks and then the spear, with the recipe book
+press e
+wait 1
+mouse 692 334
+click
+wait 1
+mouse 466 330
+click
+wait 1
+shot hour-7-sticks
+mouse 942 266
+click
+mouse 758 378
+click
+mouse 366 280
+click
+wait 1
+shot hour-8-spear
+mouse 942 266
+click
+mouse 938 494
+click
+press escape
+hold hotbar.9 0.1
+wait 1
+shot hour-9-spear-in-hand
+press j
+wait 1
+shot hour-10-chronicle

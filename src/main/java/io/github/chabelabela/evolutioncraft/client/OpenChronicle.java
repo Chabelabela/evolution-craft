@@ -2,7 +2,6 @@ package io.github.chabelabela.evolutioncraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
-import io.github.chabelabela.evolutioncraft.mixin.HudAccessor;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.ImageButton;
@@ -17,8 +16,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import org.jspecify.annotations.Nullable;
 
-/** The ways into the Chronicle: a key, a button in the inventory, and a line that names the key until the first time. */
+/** The ways into the Chronicle: a key and a button in the inventory. */
 @EventBusSubscriber(modid = EvolutionCraft.ID, value = Dist.CLIENT)
 final class OpenChronicle {
     private static final KeyMapping.Category KEYS = new KeyMapping.Category(EvolutionCraft.id("keys"));
@@ -44,10 +44,11 @@ final class OpenChronicle {
         while (KEY.consumeClick()) {
             minecraft.gui.setScreen(new ChronicleScreen());
         }
-        // A line begins to fade in its last 20 ticks. Writing ours only then keeps it steady, and gives every other line two seconds
-        if (minecraft.gui.screen() == null && ((HudAccessor) minecraft.gui.hud).evolutioncraft$overlayMessageTime() <= 20 && Seen.nothing()) {
-            minecraft.gui.hud.setOverlayMessage(Component.translatable("message.evolutioncraft.open_chronicle", KEY.getTranslatedKeyMessage()), false);
-        }
+    }
+
+    /** Until the first time. */
+    static @Nullable Component line() {
+        return Seen.nothing() ? Component.translatable("message.evolutioncraft.open_chronicle", KEY.getTranslatedKeyMessage()) : null;
     }
 
     @SubscribeEvent

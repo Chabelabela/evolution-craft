@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.client;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.client.ChronicleContent.Entry;
+import io.github.chabelabela.evolutioncraft.crafting.Cells;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -115,8 +116,24 @@ final class ChronicleScreen extends Screen {
                 int x = this.wordsX + i * 8 + i / 5 * 6;
                 graphics.fill(x, y, x + 3, y + 12, i < entry.thoughts() ? RED : FAINT_CHARCOAL);
             }
+            y += 20;
+        }
+        int cell = Math.clamp((this.neededY - 6 - y) / Cells.SIZE, 1, 6);
+        for (int i = 0; i < entry.shapes().size(); i++) {
+            drawShape(graphics, entry.shapes().get(i), this.wordsX + i * (Cells.SIZE + 1) * cell, y, cell);
         }
         graphics.textWithWordWrap(this.font, this.content.needed(), this.margin, this.neededY, this.width - 2 * this.margin, CHARCOAL, false);
+    }
+
+    /** What has to be left of a stone, and behind it the whole stone. */
+    private static void drawShape(GuiGraphicsExtractor graphics, Cells shape, int left, int top, int cell) {
+        for (int y = 0; y < Cells.SIZE; y++) {
+            for (int x = 0; x < Cells.SIZE; x++) {
+                if (Cells.STONE.has(x, y)) {
+                    graphics.fill(left + x * cell, top + y * cell, left + (x + 1) * cell, top + (y + 1) * cell, shape.has(x, y) ? CHARCOAL : FAINT_CHARCOAL);
+                }
+            }
+        }
     }
 
     @Override

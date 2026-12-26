@@ -152,6 +152,10 @@ final class ScenePlayer {
                 held.setDown(true);
                 pause = (int) (Float.parseFloat(words[2]) * 20);
             }
+            case "down", "up" -> {
+                KeyMapping.get("key." + words[1]).setDown(words[0].equals("down"));
+                pause = 3; // the server has to hear of it too
+            }
             case "press" -> {
                 int scancode = InputConstants.getKey("key.keyboard." + words[1]).getValue();
                 var key = new KeyEvent(scancode, SDLKeyboard.SDL_GetKeyFromScancode(scancode, (short) 0, false), 0, false);
@@ -163,8 +167,9 @@ final class ScenePlayer {
                 pause = 2; // it has to arrive on the screen before a click
             }
             case "click" -> {
-                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), new MouseButtonInfo(1, 0), 1);
-                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), new MouseButtonInfo(1, 0), 0);
+                var button = new MouseButtonInfo(words.length > 1 && words[1].equals("right") ? InputConstants.MOUSE_BUTTON_RIGHT : InputConstants.MOUSE_BUTTON_LEFT, 0);
+                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), button, 1);
+                minecraft.mouseHandler.onButton(minecraft.getWindow().handle(), button, 0);
             }
             case "window" -> {
                 minecraft.getWindow().setWindowed(Integer.parseInt(words[1]), Integer.parseInt(words[2]));

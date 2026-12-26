@@ -1,0 +1,58 @@
+# Shaping the first flint into a hand axe
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+wait 1
+/execute at @s align xyz run tp @s ~0.5 ~ ~0.5 180 56
+/item replace entity @s hotbar.0 with flint 5
+/item replace entity @s hotbar.1 with evolutioncraft:loose_stone
+wait 1
+hold hotbar.1 0.1
+wait 1
+shot flint-1-line
+down sneak
+look 180 48.9
+hold use 0.1
+up sneak
+wait 1
+shot flint-2-put-down
+# Where a strike would break something off: normal, then light
+hold hotbar.2 0.1
+look 162.4 51.3
+wait 1
+shot flint-3-aim
+down sneak
+look 172.6 40.5
+wait 1
+shot flint-4-aim-light
+# The looks aim at the cells of a hand axe that need the fewest strikes
+hold use 0.1
+wait 1
+shot flint-5-first-strike
+up sneak
+down sneak
+look 187.4 40.5
+hold use 0.1
+up sneak
+look 162.4 51.3
+hold use 0.1
+look 197.6 51.3
+hold use 0.1
+down sneak
+look 159.3 48.3
+hold use 0.1
+up sneak
+look 180 56.2
+wait 1
+shot flint-6-finished
+hold hotbar.9 0.1
+wait 3
+shot flint-7-take-line
+hold use 0.1
+wait 1
+shot flint-8-hand-axe

@@ -4448,7 +4448,7 @@ Tests in the game can't see the screen, so this part is checked with pictures.
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/mixin/HudAccessor.java`, `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Discovery.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Let scenes keep a key down, and click with the right button**
+- [x] **Step 1: Let scenes keep a key down, and click with the right button**
 
 A light strike needs two keys at once. And in the inventory, the right button puts down one item of a stack.
 
@@ -4492,7 +4492,7 @@ A light strike needs two keys at once. And in the inventory, the right button pu
  #   /time set noon     any command. If it changes something you want to see, put a wait after it
 ```
 
-- [ ] **Step 2: Write five scenes**
+- [x] **Step 2: Write five scenes**
 
 Animals push the player, and then every look misses, so each scene sends them away first. The looks aim at single cells of the stone and were worked out for a player who stands in the middle of the block next to it. The first scene plays everything one after the other, with nothing given by command. The others look closer at one thing each.
 
@@ -5034,7 +5034,7 @@ wait 1
 shot felling-7-recipe-book
 ```
 
-- [ ] **Step 3: Draw the flint**
+- [x] **Step 3: Draw the flint**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/FlintCoreRenderer.java`:
 
@@ -5223,7 +5223,7 @@ final class FlintCoreRenderer implements BlockEntityRenderer<FlintCore, FlintCor
 }
 ```
 
-- [ ] **Step 4: Draw the shapes in the Chronicle**
+- [x] **Step 4: Draw the shapes in the Chronicle**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/ChronicleContent.java`:
 
@@ -5301,7 +5301,7 @@ final class FlintCoreRenderer implements BlockEntityRenderer<FlintCore, FlintCor
      public boolean keyPressed(KeyEvent event) {
 ```
 
-- [ ] **Step 5: Say which button does what**
+- [x] **Step 5: Say which button does what**
 
 There's only room for one short line. So `ShortLine` decides which one, and `OpenChronicle` only says what its own would be. What matters right now goes first.
 
@@ -5538,17 +5538,17 @@ final class ShortLine {
      int evolutioncraft$overlayMessageTime();
 ```
 
-- [ ] **Step 6: See that everything still works**
+- [x] **Step 6: See that everything still works**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 101 required tests passed`
 
-- [ ] **Step 7: Play the scenes**
+- [x] **Step 7: Play the scenes**
 
 Run: `tools/play.sh tools/scenes/first-hour.txt tools/scenes/flint.txt tools/scenes/mastering.txt tools/scenes/stone-tools.txt tools/scenes/felling.txt`
 Expected: 10, 8, 6, 14 and 7 pictures in `build/scene/screenshots`
 
-- [ ] **Step 8: Look at every picture**
+- [x] **Step 8: Look at every picture**
 
 | Picture | Must show |
 |---|---|
@@ -5586,7 +5586,7 @@ Expected: 10, 8, 6, 14 and 7 pictures in `build/scene/screenshots`
 
 Then check the log: `grep -iE "error\]|missing (model|texture)|evolutioncraft.*(not found|failed)" build/scene/game.log` should only find lines about Vulkan and about sound. Those are normal on a machine without a graphics card and speakers.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: show the flint on the ground, and say which button does what"

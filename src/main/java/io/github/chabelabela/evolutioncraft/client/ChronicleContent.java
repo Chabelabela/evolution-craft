@@ -1,5 +1,7 @@
 package io.github.chabelabela.evolutioncraft.client;
 
+import io.github.chabelabela.evolutioncraft.crafting.Cells;
+import io.github.chabelabela.evolutioncraft.crafting.KnappingShape;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.knowledge.Kind;
@@ -22,11 +24,18 @@ record ChronicleContent(List<Entry> entries, StillNeeded stillNeeded) {
         PlayerKnowledge<ResourceKey<Discovery>> knowledge = Knowledge.of(player);
         List<Entry> entries = player.registryAccess().lookupOrThrow(Discovery.REGISTRY).listElements()
                 .map(discovery -> new Entry(discovery.key(), discovery.value(), knowledge.state(discovery.key()),
-                        knowledge.tribe().ideas().getOrDefault(discovery.key(), 0)))
+                        knowledge.tribe().ideas().getOrDefault(discovery.key(), 0), shapes(player, discovery.key())))
                 .filter(entry -> entry.state != DiscoveryState.HIDDEN)
                 .sorted(Comparator.comparingInt(entry -> entry.discovery.place()))
                 .toList();
         return new ChronicleContent(entries, Knowledge.stillNeeded(player));
+    }
+
+    private static List<Cells> shapes(Player player, ResourceKey<Discovery> discovery) {
+        return player.registryAccess().lookupOrThrow(KnappingShape.REGISTRY).stream()
+                .filter(shape -> shape.drawnAt().equals(discovery))
+                .map(KnappingShape::cells)
+                .toList();
     }
 
     /** The line at the bottom: what the tribe still needs to end the age. */
@@ -55,8 +64,8 @@ record ChronicleContent(List<Entry> entries, StillNeeded stillNeeded) {
         return Component.translatable("screen.evolutioncraft.chronicle." + name, details);
     }
 
-    /** A discovery as it looks to this player. */
-    record Entry(ResourceKey<Discovery> key, Discovery discovery, DiscoveryState state, int thoughts) {
+    /** A discovery as it looks to this player, and the shapes of stone that are drawn next to its words. */
+    record Entry(ResourceKey<Discovery> key, Discovery discovery, DiscoveryState state, int thoughts, List<Cells> shapes) {
         /** Nothing for a hint, because the name comes with the discovery, and nothing for the first and the last page. */
         @Nullable Component title() {
             return this.state == DiscoveryState.HINTED || this.discovery.kind() == Kind.PAGE ? null : Discovery.text(this.key, "title");

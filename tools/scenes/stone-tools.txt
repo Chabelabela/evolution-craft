@@ -1,0 +1,92 @@
+# The shapes in the Chronicle, the first tools in the hand, and what the inventory says about them
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+wait 1
+/execute at @s align xyz run tp @s ~0.5 ~ ~0.5 180 56
+/evolutioncraft learn evolutioncraft:sharp_edge
+wait 1
+press j
+wait 1
+mouse 372 137 # the hint for Hand Axe
+click
+wait 1
+shot tools-1-chronicle-hand-axe
+press escape
+/item replace entity @s hotbar.0 with evolutioncraft:flint_flake
+/item replace entity @s hotbar.1 with evolutioncraft:hand_axe
+/item replace entity @s hotbar.2 with evolutioncraft:flint_spear
+/item replace entity @s hotbar.3 with evolutioncraft:scraper
+/item replace entity @s hotbar.4 with evolutioncraft:cord 4
+/item replace entity @s hotbar.5 with flint 3
+/item replace entity @s hotbar.6 with evolutioncraft:loose_stone
+/item replace entity @s hotbar.7 with evolutioncraft:spear_point
+/item replace entity @s hotbar.8 with evolutioncraft:thatch 16
+/item replace entity @s inventory.0 with evolutioncraft:plant_fibre 12
+/item replace entity @s inventory.1 with evolutioncraft:basket
+/item replace entity @s inventory.2 with evolutioncraft:thatch_slab 4
+/item replace entity @s inventory.3 with evolutioncraft:thatch_stairs 4
+/item replace entity @s inventory.4 with oak_log 2
+/item replace entity @s inventory.5 with stick 5
+/setblock ~ ~ ~-2 short_grass
+/setblock ~1 ~ ~-2 short_grass
+/setblock ~-1 ~ ~-2 fern
+hold hotbar.1 0.1
+look 180 35
+wait 1
+shot tools-2-flake-and-grass
+hold attack 0.1
+wait 1
+shot tools-3-grass-cut
+hold hotbar.2 0.1
+wait 1
+shot tools-4-hand-axe
+hold hotbar.3 0.1
+wait 1
+shot tools-5-spear
+press f5
+press f5
+wait 1
+shot tools-6-spear-from-the-front
+hold hotbar.2 0.1
+wait 1
+shot tools-7-hand-axe-from-the-front
+press f5
+# What the inventory says
+press e
+wait 1
+mouse 676 494 # flint
+wait 1
+shot tools-8-inventory-flint
+mouse 712 494
+wait 1
+shot tools-9-inventory-loose-stone
+mouse 568 494
+wait 1
+shot tools-10-inventory-spear
+mouse 532 494
+wait 1
+shot tools-11-inventory-hand-axe
+press escape
+/evolutioncraft learn evolutioncraft:hand_axe
+/evolutioncraft learn evolutioncraft:cord
+/evolutioncraft learn evolutioncraft:carried_fire
+wait 1
+press j
+wait 1
+mouse 528 272 # the hint for Bound Stone
+click
+wait 1
+shot tools-12-chronicle-spear-point
+mouse 660 262 # the hint for Hides
+click
+wait 1
+shot tools-13-chronicle-scraper
+window 640 480
+wait 1
+shot tools-14-chronicle-small

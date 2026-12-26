@@ -1,0 +1,64 @@
+# A tree comes down, and what's made of its wood and of grass
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+wait 1
+/execute at @s align xyz run tp @s ~0.5 ~ ~0.5 180 0
+/evolutioncraft learn everything
+/item replace entity @s hotbar.0 with evolutioncraft:hand_axe
+/fill ~ ~ ~-4 ~ ~5 ~-4 oak_log
+/fill ~-2 ~3 ~-6 ~2 ~4 ~-2 oak_leaves[distance=1] keep
+/fill ~-1 ~5 ~-5 ~1 ~6 ~-3 oak_leaves[distance=1] keep
+press j # once, so that the line about it goes away
+wait 1
+press escape
+wait 2
+shot felling-1-tree
+hold attack 1.5
+shot felling-2-cutting
+hold attack 3
+look 180 20
+wait 1
+shot felling-3-down
+# A small hut
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/kill @e[type=item]
+/fill ~-2 ~ ~-5 ~2 ~1 ~-3 evolutioncraft:thatch hollow
+/fill ~ ~ ~-3 ~ ~1 ~-3 air
+/fill ~-2 ~2 ~-3 ~2 ~2 ~-3 evolutioncraft:thatch_stairs[facing=north]
+/fill ~-2 ~2 ~-5 ~2 ~2 ~-5 evolutioncraft:thatch_stairs[facing=south]
+/fill ~-2 ~2 ~-4 ~2 ~2 ~-4 evolutioncraft:thatch
+/fill ~-2 ~3 ~-4 ~2 ~3 ~-4 evolutioncraft:thatch_slab
+/setblock ~-2 ~ ~-1 straw_bed[part=foot,facing=west]
+/setblock ~-3 ~ ~-1 straw_bed[part=head,facing=west]
+/setblock ~1 ~ ~-2 evolutioncraft:basket
+/execute at @s run tp @s ~ ~ ~2 180 10
+wait 1
+shot felling-4-hut
+/setblock ~ ~ ~-2 evolutioncraft:basket
+look 180 40
+wait 1
+shot felling-5-basket
+hold use 0.1
+wait 1
+shot felling-6-basket-open
+press escape
+wait 1
+# The recipe book knows what the tribe can make
+/item replace entity @s inventory.0 with evolutioncraft:plant_fibre 12
+/item replace entity @s inventory.1 with oak_log 2
+/item replace entity @s inventory.2 with stick 5
+/item replace entity @s inventory.3 with evolutioncraft:cord 4
+/item replace entity @s inventory.4 with evolutioncraft:spear_point
+wait 1
+press e
+wait 1
+mouse 692 334 # the recipe book
+click
+wait 1
+shot felling-7-recipe-book
