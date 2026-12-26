@@ -48,11 +48,11 @@ public final class FlintCoreBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         // Minecraft also asks this when there's something in the hand that does nothing here
-        if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof FlintCore core) || core.finished().isEmpty()) {
+        if (!player.getMainHandItem().isEmpty() || !(level.getBlockEntity(pos) instanceof FlintCore core) || !core.hasSomethingForAnEmptyHand(player)) {
             return InteractionResult.PASS;
         }
         if (player instanceof ServerPlayer serverPlayer) {
-            core.pickUp(serverPlayer, core.finished().get());
+            core.useEmptyHand(serverPlayer);
         }
         return InteractionResult.SUCCESS;
     }

@@ -9,10 +9,7 @@ import io.github.chabelabela.evolutioncraft.tribe.Tribe;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import java.util.Set;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.world.level.storage.SavedDataStorage;
 
 final class TribesTest {
     static void everyoneFoundsTheirOwnTribe(GameTestHelper helper) {
@@ -37,8 +34,7 @@ final class TribesTest {
     static void tribesAreSavedWithWhatTheyKnow(GameTestHelper helper) {
         ServerPlayer one = Players.join(helper);
         ServerPlayer other = Players.join(helper);
-        MinecraftServer server = helper.getLevel().getServer();
-        server.getDataStorage().saveAndJoin(); // The first save always works. What changes after it has to be saved too
+        helper.getLevel().getServer().getDataStorage().saveAndJoin(); // The first save always works. What changes after it has to be saved too
 
         Tribes.join(one, Tribes.of(other));
         Players.learn(one, "sharp_edge", "carried_fire");
@@ -48,10 +44,8 @@ final class TribesTest {
         Knowledge.think(one, discovery("kindling"), 3);
         var knowledge = Knowledge.of(one).tribe();
         assertState(helper, one, "kindling", DiscoveryState.TOLD);
-        server.getDataStorage().saveAndJoin();
 
-        var file = new SavedDataStorage(server.getWorldPath(LevelResource.DATA), server.getFixerUpper(), server.registryAccess());
-        Tribe loaded = file.get(Tribes.TYPE).of(one.getUUID());
+        Tribe loaded = Players.savedAndLoadedTribe(helper, one);
         helper.assertValueEqual(loaded.players(), Set.of(one.getUUID(), other.getUUID()), "players after loading");
         helper.assertValueEqual(Knowledge.of(loaded), knowledge, "knowledge after loading");
         helper.assertValueEqual(Knowledge.of(loaded).ideas().firstEntry().getKey(), discovery("kindling"), "the idea it heard first");

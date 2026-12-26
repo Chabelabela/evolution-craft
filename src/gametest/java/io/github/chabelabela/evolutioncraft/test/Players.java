@@ -5,6 +5,8 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
+import io.github.chabelabela.evolutioncraft.tribe.Tribe;
+import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -13,10 +15,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.level.storage.SavedDataStorage;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -50,6 +55,14 @@ final class Players {
         BlockPos pos = helper.absolutePos(block);
         BlockHitResult hit = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(point), side, pos, false);
         player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+    }
+
+    /** The player's tribe, as it comes back when the world is closed and opened again. */
+    static Tribe savedAndLoadedTribe(GameTestHelper helper, ServerPlayer player) {
+        MinecraftServer server = helper.getLevel().getServer();
+        server.getDataStorage().saveAndJoin();
+        var file = new SavedDataStorage(server.getWorldPath(LevelResource.DATA), server.getFixerUpper(), server.registryAccess());
+        return file.get(Tribes.TYPE).of(player.getUUID());
     }
 
     static ResourceKey<Discovery> discovery(String name) {

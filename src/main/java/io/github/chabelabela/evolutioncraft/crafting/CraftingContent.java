@@ -1,11 +1,16 @@
 package io.github.chabelabela.evolutioncraft.crafting;
 
+import com.mojang.serialization.Codec;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -19,9 +24,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
 
 /** Everything the crafting part registers. */
@@ -29,6 +36,7 @@ public final class CraftingContent {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EvolutionCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, EvolutionCraft.ID);
 
     private static final ToolMaterial FLINT = new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 80, 1, 5, 5,
             TagKey.create(Registries.ITEM, EvolutionCraft.id("repairs_flint_tools")));
@@ -54,6 +62,15 @@ public final class CraftingContent {
     public static final DeferredItem<Item> FLINT_SPEAR = ITEMS.registerSimpleItem("flint_spear",
             () -> new Item.Properties().spear(FLINT, 0.75F, 0.82F, 0.7F, 4.5F, 13, 9, 5.1F, 13.75F, 4.6F));
 
+    /** On a tribe: how often it has made each shape. A player has a copy of it, for their own screen. */
+    static final Supplier<AttachmentType<Map<ResourceKey<KnappingShape>, Integer>>> SHAPES_MADE = ATTACHMENTS.register("shapes_made", () -> {
+        Codec<Map<ResourceKey<KnappingShape>, Integer>> codec = Codec.unboundedMap(ResourceKey.codec(KnappingShape.REGISTRY), ExtraCodecs.NON_NEGATIVE_INT);
+        return AttachmentType.<Map<ResourceKey<KnappingShape>, Integer>>builder(() -> Map.of())
+                .serialize(codec.fieldOf("shapes"))
+                .sync((holder, to) -> holder == to, ByteBufCodecs.fromCodecWithRegistriesTrusted(codec))
+                .build();
+    });
+
     private CraftingContent() {
     }
 
@@ -61,6 +78,7 @@ public final class CraftingContent {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        ATTACHMENTS.register(modBus);
         modBus.addListener(NewDatapackRegistryEvent.class, event -> event.worldRegistry(KnappingShape.REGISTRY, KnappingShape.CODEC, KnappingShape.CODEC));
     }
 

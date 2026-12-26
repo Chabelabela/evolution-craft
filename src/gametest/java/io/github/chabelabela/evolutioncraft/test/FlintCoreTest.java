@@ -11,16 +11,20 @@ import io.github.chabelabela.evolutioncraft.crafting.Cells;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.crafting.FlintCore;
 import io.github.chabelabela.evolutioncraft.crafting.KnappingShape;
+import io.github.chabelabela.evolutioncraft.crafting.ShapesMade;
 import io.github.chabelabela.evolutioncraft.crafting.Strike;
+import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -29,6 +33,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 final class FlintCoreTest {
     private static final BlockPos GROUND = new BlockPos(2, 1, 2);
@@ -166,15 +172,148 @@ final class FlintCoreTest {
         Players.leaveAndSucceed(helper, player);
     }
 
+    static void anEmptyHandShowsWhatTheTribeHasMade(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        clickWithEmptyHand(helper, player);
+        helper.assertValueEqual(outline(helper), "nothing", "outline before anybody has made anything");
+
+        make(helper, player, SCRAPER, "scraper", 1);
+        make(helper, player, HAND_AXE, "hand_axe", 1);
+        for (String next : List.of("hand_axe", "scraper", "nothing", "hand_axe")) {
+            clickWithEmptyHand(helper, player);
+            helper.assertValueEqual(outline(helper), next, "outline");
+        }
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void goingOnWithAFinishedStoneDoesNotCountTwice(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        strike(helper, player, HAND_AXE + " 74e"); // the last one takes away what was left over
+        helper.assertValueEqual(core(helper).cells(), shape(helper, "hand_axe").value().cells(), "the stone");
+        helper.assertValueEqual(ShapesMade.count(player, shape(helper, "hand_axe")), 1, "hand axes made");
+        strike(helper, player, "15w 65e 27w"); // now it's a spear point
+        helper.assertValueEqual(ShapesMade.count(player, shape(helper, "spear_point")), 1, "spear points made");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void anOutlineTurnsTheWayThePlayerLooks(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 1);
+        player.setYRot(Direction.SOUTH.toYRot());
+        clickWithEmptyHand(helper, player);
+        helper.assertValueEqual(core(helper).outline().turn(), 2, "quarters");
+        clickWithEmptyHand(helper, player);
+        player.setYRot(Direction.EAST.toYRot());
+        clickWithEmptyHand(helper, player);
+        helper.assertValueEqual(core(helper).outline().turn(), 1, "quarters");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void anOutlineThatNoLongerFitsTurnsOrGoes(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 1);
+        player.setYRot(Direction.NORTH.toYRot());
+        clickWithEmptyHand(helper, player);
+        helper.assertValueEqual(core(helper).outline().turn(), 0, "quarters");
+        strike(helper, player, "30n"); // this breaks its tip off
+        helper.assertValueEqual(core(helper).outline().turn(), 1, "quarters");
+        strike(helper, player, "02w"); // now only a scraper fits
+        helper.assertValueEqual(outline(helper), "nothing", "outline");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void whoMasteredAShapeCanHoldTheButton(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 2);
+        player.setYRot(Direction.NORTH.toYRot());
+        clickWithEmptyHand(helper, player);
+        hold(helper, player, 60);
+        helper.assertTrue(core(helper).finished().isEmpty(), "Finished after making it only twice");
+
+        make(helper, player, HAND_AXE, "hand_axe", 1);
+        clickWithEmptyHand(helper, player);
+        hold(helper, player, 39);
+        helper.assertTrue(core(helper).finished().isEmpty(), "Finished in less than two seconds");
+        hold(helper, player, 41);
+        helper.assertTrue(core(helper).finished().isPresent(), "Not finished after two seconds");
+        helper.assertValueEqual(ShapesMade.count(player, shape(helper, "hand_axe")), 4, "hand axes made");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void holdingTheButtonAlsoWorksOnAnotherFinishedTool(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, SPEAR_POINT, "spear_point", 3);
+        player.setYRot(Direction.NORTH.toYRot());
+        clickWithEmptyHand(helper, player); // the outline of a spear point
+        strike(helper, player, HAND_AXE);
+        helper.assertValueEqual(core(helper).finished().orElseThrow().shape(), shape(helper, "hand_axe"), "tool");
+        hold(helper, player, 41);
+        helper.assertValueEqual(core(helper).finished().orElseThrow().shape(), shape(helper, "spear_point"), "tool");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void theOutlineOfAMasteredShapeCannotBeSpoiled(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 3);
+        player.setYRot(Direction.NORTH.toYRot());
+        clickWithEmptyHand(helper, player);
+        strike(helper, player, "30N"); // where its tip is
+        helper.assertValueEqual(core(helper).cells(), Cells.STONE, "the stone");
+        strike(helper, player, "20w");
+        helper.assertFalse(core(helper).cells().has(2, 0), "Nothing broke off next to the shape");
+        clickWithEmptyHand(helper, player); // without an outline
+        strike(helper, player, "30N");
+        helper.assertFalse(core(helper).cells().has(3, 0), "The stone is still protected");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void joiningATribeKeepsTheHigherNumber(GameTestHelper helper) {
+        ServerPlayer one = knapper(helper);
+        ServerPlayer other = Players.join(helper);
+        make(helper, one, SCRAPER, "scraper", 2);
+        make(helper, one, HAND_AXE, "hand_axe", 1);
+        other.setItemInHand(InteractionHand.MAIN_HAND, CraftingContent.LOOSE_STONE.toStack());
+        make(helper, other, SCRAPER, "scraper", 1);
+        Tribes.join(one, Tribes.of(other));
+        for (ServerPlayer player : List.of(one, other)) {
+            assertMade(helper, player, Map.of(key("scraper"), 2, key("hand_axe"), 1));
+        }
+        Players.leaveAndSucceed(helper, one, other);
+    }
+
+    static void dyingForgetsNothingThatTheTribeHasMade(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 1);
+        ServerPlayer after = helper.getLevel().getServer().getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+        assertMade(helper, after, Map.of(key("hand_axe"), 1));
+        Players.leaveAndSucceed(helper, after);
+    }
+
+    static void whatATribeHasMadeStaysWhenTheWorldIsClosed(GameTestHelper helper) {
+        ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 2);
+        helper.assertValueEqual(Players.savedAndLoadedTribe(helper, player).getData(shapesMade()), Map.of(key("hand_axe"), 2), "what the tribe has made after loading");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    /** What the player's tribe has made, and the copy of it on the player's own computer. */
+    private static void assertMade(GameTestHelper helper, ServerPlayer player, Map<ResourceKey<KnappingShape>, Integer> expected) {
+        expected.forEach((shape, times) -> helper.assertValueEqual(ShapesMade.count(player, helper.getLevel().registryAccess().getOrThrow(shape)), times, shape.identifier() + " made"));
+        helper.assertValueEqual(player.getData(shapesMade()), expected, "what the player's own computer was told");
+    }
+
     static void theStoneStaysAsItIsWhenTheWorldIsClosed(GameTestHelper helper) {
         ServerPlayer player = knapper(helper);
+        make(helper, player, HAND_AXE, "hand_axe", 1);
         strike(helper, player, "20w 50e");
+        clickWithEmptyHand(helper, player);
         FlintCore before = core(helper);
         var saved = before.saveWithFullMetadata(helper.getLevel().registryAccess());
         helper.setBlock(POS, Blocks.AIR);
         helper.setBlock(POS, CraftingContent.FLINT_CORE.get());
         core(helper).loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, helper.getLevel().registryAccess(), saved));
         helper.assertValueEqual(core(helper).cells(), before.cells(), "the stone");
+        helper.assertValueEqual(core(helper).outline(), before.outline(), "the outline");
         helper.killAllEntitiesOfClass(ItemEntity.class);
         strike(helper, player, "02w"); // the third one, without a flake
         helper.assertItemEntityNotPresent(CraftingContent.FLINT_FLAKE.get());
@@ -185,9 +324,29 @@ final class FlintCoreTest {
     private static ServerPlayer knapper(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
         player.setItemInHand(InteractionHand.MAIN_HAND, CraftingContent.LOOSE_STONE.toStack());
+        player.setPos(Vec3.atBottomCenterOf(helper.absolutePos(POS)).add(0, 1, 0));
+        player.setXRot(90); // straight down
         helper.setBlock(GROUND, Blocks.GRASS_BLOCK);
         helper.setBlock(POS, CraftingContent.FLINT_CORE.get());
         return player;
+    }
+
+    private static AttachmentType<?> shapesMade() {
+        return NeoForgeRegistries.ATTACHMENT_TYPES.getValue(EvolutionCraft.id("shapes_made"));
+    }
+
+    /** Makes a tool so many times, and puts down a new flint after each. */
+    private static void make(GameTestHelper helper, ServerPlayer player, String strikes, String shape, int times) {
+        for (int i = 0; i < times; i++) {
+            int before = ShapesMade.count(player, shape(helper, shape));
+            helper.setBlock(POS, Blocks.AIR);
+            helper.setBlock(POS, CraftingContent.FLINT_CORE.get());
+            strike(helper, player, strikes);
+            helper.assertValueEqual(ShapesMade.count(player, shape(helper, shape)), before + 1, shape + " made");
+            clickWithEmptyHand(helper, player);
+            helper.assertBlockPresent(Blocks.AIR, POS);
+            helper.setBlock(POS, CraftingContent.FLINT_CORE.get());
+        }
     }
 
     private static void strike(GameTestHelper helper, ServerPlayer player, String strikes) {
@@ -198,8 +357,18 @@ final class FlintCoreTest {
             double y = strike.charAt(1) - '0' + 0.5 + 0.4 * from.getStepZ();
             player.setShiftKeyDown(Character.isLowerCase(side));
             click(helper, player, POS, new Vec3((FlintCore.MARGIN + x * FlintCore.CELL) / 16, FlintCore.HEIGHT / 16, (FlintCore.MARGIN + y * FlintCore.CELL) / 16), Direction.UP);
+            player.releaseUsingItem();
         }
         player.setShiftKeyDown(false);
+    }
+
+    /** Holds the button down over the middle of the stone. */
+    private static void hold(GameTestHelper helper, ServerPlayer player, int ticks) {
+        click(helper, player, POS, new Vec3(0.5, FlintCore.HEIGHT / 16, 0.5), Direction.UP);
+        for (int i = 0; i < ticks; i++) {
+            player.doTick();
+        }
+        player.releaseUsingItem();
     }
 
     private static void clickWithEmptyHand(GameTestHelper helper, ServerPlayer player) {
@@ -214,6 +383,14 @@ final class FlintCoreTest {
 
     private static FlintCore core(GameTestHelper helper) {
         return helper.getBlockEntity(POS, FlintCore.class);
+    }
+
+    private static String outline(GameTestHelper helper) {
+        return core(helper).outline() == null ? "nothing" : core(helper).outline().shape().unwrapKey().orElseThrow().identifier().getPath();
+    }
+
+    private static Holder<KnappingShape> shape(GameTestHelper helper, String name) {
+        return helper.getLevel().registryAccess().getOrThrow(key(name));
     }
 
     private static ResourceKey<KnappingShape> key(String name) {

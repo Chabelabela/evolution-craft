@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /** What players and their tribes know, and how it grows. Asking works on both sides, on the client only about its own player. */
@@ -52,6 +53,7 @@ public final class Knowledge {
         player.setData(KnowledgeContent.UNTOLD, untold);
         player.sendOverlayMessage(Component.translatable("message.evolutioncraft.discovered",
                 Discovery.text(discovery, "title"), Component.keybind("key.evolutioncraft.chronicle")));
+        NeoForge.EVENT_BUS.post(new KnowledgeChangedEvent(player));
         return true;
     }
 
@@ -97,6 +99,7 @@ public final class Knowledge {
 
     private static void show(ServerPlayer player) {
         player.setData(KnowledgeContent.TRIBE_VIEW, tribeView(player));
+        NeoForge.EVENT_BUS.post(new KnowledgeChangedEvent(player));
     }
 
     @SubscribeEvent

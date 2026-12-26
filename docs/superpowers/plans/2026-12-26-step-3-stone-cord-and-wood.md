@@ -1962,7 +1962,7 @@ git add -A && git commit -m "feat: shape a flint on the ground"
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Knowledge.java`
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/crafting/CraftingContent.java`, `Outline.java`, `FlintCore.java`, `FlintCoreBlock.java`, `LooseStoneItem.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 Saving a tribe and loading it again is needed in two places now, so it moves to `Players`:
 
@@ -2274,12 +2274,12 @@ Saving a tribe and loading it again is needed in two places now, so it moves to 
          return ResourceKey.create(KnappingShape.REGISTRY, EvolutionCraft.id(name));
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:flint_core/*'`
 Expected: `BUILD FAILED`, with `error: cannot find symbol` for `ShapesMade`
 
-- [ ] **Step 3: Tell other parts when knowledge changes**
+- [x] **Step 3: Tell other parts when knowledge changes**
 
 A player's own computer needs the tribe's numbers whenever the player comes in, wakes up after dying or changes tribe. `Knowledge` notices all of that already, so it says so to whoever wants to know. Task 7 needs it for the recipe book too.
 
@@ -2328,7 +2328,7 @@ public final class KnowledgeChangedEvent extends Event {
  
 ```
 
-- [ ] **Step 4: Count what a tribe has made**
+- [x] **Step 4: Count what a tribe has made**
 
 One kind of attachment, on the tribe as the truth and on each player as a copy for their screen.
 
@@ -2468,7 +2468,7 @@ public final class ShapesMade {
 }
 ```
 
-- [ ] **Step 5: Show the outline, and protect it**
+- [x] **Step 5: Show the outline, and protect it**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/crafting/Outline.java`:
 
@@ -2664,7 +2664,7 @@ public final class ShapesMade {
          return InteractionResult.SUCCESS;
 ```
 
-- [ ] **Step 6: Finish it by holding the button**
+- [x] **Step 6: Finish it by holding the button**
 
 The stone in the hand counts as "in use" while the button is held, like a bow. That also stops Minecraft from clicking again and again, so holding the button a little too long never strikes twice.
 
@@ -2731,12 +2731,12 @@ The stone in the hand counts as "in use" while the button is held, like a bow. T
  }
 ```
 
-- [ ] **Step 7: See them pass**
+- [x] **Step 7: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 81 required tests passed`
 
-- [ ] **Step 8: Break it once**
+- [x] **Step 8: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -2753,7 +2753,7 @@ Expected: `All 81 required tests passed`
 | In `FlintCore.strike`, `!possible.contains(this.outline)` to `false` | `flint_core/an_outline_that_no_longer_fits_turns_or_goes` |
 | In `FlintCore.saveAdditional`, take away the line with `outline` | `flint_core/the_stone_stays_as_it_is_when_the_world_is_closed` |
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: show the outline of a shape, and let a tribe master it"
