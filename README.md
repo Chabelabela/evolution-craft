@@ -41,6 +41,16 @@ For the flint spear the tribe also has to think. Once you know the hand axe and 
 
 To see the whole wall of the Chronicle, type `/evolutioncraft learn everything`.
 
+### With others
+
+Everyone needs the mod, on the server too. Each player starts with a tribe of their own. This puts Bela into Anna's tribe:
+
+```
+/evolutioncraft join Bela Anna
+```
+
+On a server, only operators can type these commands.
+
 ## Documents
 
 - [The whole game](docs/GAME_DESIGN.md), and what has been decided

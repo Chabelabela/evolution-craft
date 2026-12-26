@@ -42,9 +42,10 @@ The owner's cloud environment for mods has a setup script that does all of this 
 
 ### A normal server
 
-The finished `.jar` on a server as players would run it, in an empty folder outside the project and with Java 25:
+The finished `.jar` on a server as players would run it, in an empty folder outside the project:
 
 ```bash
+export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH
 curl -sSfLO https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.5-beta/neoforge-26.4.1.5-beta-installer.jar
 java -jar neoforge-26.4.1.5-beta-installer.jar --installServer .   # 8 seconds
 mkdir mods && cp /path/to/the/project/build/libs/evolutioncraft-*.jar mods/
@@ -55,6 +56,14 @@ printf 'server-ip=127.0.0.1\nonline-mode=false\nwhite-list=false\nlevel-seed=1\n
 
 - **Without `white-list=false` nobody gets in.** It's on by default in 26.4. And `whitelist add` doesn't help players of a development client: it looks the name up at Mojang and writes down the id of the real account with that name.
 - `An exception occurred processing Appender DebugFile` in the log is Minecraft's own: it tries a network library for Macs.
+
+**Two real players on it,** as tried on 2026-12-26: two copies of the project, each with its own `--username` in the run `scene` of `build.gradle`, and `tools/play.sh` in both at the same time with a different `PLAY_DISPLAY`. The scene player still lacks two steps for this. One joins the server and then waits like `world` does:
+
+```java
+ConnectScreen.startConnecting(new TitleScreen(), minecraft, ServerAddress.parseString(address), new ServerData("test", address, ServerData.Type.OTHER), false, null);
+```
+
+The other goes on reading `build/scene/steps.txt` for new lines, so that both can act by turns while they play. A small program between them and the server that passes everything on 100 milliseconds late shows how it plays over the internet. In single-player the game hands its messages over in memory, so only this way are they really written and read.
 
 ### The game's source
 
@@ -200,4 +209,3 @@ On 2026-12-25, for NeoForge 26.4.1:
 
 - The mod in the normal launcher.
 - Our own entities and HUD, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).
-- Two real players doing things together. Two have joined a normal server, and tests in the game do the rest with players nobody sits behind.
