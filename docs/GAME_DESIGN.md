@@ -45,6 +45,33 @@ The starting point is Vintage Story: crafting with your hands and a slow climb t
 
 Step 3 is the part that plays like a research tree. It grows with the ages: the evening fire, then elders and apprentices, scholars, universities and laboratories.
 
+### Survival
+
+The owner's model for the survival part is a video of 68 seconds: ["I added Extreme realism to Minecraft!"](https://www.instagram.com/reel/DhdkbKQSauO/) by mynekraft01. In the owner's words: "it is what I want for the survival part, but ours will be better because we have lore and more features."
+
+What the video shows, in its order, and what we have after build step 4. **The last column is only proposed. The owner hasn't approved it, so don't build it yet.**
+
+| The video | Ours after step 4 | Proposed |
+|---|---|---|
+| Punching a tree costs health, and the tree doesn't notice | Bare hands do nothing to a tree | 0.1: it hurts too |
+| Gravel hides flint. One hit on a rock splits it into two blades | Flint lies on the ground, and gravel gives it as in Minecraft. You shape it strike by strike | Keep ours |
+| A blade on a stick is a knife. It cuts grass, and three strands make a rope | A bare flake cuts grass, and three fibres make a cord | 0.1: a flint knife that lasts longer than a flake |
+| The rope ties the other blade to a stick, and that's the axe | A hand axe without a handle | 0.1: an axe with a handle, opened by Bound Stone |
+| The whole tree tips over to one side and lies there | The whole tree comes down, as items at its foot | 0.1: it tips over, away from you, lies there as logs, and hurts whoever stands in its way |
+| A stack of logs burns into charcoal | Nothing | 0.1: wood that burns under earth |
+| Thirst has its own bar. River water is poison until it has gone through sand, gravel and charcoal | Nothing | 0.1: thirst, water that can make you ill, a filter in a basket, a water skin made of hide |
+| Iron comes out of the rock in crumbs, nine make a lump, two ingots make a cleaver | Nothing | 0.3 and 0.4, the ages of metal |
+| A dead cow stays a cow. You haul it home, hang it up and cut it open: heart, lungs, kidneys. Without a grate the floor turns red | Meat and a hide drop at once | 0.1, build step 5: the body stays, you drag it with a cord and cut it up. Blood on the ground draws wolves. The grate comes with metal |
+| A goat becomes a rug, and the rug becomes a coat | Hide clothes that look the same for every animal | 0.1, build step 5: a hide can lie on the floor or be worn, and looks like its animal |
+| It snows. Trees lose their leaves, and every crop has its season | Nothing | 0.1: seasons, with a winter that takes the berries. 0.2: crops by season |
+| Seeds only sprout under a roof in winter | Nothing | 0.2, with the first farms |
+| In winter you eat what was dried in the smoker | Food never spoils. Only hides are smoked | 0.1: raw food spoils, smoked food keeps |
+| Going out in a T-shirt means freezing | Built: warmth, frost, clothes | Keep ours |
+| The flint axe snaps, and you start again | Tools wear out and break | Keep ours |
+| It works on the ender dragon too | No dragon, by rule 6 | Leave out |
+
+Three of these would change the approved spec of version 0.1: its section 13 leaves out seasons and food that spoils, its section 6 lets animals drop their things at once, and thirst isn't in it at all.
+
 ### The Chronicle
 
 The in-game book: the story so far, what the tribe knows, hints about what's close, and what's needed for the next age. It looks like its age, from a painted cave wall through clay tablets, scrolls and printed books to a screen.
@@ -129,6 +156,7 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-26 | The hand axe cuts one log as fast as Minecraft's wooden axe. It hits 1.2 times per second, the flake and the scraper 2 times | Default | The spec only gives uses and damage |
 | 2026-12-26 | Ferns and dry grass give fibre too | Default | They look like something you could twist |
 | 2026-12-26 | Thatch and baskets burn. A basket that's broken drops what was in it | Default | Thatch burns like Minecraft's hay |
+| 2026-12-27 | The survival part follows the video "I added Extreme realism to Minecraft!", only better, because of the story and the other features | Owner | See Survival. What comes in which version is still open |
 | 2026-12-27 | When somebody tells the tribe something new, the others get a short line about it above the hotbar, without a sound | Default | The spec doesn't say how they notice |
 | 2026-12-27 | The first fire a tribe lights becomes its home, and a line says so to everyone in the tribe. At another fire you can move there with a button, but not where another tribe lives. Who joins a tribe comes to its home | Default | Nobody should lose their home to a click of somebody else |
 | 2026-12-27 | Telling needs a burning fire. If it only glows, it needs wood first | Default | The spec says "at your burning home fire" |

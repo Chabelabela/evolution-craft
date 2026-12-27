@@ -26,7 +26,7 @@ How it was checked:
 
 ## Next
 
-The owner decides about merging step 4 into `main` and about starting step 5, "Animals" (section 6 of the spec). After the go-ahead: write its plan, then build it.
+The owner sent a video as the model for the survival part. It's compared with ours in `docs/GAME_DESIGN.md`, "Survival", with a proposal for each point. **Don't plan step 5 before the owner has decided about that,** because it changes how animals work. Then: change the spec, get the owner's OK for it, plan step 5. The owner also still decides about merging step 4 into `main`.
 
 ## Later
 
@@ -56,3 +56,4 @@ The owner decides about merging step 4 into `main` and about starting step 5, "A
 | 2026-12-26 | The owner had step 3 merged into `main` and allowed Claude to accept Minecraft's EULA for tests. Tried the mod on a normal server with two real players |
 | 2026-12-27 | The owner gave the go-ahead for build step 4. Planned it. All of its code has run in a copy first |
 | 2026-12-27 | Build step 4 built: fire, home, telling at the fire, cold, hides and food. Tried on a server with two real players |
+| 2026-12-27 | The owner sent a video as the model for the survival part. Compared it with ours, nothing built for it yet |
