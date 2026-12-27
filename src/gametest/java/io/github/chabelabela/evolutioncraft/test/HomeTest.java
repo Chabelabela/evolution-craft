@@ -7,6 +7,7 @@ import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.tribe.Home;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import io.github.chabelabela.evolutioncraft.world.DayTime;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,6 +39,18 @@ final class HomeTest {
         Pits.light(helper, other);
         helper.assertValueEqual(Home.of(Tribes.of(other)), Optional.empty(), "home of somebody who lights the fire of another tribe");
         Players.leaveAndSucceed(helper, player, other);
+    }
+
+    static void theWholeTribeHearsWhereItLives(GameTestHelper helper) {
+        ServerPlayer player = Pits.joinAtColdPit(helper);
+        ServerPlayer friend = Players.join(helper);
+        Tribes.join(friend, Tribes.of(player));
+        ServerPlayer stranger = Players.join(helper);
+        Pits.light(helper, player);
+        helper.assertValueEqual(Players.linesAboveTheHotbar(player), List.of("message.evolutioncraft.home"), "what whoever lit it sees");
+        helper.assertValueEqual(Players.linesAboveTheHotbar(friend), List.of("message.evolutioncraft.home"), "what the friend sees");
+        helper.assertValueEqual(Players.linesAboveTheHotbar(stranger), List.of(), "what somebody from another tribe sees");
+        Players.leaveAndSucceed(helper, player, friend, stranger);
     }
 
     static void aNewFirePitTakesThePlaceOfALostOne(GameTestHelper helper) {

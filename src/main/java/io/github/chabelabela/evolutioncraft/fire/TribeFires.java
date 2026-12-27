@@ -45,7 +45,7 @@ final class TribeFires {
             return false;
         }
         Home.move(Tribes.of(player), pos);
-        player.sendOverlayMessage(Component.translatable("message.evolutioncraft.home"));
+        Tribes.of(player).playersOnline(player.level().getServer()).forEach(member -> member.sendOverlayMessage(Component.translatable("message.evolutioncraft.home")));
         return true;
     }
 

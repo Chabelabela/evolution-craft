@@ -2,7 +2,7 @@ package io.github.chabelabela.evolutioncraft;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** What can be set for each world, in the file syncedconfig/evolutioncraft-synced.toml in the world's folder. */
+/** What can be set, in config/evolutioncraft-synced.toml. A copy of that file in the folder syncedconfig of a world counts for that world only. */
 public final class Settings {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
     public static final ModConfigSpec.DoubleValue COLD_STRENGTH = BUILDER

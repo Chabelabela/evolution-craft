@@ -26,11 +26,11 @@ import net.minecraft.world.phys.Vec3;
 final class FireMenuTest {
     static void whatYouTellAtHomeTheWholeTribeKnows(GameTestHelper helper) {
         ServerPlayer player = Pits.joinAtColdPit(helper);
+        Pits.putIn(helper, player, Items.OAK_LOG);
+        Pits.light(helper, player);
         ServerPlayer friend = Players.join(helper);
         Tribes.join(friend, Tribes.of(player));
         ServerPlayer stranger = Players.join(helper);
-        Pits.putIn(helper, player, Items.OAK_LOG);
-        Pits.light(helper, player);
         Knowledge.discover(player, Players.discovery("sharp_edge"));
         sitDown(helper, player, PIT, Whose.OURS);
         press(player, FireMenu.TELL);
