@@ -291,9 +291,9 @@ An animal with a hide, or a mammoth, doesn't fall apart into things when it dies
 - **Cutting it up:** hold the right button on it with a flake, a knife or a hand axe. A knife needs 1 second for each piece, the others 2, and each piece wears the tool once. The hide comes off first, then innards and meat, and bones last.
 - **Innards** are the heart, the liver and the kidneys, one portion from each animal. Raw they always make you ill. Cooked they're a good meal.
 - **Dragging:** right-click the body with a cord to tie it to you. You're 30% slower with a small animal and 50% with a big one, and can't sprint. Right-click again to let go, and you get the cord back. A mammoth can't be moved.
-- **Blood:** cutting up an animal leaves blood on the ground. It's gone after a day, or as soon as it has rained on it for 30 seconds.
+- **Blood:** cutting up an animal leaves blood on the ground. It's gone after a day, or washed off within 30 seconds of rain.
 - **Wolves smell it:** at night, wild wolves come to blood and bodies within 48 blocks and eat a piece of meat every 10 seconds. A burning fire keeps them away, so home is the place to do it.
-- **Left alone,** a body is gone after a day. Its bones and tusks stay.
+- **Left alone,** a body is gone after a day. Its bones and tusks are left lying there.
 
 Hanging an animal up, the cleaver and the grate under it come with metal, in version 0.3.
 
@@ -307,7 +307,7 @@ New animals. They live in snowy plains, snowy taiga, taiga, groves and windswept
 
 ### Hides
 
-Cows, horses, donkeys, mules, goats, sheep, pigs, llamas, camels, wolves, foxes and polar bears give 1 raw hide instead of leather. Cows, horses, donkeys, mules, llamas, camels and polar bears also give 1 or 2 bones.
+Cows, horses, donkeys, mules, goats, sheep, pigs, llamas, camels, wolves, foxes and polar bears give 1 raw hide instead of leather. Cows, horses, donkeys, mules, llamas, camels and polar bears also give 1 or 2 bones. Those that leave no meat in Minecraft give raw meat, which is worth as much as beef.
 
 - A hide keeps the look of its animal, also when it has been scraped and smoked.
 - A smoked hide can be laid on the ground as a rug and picked up again.
@@ -419,7 +419,8 @@ Sickness beyond bad food and water, injuries, clay, children, burial, hostile tr
 | `knowledge` | Discoveries, telling, thinking, the Chronicle's content | `tribe` |
 | `crafting` | Shaping stone, recipes that need a discovery, felling | `knowledge` |
 | `fire` | Lightning, embers, fire pit, fire drill | `knowledge` |
-| `survival` | Warmth, thirst, food, seasons, animals | `fire` |
+| `animals` | Bodies, hides, wolves, mammoths | `knowledge`, `fire` |
+| `survival` | Warmth, thirst, food, seasons | `fire`, `animals` |
 | `people` | The person entity, jobs, needs, arrivals, and becoming someone else when you die | `tribe`, `fire`, `crafting` |
 | `ruins` | The old ruin, strange finds, ageing, letting the years pass | `tribe`, `knowledge`, `people` |
 | `client` | Screens, HUD and renderers. Nothing else may depend on it | all |
