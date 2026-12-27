@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["evolutioncraft:raw_hide", "evolutioncraft:scraper"],
+  "result": {"id": "evolutioncraft:scraped_hide"},
+  "show_notification": false
+}

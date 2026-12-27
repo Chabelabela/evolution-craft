@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "ingredient": "evolutioncraft:scraped_hide",
+  "result": {"id": "evolutioncraft:smoked_hide"},
+  "cookingtime": 1200,
+  "experience": 0,
+  "show_notification": false
+}

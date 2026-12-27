@@ -1,0 +1,10 @@
+{
+  "type": "evolutioncraft:hide_instead_of_leather",
+  "condition": {
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+      "minecraft:entity_type": "#evolutioncraft:has_a_hide"
+    }
+  }
+}

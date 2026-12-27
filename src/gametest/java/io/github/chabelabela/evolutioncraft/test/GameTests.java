@@ -43,6 +43,7 @@ final class GameTests {
             FireMenuTest.class,
             FlintCoreTest.class,
             GroundTest.class,
+            HidesTest.class,
             KnowledgeTest.class,
             LocatorBarTest.class,
             LyingBlockTest.class,

@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "raw_hide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "evolutioncraft:raw_hide"
+          }
+        ]
+      }
+    }
+  }
+}

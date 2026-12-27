@@ -22,6 +22,8 @@ CHALK = ["#a39c8c", "#b3ac9b", "#c2bbaa", "#cfc9b9"]
 ASH = ["#33302d", "#403c39", "#4f4b47", "#625d58"]
 CHARRED = ["#0f0d0c", "#181513", "#221d1a", "#2f2823"]
 GLOW = ["#5a1a0b", "#9a2f0c", "#d8590f", "#f58a1f", "#ffc24a"]
+HIDE = ["#4f331c", "#654326", "#7b5230", "#8f6440"]
+FUR = ["#8d7757", "#ab9470", "#c9b48f", "#e0cfae"]
 
 # The letters in the drawings of stone tools, from the outline to the light on the sharp edge
 KNAPPED = {"o": "#0e0e0e", "d": "#222020", "m": "#2e2d2d", "n": "#3d3c3c", "l": "#565656", "h": "#7f7f7f", "w": "#b4b4b4"}
@@ -604,3 +606,132 @@ model("fire_pit_flames", {"fire": "minecraft:block/campfire_fire"}, [
 parts.append({"when": {"fire": "burning"}, "apply": {"model": "evolutioncraft:block/fire_pit_flames"}})
 save_json("blockstates/fire_pit", {"multipart": parts})
 block_item("fire_pit")
+
+
+# Hides, and the clothes that are made of them
+PELT = """
+................
+.oo..........oo.
+.omoo.oooo.oomo.
+.odmmoommoommdo.
+..odmmlllllmdo..
+...omlhhhhlmo...
+...omlhhhhlmo...
+...omlhhhhlmo...
+...omlhhhllmo...
+...omlhhhllmo...
+..odmlllllmmdo..
+.odmmdmllmdmmdo.
+.omdoodmmdoodmo.
+.oo...omdo...oo.
+......oddo......
+.......oo.......
+"""
+drawing("raw_hide", {"o": "#2a1a12", "d": "#5a3d28", "m": "#7d5a3c", "l": "#b5675a", "h": "#cf8a7c"}, PELT)
+drawing("scraped_hide", {"o": "#6b553c", "d": "#a98f6c", "m": "#cbb48e", "l": "#dfcdab", "h": "#efe3c8"}, PELT)
+drawing("smoked_hide", {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440"}, PELT)
+CLOTHES = {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440",
+           "g": "#8d7757", "f": "#c9b48f", "w": "#e0cfae", "k": "#8f783a", "c": "#d6c38a", "b": "#170d07"}
+drawing("hide_hood", CLOTHES, """
+................
+.....oooooo.....
+...oolhhhhloo...
+..omlhhllhhlmo..
+..olhhllllhhlo..
+.omllfwfwfwllmo.
+.omlfgbbbbgfllo.
+.omfgbbbbbbgfmo.
+.olwbbbbbbbbwlo.
+.omfbbbbbbbbfmo.
+.omwgbbbbbbgwdo.
+..omfgbbbbgfdo..
+..odmfwggwfddo..
+...oodmccmdoo...
+.....ookcoo.....
+.......oo.......
+""")
+drawing("hide_cloak", CLOTHES, """
+................
+....ooggggoo....
+..oogfwffwfgoo..
+.omlgfwccwfgdmo.
+.olhlmkcckmldlo.
+omhllmmkcmmlmdmo
+olhlmmlkmmlmmdlo
+omllomlmmlmdoddo
+.omdomlmmlmdodo.
+..oo.olmmldo.o..
+....omlmmlmdo...
+....olmmlmmdo...
+...omlmmlmmddo..
+...ogfwfgfwfgo..
+....oggfggfgo...
+.....ooooooo....
+""")
+drawing("hide_leggings", CLOTHES, """
+................
+...oooooooooo...
+..okcckcckcckko.
+..omlhlkcllmmdo.
+..olhllckllmmdo.
+..olhllmmllmddo.
+..olhlmddmllmdo.
+..olhlmo.olmmdo.
+..olhmo..olmmdo.
+..olhmo..olmmdo.
+..omlmo..omlmdo.
+..olhmo..olmmdo.
+..olhmo..olmmdo.
+..ogfgo..ogfggo.
+..owfwo..owfwgo.
+..oooo....oooo..
+""")
+drawing("foot_wraps", CLOTHES, """
+................
+................
+..oooo....oooo..
+.ogfwgo..ogfwgo.
+.owgfwo..owgfwo.
+.okcmko..okcmko.
+.omkcmo..omkcmo.
+.okmcko..okmcko.
+.omckmo..omckmo.
+.okcmko..okcmko.
+.olmkcooolmkcoo.
+olhlmkcolhlmkcmo
+olhllmkolhllmkdo
+omlmmmdomlmmmddo
+.oooooo.ooooooo.
+................
+""")
+
+
+def worn(layer, parts, cords):
+    """What the clothes look like on somebody, on the sheet that Minecraft cuts up for that. A part is a rectangle and its colours."""
+    dice = random.Random(layer)
+    sheet = Image.new("RGBA", (64, 32))
+    for left, top, width, height, palette in parts:
+        for x in range(left, left + width):
+            tone = dice.randrange(1, 4)
+            for y in range(top, top + height):
+                if dice.random() < 0.45:  # fur hangs down, so a hair is longer than it's wide
+                    tone = dice.randrange(1, 4)
+                at_the_edge = x in (left, left + width - 1) or y == top + height - 1
+                sheet.putpixel((x, y), rgba(palette[max(0, tone - 1) if at_the_edge else tone]))
+    for x, y in cords:
+        sheet.putpixel((x, y), rgba(CORD["h"] if (x + y) % 2 else CORD["m"]))
+    save_texture(f"entity/equipment/{layer}/hide", sheet)
+
+
+worn("humanoid", [
+    (0, 8, 8, 8, HIDE), (16, 8, 8, 8, HIDE), (24, 8, 8, 8, HIDE), (8, 0, 8, 8, HIDE),  # the hood
+    (8, 8, 8, 2, FUR), (8, 10, 1, 6, FUR), (15, 10, 1, 6, FUR), (9, 15, 6, 1, FUR),  # and its rim
+    (16, 20, 24, 12, HIDE), (20, 16, 8, 4, HIDE), (16, 20, 24, 2, FUR), (16, 30, 24, 2, FUR),  # the cloak
+    (40, 20, 16, 9, HIDE), (44, 16, 4, 4, HIDE), (40, 28, 16, 2, FUR),  # its sleeves
+    (0, 25, 16, 7, HIDE), (0, 24, 16, 2, FUR), (8, 16, 4, 4, HIDE),  # the foot wraps
+], [(23, 22), (24, 22), (23, 23), (24, 24), (23, 25)]
+     + [(x, 27 + (x + 1) % 3) for x in range(16)] + [(x, 29 - (x + 1) % 3) for x in range(16)])
+worn("humanoid_leggings", [
+    (16, 27, 24, 5, HIDE), (0, 20, 16, 10, HIDE), (4, 16, 4, 4, HIDE), (0, 29, 16, 1, FUR),
+], [(x, 27) for x in range(16, 40)] + [(23, 28), (24, 28), (24, 29)])
+save_json("equipment/hide", {"layers": {layer: [{"texture": "evolutioncraft:hide"}] for layer in ("humanoid", "humanoid_leggings")}})

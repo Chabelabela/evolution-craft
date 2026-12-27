@@ -5285,7 +5285,7 @@ git add -A && git commit -m "feat: keep wild wolves away from a burning fire"
 - Modify in `src/main/resources/data/evolutioncraft/evolutioncraft/knowledge/`: `hides.json`, `second_skin.json`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/HidesTest.java`:
 
@@ -5434,12 +5434,12 @@ final class HidesTest {
              LocatorBarTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:hides/*'`
 Expected: `error: cannot find symbol`, because there's no `SurvivalContent`
 
-- [ ] **Step 3: Add hides and clothes**
+- [x] **Step 3: Add hides and clothes**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/survival/SurvivalContent.java`:
 
@@ -5531,7 +5531,7 @@ public final class SurvivalContent {
 }
 ```
 
-- [ ] **Step 4: Let animals leave them**
+- [x] **Step 4: Let animals leave them**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/survival/HideInsteadOfLeather.java`:
 
@@ -5635,7 +5635,7 @@ final class HideInsteadOfLeather extends LootModifier {
 }
 ```
 
-- [ ] **Step 5: Add the recipes**
+- [x] **Step 5: Add the recipes**
 
 `src/main/resources/data/evolutioncraft/recipe/scraped_hide.json`:
 
@@ -5763,7 +5763,7 @@ final class HideInsteadOfLeather extends LootModifier {
    "commands.evolutioncraft.discover": "%s discovered %s",
 ```
 
-- [ ] **Step 6: Make the pictures**
+- [x] **Step 6: Make the pictures**
 
 `tools/art.py`:
 
@@ -5911,12 +5911,12 @@ final class HideInsteadOfLeather extends LootModifier {
 
 Run: `python3 tools/art.py`
 
-- [ ] **Step 7: See them pass**
+- [x] **Step 7: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 152 required tests passed`
 
-- [ ] **Step 8: Break it once**
+- [x] **Step 8: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -5926,7 +5926,7 @@ Expected: `BUILD SUCCESSFUL` and `All 152 required tests passed`
 | In `advancement/knowledge/hides.json`, `evolutioncraft:raw_hide` to `evolutioncraft:scraped_hide` | `hides/picking_one_up_is_a_discovery` |
 | In `hide_hood.json`, `evolutioncraft:smoked_hide` to `evolutioncraft:scraped_hide` | `made_in_the_hands/everything_in_the_spec_can_be_made` |
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: make clothes out of hides"

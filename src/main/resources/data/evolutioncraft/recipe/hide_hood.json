@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["evolutioncraft:smoked_hide", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:hide_hood"},
+  "show_notification": false
+}

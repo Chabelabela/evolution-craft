@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["evolutioncraft:smoked_hide", "evolutioncraft:smoked_hide", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:hide_leggings"},
+  "show_notification": false
+}

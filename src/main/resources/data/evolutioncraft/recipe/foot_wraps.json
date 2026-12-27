@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["evolutioncraft:smoked_hide", "evolutioncraft:cord", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:foot_wraps"},
+  "show_notification": false
+}

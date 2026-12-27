@@ -7,6 +7,7 @@ import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLIN
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.HAND_AXE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.LOOSE_STONE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.PLANT_FIBRE;
+import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.SCRAPER;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.SPEAR_POINT;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.THATCH_ITEM;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.THATCH_SLAB_ITEM;
@@ -17,6 +18,13 @@ import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HIDD
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HINTED;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.TOLD;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.YOURS;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.FOOT_WRAPS;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_CLOAK;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_HOOD;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_LEGGINGS;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.RAW_HIDE;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.SCRAPED_HIDE;
+import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.SMOKED_HIDE;
 import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
 import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
 
@@ -41,7 +49,7 @@ import net.minecraft.world.level.ItemLike;
 final class MadeInTheHandsTest {
     static void everythingInTheSpecCanBeMade(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
-        Players.learn(player, "bound_stone", "kindling");
+        Players.learn(player, "bound_stone", "kindling", "hides", "second_skin");
         assertMakes(helper, player, CORD, 1, PLANT_FIBRE, PLANT_FIBRE, PLANT_FIBRE);
         assertMakes(helper, player, BASKET_ITEM, 1, CORD, CORD, CORD, CORD);
         assertMakes(helper, player, THATCH_ITEM, 1, PLANT_FIBRE, PLANT_FIBRE, PLANT_FIBRE, PLANT_FIBRE);
@@ -53,6 +61,11 @@ final class MadeInTheHandsTest {
         assertMakes(helper, player, FLINT_SPEAR, 1, Items.STICK, SPEAR_POINT, CORD);
         assertMakes(helper, player, FIRE_PIT_ITEM, 1, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE);
         assertMakes(helper, player, FIRE_DRILL, 1, Items.STICK, Items.STICK, CORD);
+        assertMakes(helper, player, SCRAPED_HIDE, 1, RAW_HIDE, SCRAPER);
+        assertMakes(helper, player, HIDE_HOOD, 1, SMOKED_HIDE, CORD);
+        assertMakes(helper, player, HIDE_CLOAK, 1, SMOKED_HIDE, SMOKED_HIDE, SMOKED_HIDE, CORD);
+        assertMakes(helper, player, HIDE_LEGGINGS, 1, SMOKED_HIDE, SMOKED_HIDE, CORD);
+        assertMakes(helper, player, FOOT_WRAPS, 1, SMOKED_HIDE, CORD, CORD);
         Players.leaveAndSucceed(helper, player);
     }
 

@@ -5,5 +5,9 @@
   "needs": [
     "evolutioncraft:sharp_edge",
     "evolutioncraft:carried_fire"
+  ],
+  "opens": [
+    "evolutioncraft:scraped_hide",
+    "evolutioncraft:smoked_hide"
   ]
 }
