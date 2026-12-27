@@ -13,7 +13,7 @@ New in step 4 (README, "The first evening", says how it plays):
 - **Cold:** a bar shows your warmth. Night, snow and wet clothes take it, and fire, a roof and hide clothes keep it. Whoever gets colder can't fall asleep.
 - **Food:** raw meat can make you ill. Berries grow in more places.
 - Animals already leave hides, otherwise there would be no clothes until step 5.
-- `think` still stands in for the evenings at the fire, which come with step 6.
+- `think` still stands in for the evenings at the fire, which come with step 8.
 
 How it was checked:
 
@@ -24,7 +24,7 @@ How it was checked:
 
 ## Next
 
-The owner sent a video as the model for the survival part and agreed to what we take from it: `docs/GAME_DESIGN.md`, "Survival". The owner also gave the go-ahead for step 5, "Animals". First write those additions into the Stone Age spec, because they change how animals work (section 6) and add two build steps (section 17). Then plan step 5 and build it.
+Build step 5, "Animals": section 6 of the spec, and the flint knife. The owner gave the go-ahead for it. The owner also sent a video as the model for the survival part (`docs/GAME_DESIGN.md`, "Survival") and left the details to Claude. They're in the spec now, so there are 11 build steps instead of 9: step 6 is "Wood, water and supplies", step 7 "Seasons".
 
 ## Later
 

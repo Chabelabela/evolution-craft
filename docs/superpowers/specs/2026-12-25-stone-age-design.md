@@ -1,11 +1,11 @@
 # Stone Age (version 0.1): design
 
-Approved by the owner on 2026-12-25.
+Approved by the owner on 2026-12-25. On 2026-12-27 the owner agreed to more survival, after a video (see "Survival" in `docs/GAME_DESIGN.md`), and left the details to Claude. It's worked into sections 3, 5, 6 and 17: tools with a grip, trees that tip over, thirst, food that spoils, seasons, and animals that are cut up.
 The story, the rules for every feature and the decisions behind this are in `docs/GAME_DESIGN.md`.
 
 ## Goal
 
-A player starts alone, learns to live in the Stone Age, gathers a tribe, finds the first traces of the last humanity, ends the age, and comes back to their own first camp as a ruin. It should take about 3 to 5 hours. Every system is there in a basic form.
+A player starts alone, learns to live in the Stone Age, gathers a tribe, finds the first traces of the last humanity, ends the age, and comes back to their own first camp as a ruin. It should take about 4 to 6 hours, with one winter in it. Every system is there in a basic form.
 
 "Day" means a Minecraft day (20 minutes), counted on the world's clock, so sleeping through a night counts too.
 
@@ -14,11 +14,13 @@ A player starts alone, learns to live in the Stone Age, gathers a tribe, finds t
 1. You wake up alone. You pick up stones, flint and branches, and strike a flint until a sharp flake breaks off.
 2. You cut grass, twist cord and shape a hand axe. At sunset lightning hits a tree nearby.
 3. You carry an ember to a ring of stones before it dies. The fire keeps you warm and keeps the wolves away.
-4. Someone sees your smoke and waits at the edge of the light. You offer food, and there are two of you.
-5. In the evenings you tell the others what you discovered and choose what to think about: making fire, spears, hides, clothes.
-6. You find walls that no river made. What lies there is older than anyone can explain.
-7. With clothes and spears you go into the cold land together and bring down a mammoth.
-8. You leave your hand prints on the rock and let the years pass. When you return, the hands are still there. The camp isn't.
+4. You hunt, drag the animal home before the wolves smell it, and cut it up at the fire.
+5. Someone sees your smoke and waits at the edge of the light. You offer food, and there are two of you.
+6. In the evenings you tell the others what you discovered and choose what to think about: making fire, spears, hides, clothes.
+7. The leaves turn and the berries go. What you smoked in autumn is what you eat in winter.
+8. You find walls that no river made. What lies there is older than anyone can explain.
+9. With clothes and spears you go into the cold land together and bring down a mammoth.
+10. You leave your hand prints on the rock and let the years pass. When you return, the hands are still there. The camp isn't.
 
 ## 1. The world
 
@@ -72,14 +74,14 @@ Each evening the tribe works on one idea, chosen at the home fire. The evening i
 
 | # | Discovery | Kind | Needs | It happens when you | It opens |
 |---|---|---|---|---|---|
-| 1 | Sharp Edge | Hands-on | | strike a flake off a flint | Cutting grass for fibre |
+| 1 | Sharp Edge | Hands-on | | strike a flake off a flint | Cutting grass for fibre, and cutting up animals |
 | 2 | Hand Axe | Hands-on | 1 | finish a hand axe | Felling trees |
-| 3 | Cord | Hands-on | 1 | twist fibre into cord | Baskets, straw beds |
+| 3 | Cord | Hands-on | 1 | twist fibre into cord | Baskets, straw beds, flint knife, dragging animals |
 | 4 | Carried Fire | Hands-on | 1 | take an ember from burning wood | Lighting a fire pit |
 | 5 | Cooked Meat | Hands-on | 4 | eat cooked meat | Its page |
 | 6 | Others Like Us | Hands-on | 4 | are joined by a person or another player | Giving people work |
 | 7 | Kindling | Idea, 4 thoughts | 4 | keep the home fire burning from sunset to sunrise | Fire drill |
-| 8 | Bound Stone | Idea, 6 thoughts | 2, 3 | finish a spear point | Flint spear |
+| 8 | Bound Stone | Idea, 6 thoughts | 2, 3 | finish a spear point | Flint spear, axe with a handle |
 | 9 | Hides | Idea, 6 thoughts | 1, 4 | pick up a raw hide | Scraped and smoked hides |
 | 10 | Second Skin | Idea, 8 thoughts | 3, 9 | fall below 30 warmth | Hide clothes |
 | 11 | The Great Beast | Hands-on | 6, 8 | help to kill a mammoth | Its page |
@@ -164,7 +166,9 @@ The 2 by 2 grid in the inventory. There's no crafting table in this age. "Wears"
 | 2 straw beds | 2 thatch, 1 cord | |
 | Fire pit | 4 loose stones | |
 | 4 sticks | 1 log, hand axe (wears) | |
-| Wooden spear | 1 stick, flake (wears) | |
+| Wooden spear | 1 stick, flake or knife (wears) | |
+| Flint knife | 1 flake, 1 cord | |
+| Axe with a handle | 1 hand axe, 1 stick, 1 cord | Bound Stone |
 | Flint spear | 1 stick, 1 spear point, 1 cord | Bound Stone |
 | Fire drill | 2 sticks, 1 cord | Kindling |
 | Scraped hide | 1 raw hide, scraper (wears) | Hides |
@@ -172,18 +176,28 @@ The 2 by 2 grid in the inventory. There's no crafting table in this age. "Wears"
 | Hide foot wraps | 1 smoked hide, 2 cord | Second Skin |
 | Hide leggings | 2 smoked hides, 1 cord | Second Skin |
 | Hide cloak | 3 smoked hides, 1 cord | Second Skin |
+| Water skin | 1 smoked hide, 1 cord | Hides |
+| Smoking rack | 3 sticks, 1 cord | |
 
 ### Tools
 
 | Tool | Uses | Damage | For |
 |---|---|---|---|
-| Flint flake | 20 | 2 | Cutting grass (1 or 2 fibre each), sharpening sticks |
-| Hand axe | 60 | 4 | Trees, splitting logs |
+| Flint flake | 20 | 2 | Cutting grass (1 or 2 fibre each), sharpening sticks, cutting up animals |
+| Flint knife | 60 | 3 | The same, and twice as fast at cutting up animals. It's a flake with a grip of cord |
+| Hand axe | 60 | 4 | Trees, splitting logs, cutting up animals |
+| Axe with a handle | 120 | 5 | The same as the hand axe, and twice as fast at trees |
 | Scraper | 30 | 1 | Hides |
 | Wooden spear | As in Minecraft | As in Minecraft | Early hunting. It's the vanilla item |
 | Flint spear | 80 | 6 | Hunting, mammoths. Jabs and charges like vanilla spears |
 
 **Felling:** breaking a trunk with a hand axe brings down every connected log above it, up to 128. It takes as long as one log plus 20% for each further log, and wears the axe once per log.
+
+**Trees tip over:** a felled tree falls away from whoever cut it, within 2 seconds. Its logs lie where it came down and can be taken from there. Whoever stands in its way is hurt, the more the higher the tree.
+
+**Bare hands:** hitting a trunk with an empty hand costs half a heart per second. The tree doesn't notice.
+
+**Charcoal:** logs that lie under earth on all sides and are lit with an ember or the fire drill turn into charcoal within half a day. If air gets to them before that, they burn away.
 
 ## 4. Fire
 
@@ -233,13 +247,71 @@ A simulated full night (500 seconds) from 100 warmth and 20 health, which gives 
 | Snowy plains | Dies | Dies | 30 warmth left | Dies | Warm |
 | Snowy taiga | Dies | Dies | Dies | Dies | Warm |
 
+A smoked hide on the ground under you takes away one more point.
+
 **Food:** Minecraft's own hunger and food values. Raw meat and fish have a 50% chance of 30 seconds of the Hunger effect; cooked food is always safe. Sweet berry bushes also grow in plains and forests.
+
+**Food spoils:** raw meat, innards and fish keep for 1 day, cooked food and berries for 3, smoked food for 12. In winter and in snowy land everything keeps twice as long. The tooltip says how it is. Spoiled food always makes you ill. Food from the same day stacks.
+
+**Smoking:** a rack stands over a fire pit and holds four pieces of raw meat or fish. Over a burning or glowing fire they're smoked after 2 minutes.
+
+### Thirst
+
+A row of ten drops above the food, 20 points. You lose 1 point a minute, so it lasts about a day, and 2 in hot land, while sprinting or while ill. Below 6 you can't sprint, and at 0 you take 1 damage every 8 seconds.
+
+| Water | What it does |
+|---|---|
+| Flowing water and rivers | 3 points a gulp. 1 gulp in 10 makes you ill |
+| Still water | 3 points a gulp. 1 gulp in 3 makes you ill |
+| The sea | Takes 2 points |
+| Filtered water | 3 points a gulp, always safe |
+
+- **Drinking:** right-click water with an empty hand, or drink from a water skin. A skin holds 5 gulps.
+- **Filter:** a basket with sand, gravel and charcoal in it. Pour a skin of water in, and it comes out clean after 10 seconds. It's good for 20 skins.
+- **Ill** means 2 minutes of the Hunger effect, and thirst that runs twice as fast.
+
+### Seasons
+
+A year has 12 days, 3 for each season. A new world starts on the first day of summer, so the first winter comes after 6 days. Hot land, with a biome temperature of 0.95 or more, has no seasons.
+
+| | Spring | Summer | Autumn | Winter |
+|---|---|---|---|---|
+| Cold points | +1 | 0 | +1 | +3 |
+| Trees | Fresh green | Green | Red and yellow, leaves fall | Bare, except conifers |
+| Ground | The snow melts | | Paler grass | Snow falls and lies, still water freezes |
+| Berries | None | Ripe | Ripe | None |
+| Wolves | Hunt at night | Hunt at night | Hunt at night | Hunt by day too |
 
 ## 6. Animals
 
-- **Wolves** also live in plains, snowy plains, meadows, birch and dark forests and windswept hills. At night, wild wolves hunt players, people and prey within 24 blocks in packs of 3 or 4. By day they behave as in Minecraft, and they can still be tamed with bones.
-- **Mammoths** (new) live in snowy plains, snowy taiga, taiga, groves and windswept hills in herds of 2 to 4. They have 120 health, do 10 damage with a charge, and leave you alone until one is hurt; then every mammoth within 16 blocks fights back. They drop 10 to 14 meat, 4 to 6 raw hides, 4 to 6 bones and 2 tusks.
-- **Hides:** cows, horses, donkeys, goats, sheep, pigs, llamas, camels, wolves, foxes and polar bears drop 1 raw hide instead of leather. Cows, horses, donkeys, llamas, camels and polar bears also drop 1 or 2 bones.
+### Bodies
+
+An animal with a hide, or a mammoth, doesn't fall apart into things when it dies. Its body stays, whoever killed it. Smaller animals and fish are picked up as in Minecraft, and young ones leave nothing.
+
+- **Cutting it up:** hold the right button on it with a flake, a knife or a hand axe. A knife needs 1 second for each piece, the others 2, and each piece wears the tool once. The hide comes off first, then innards and meat, and bones last.
+- **Innards** are the heart, the liver and the kidneys, one portion from each animal. Raw they always make you ill. Cooked they're a good meal.
+- **Dragging:** right-click the body with a cord to tie it to you. You're 30% slower with a small animal and 50% with a big one, and can't sprint. Right-click again to let go, and you get the cord back. A mammoth can't be moved.
+- **Blood:** cutting up an animal leaves blood on the ground. It's gone after a day, or as soon as it has rained on it for 30 seconds.
+- **Wolves smell it:** at night, wild wolves come to blood and bodies within 48 blocks and eat a piece of meat every 10 seconds. A burning fire keeps them away, so home is the place to do it.
+- **Left alone,** a body is gone after a day. Its bones and tusks stay.
+
+Hanging an animal up, the cleaver and the grate under it come with metal, in version 0.3.
+
+### Wolves
+
+They also live in plains, snowy plains, meadows, birch and dark forests and windswept hills. At night, wild wolves hunt players, people and prey within 24 blocks in packs of 3 or 4. By day they behave as in Minecraft, and they can still be tamed with bones.
+
+### Mammoths
+
+New animals. They live in snowy plains, snowy taiga, taiga, groves and windswept hills in herds of 2 to 4. They have 120 health, do 10 damage with a charge, and leave you alone until one is hurt; then every mammoth within 16 blocks fights back. A body has 10 to 14 meat, 4 to 6 raw hides, 4 to 6 bones and 2 tusks. Everyone in the tribe who hurt it has helped to kill it.
+
+### Hides
+
+Cows, horses, donkeys, mules, goats, sheep, pigs, llamas, camels, wolves, foxes and polar bears give 1 raw hide instead of leather. Cows, horses, donkeys, mules, llamas, camels and polar bears also give 1 or 2 bones.
+
+- A hide keeps the look of its animal, also when it has been scraped and smoked.
+- A smoked hide can be laid on the ground as a rug and picked up again.
+- Hide clothes look like the animal that most of their hides came from. The hood has its ears or horns painted on.
 
 ## 7. The tribe
 
@@ -325,13 +397,13 @@ This is where version 0.1 ends. The world stays playable, and version 0.2 starts
 
 ## 12. Settings
 
-Per world, on the server: `ruins.enabled` (on), `ruins.speed` (1.0) and `cold.strength` (1.0).
+Per world, on the server: `ruins.enabled` (on), `ruins.speed` (1.0), `cold.strength` (1.0), `thirst.strength` (1.0), `seasons.enabled` (on) and `seasons.days` (3 for each season).
 
 Operators get commands to learn a discovery, add a person, move a player to another tribe, age a place and let the years pass.
 
 ## 13. Not in this version
 
-Seasons, food that spoils, sickness, injuries, clay, children, burial, hostile tribes, trade, light you can carry, boats, own sounds or music (it reuses Minecraft's), recipes in JEI, translations and Fabric.
+Sickness beyond bad food and water, injuries, clay, children, burial, hostile tribes, trade, light you can carry, boats, own sounds or music (it reuses Minecraft's), recipes in JEI, translations and Fabric.
 
 ## 14. How it's built
 
@@ -347,7 +419,7 @@ Seasons, food that spoils, sickness, injuries, clay, children, burial, hostile t
 | `knowledge` | Discoveries, telling, thinking, the Chronicle's content | `tribe` |
 | `crafting` | Shaping stone, recipes that need a discovery, felling | `knowledge` |
 | `fire` | Lightning, embers, fire pit, fire drill | `knowledge` |
-| `survival` | Warmth, raw food, animals | `fire` |
+| `survival` | Warmth, thirst, food, seasons, animals | `fire` |
 | `people` | The person entity, jobs, needs, arrivals, and becoming someone else when you die | `tribe`, `fire`, `crafting` |
 | `ruins` | The old ruin, strange finds, ageing, letting the years pass | `tribe`, `knowledge`, `people` |
 | `client` | Screens, HUD and renderers. Nothing else may depend on it | all |
@@ -373,7 +445,7 @@ Hidden advancements detect when a discovery happens, with our own triggers only 
 
 ### Art
 
-Pixel art at 16 by 16 in Minecraft's own colours, made with code: about 25 items, 20 blocks, 8 people, one mammoth and hide clothes. For the Chronicle, the cave wall and 17 drawings of 32 by 32, which look painted: the twelve discoveries, the three finds, the first page and the last.
+Pixel art at 16 by 16 in Minecraft's own colours, made with code: about 25 items, 20 blocks, 8 people, one mammoth and hide clothes for each kind of animal. For the Chronicle, the cave wall and 17 drawings of 32 by 32, which look painted: the twelve discoveries, the three finds, the first page and the last.
 
 ## 15. When things go wrong
 
@@ -393,8 +465,8 @@ Pixel art at 16 by 16 in Minecraft's own colours, made with code: about 25 items
 ## 16. Testing
 
 - **Plain tests (JUnit):** every shape can be finished in at most 8 strikes; the warmth table in section 5; thinking; discovery states; ageing stages.
-- **Tests in the game (GameTest):** the world rules; each discovery's trigger; recipes before and after their discovery; fire pit fuel, rain and sleeping; wolves and fire; each job; joining, leaving and pooling knowledge; dying into another person; each stage of decay; the years passing with one and with two tribes.
-- **Screenshots:** the Chronicle, the fire screen, stone shaping, a person, a mammoth, a ruin and each stage of decay.
+- **Tests in the game (GameTest):** the world rules; each discovery's trigger; recipes before and after their discovery; fire pit fuel, rain and sleeping; wolves and fire; cutting up, dragging and eating a body; mammoths; thirst, spoiling and the seasons; each job; joining, leaving and pooling knowledge; dying into another person; each stage of decay; the years passing with one and with two tribes.
+- **Screenshots:** the Chronicle, the fire screen, stone shaping, a person, a body, a mammoth, each season, a ruin and each stage of decay.
 - **Play:** the first game described at the top, played from start to end.
 
 **Version 0.1 is done when** all tests pass, the first game can be played from start to end on a dedicated server and alone, two players can do it as one tribe and as two, and the owner has played it and is happy with it.
@@ -407,8 +479,10 @@ Each step gets its own plan, ends with a game that starts and tests that pass, a
 2. **Discoveries:** tribes with players only, discovery states and the Chronicle, tried out with the test commands.
 3. **Stone, cord and wood:** section 3.
 4. **Fire, cold and food:** sections 4 and 5, the home, and telling the tribe at the fire.
-5. **Animals:** section 6.
-6. **People:** arrivals, jobs, needs, thinking and the full fire screen (the rest of sections 2 and 7).
-7. **Together and death:** sections 8 and 9.
-8. **Ruins:** section 10.
-9. **The end of the age:** section 11, then balancing from full playthroughs.
+5. **Animals:** section 6, and the flint knife.
+6. **Wood, water and supplies:** the axe with a handle, trees that tip over, bare hands and charcoal from section 3, and thirst, food that spoils and smoking from section 5.
+7. **Seasons:** the end of section 5.
+8. **People:** arrivals, jobs, needs, thinking and the full fire screen (the rest of sections 2 and 7).
+9. **Together and death:** sections 8 and 9.
+10. **Ruins:** section 10.
+11. **The end of the age:** section 11, then balancing from full playthroughs.
