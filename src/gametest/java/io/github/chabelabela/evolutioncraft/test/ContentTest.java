@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
@@ -45,6 +46,17 @@ final class ContentTest {
                 .filter(block -> Block.getDrops(block.defaultBlockState(), helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, ItemStack.EMPTY).isEmpty())
                 .toList();
         helper.assertValueEqual(without, List.of(), "blocks that drop nothing");
+        helper.succeed();
+    }
+
+    /** Otherwise it rains through a roof made of it. */
+    static void minecraftKnowsWhichBlocksAreSolid(GameTestHelper helper) {
+        List<Block> without = ours(BuiltInRegistries.BLOCK.listElements())
+                .map(Holder.Reference::value)
+                .filter(block -> !block.defaultBlockState().getCollisionShape(helper.getLevel(), helper.absolutePos(BlockPos.ZERO)).isEmpty())
+                .filter(block -> !block.defaultBlockState().is(BlockTags.BLOCKS_MOTION_NO_LEAVES))
+                .toList();
+        helper.assertValueEqual(without, List.of(), "solid blocks missing in minecraft:blocks_motion_no_leaves");
         helper.succeed();
     }
 

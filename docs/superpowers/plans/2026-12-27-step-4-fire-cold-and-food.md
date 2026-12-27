@@ -107,7 +107,7 @@ Nothing new, but a mistake from step 3: it rains through a roof of thatch. Minec
 - Modify: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ContentTest.java`
 - Create: `src/main/resources/data/minecraft/tags/block/blocks_motion_no_leaves.json`
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ContentTest.java`:
 
@@ -136,12 +136,12 @@ Nothing new, but a mistake from step 3: it rains through a roof of thatch. Minec
      static JsonObject names() {
 ```
 
-- [ ] **Step 2: See it fail**
+- [x] **Step 2: See it fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:content/*'`
 Expected: `1 required tests failed`, and `solid blocks missing in minecraft:blocks_motion_no_leaves` with the names of basket, dark earth, thatch, thatch slab and thatch stairs
 
-- [ ] **Step 3: Put them on the list**
+- [x] **Step 3: Put them on the list**
 
 `src/main/resources/data/minecraft/tags/block/blocks_motion_no_leaves.json`:
 
@@ -157,12 +157,12 @@ Expected: `1 required tests failed`, and `solid blocks missing in minecraft:bloc
 }
 ```
 
-- [ ] **Step 4: See everything pass**
+- [x] **Step 4: See everything pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 102 required tests passed`
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add -A && git commit -m "fix: keep the rain out of thatch huts"
