@@ -5000,6 +5000,7 @@ final class WolvesTest {
     private @Nullable Wolf wild;
     private @Nullable Wolf tame;
     private double nearest = Double.MAX_VALUE;
+    private double farthest;
 
     static void wildOnesStayAwayFromABurningFire(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
@@ -5037,10 +5038,11 @@ final class WolvesTest {
                     wolves.tame = wolf(helper, pit.south(3));
                     wolves.tame.tame(player);
                 })
-                .thenIdle(LONG_ENOUGH)
+                .thenExecuteFor(LONG_ENOUGH, () -> wolves.farthest = Math.max(wolves.farthest, distance(wolves.tame, pit)))
                 .thenExecute(() -> {
                     helper.assertTrue(distance(wolves.wild, pit) >= 10, "The wild one is " + distance(wolves.wild, pit) + " blocks away");
-                    helper.assertTrue(distance(wolves.tame, pit) < 10, "The tame one is " + distance(wolves.tame, pit) + " blocks away");
+                    // It strolls up to 10 blocks from its owner. One that's afraid runs until it's more than 14 blocks away
+                    helper.assertTrue(wolves.farthest < 13, "The tame one ran as far as " + wolves.farthest);
                     Players.leaveAndSucceed(helper, player);
                 });
     }
@@ -6212,6 +6214,9 @@ final class ColdTest {
         helper.setBlock(new BlockPos(2, 0, 2), Blocks.WATER);
         player.doTick();
         assertCold(helper, player, 4, "in the water");
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.WATER);
+        assertCold(helper, player, 4, "under water, which isn't a roof");
+        helper.setBlock(new BlockPos(2, 1, 2), Blocks.AIR);
         helper.setBlock(new BlockPos(2, 0, 2), Blocks.AIR);
         player.doTick();
         assertCold(helper, player, 4, "still wet");
