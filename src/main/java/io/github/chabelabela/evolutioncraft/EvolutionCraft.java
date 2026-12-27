@@ -12,7 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(EvolutionCraft.ID)
@@ -25,7 +27,7 @@ public final class EvolutionCraft {
         TABS.register("everything", EvolutionCraft::tabWithEverything);
     }
 
-    public EvolutionCraft(IEventBus modBus) {
+    public EvolutionCraft(IEventBus modBus, ModContainer container) {
         WorldContent.register(modBus);
         TribeContent.register(modBus);
         KnowledgeContent.register(modBus);
@@ -33,6 +35,7 @@ public final class EvolutionCraft {
         FireContent.register(modBus);
         SurvivalContent.register(modBus);
         TABS.register(modBus);
+        container.registerConfig(ModConfig.Type.SYNCED, Settings.SPEC);
     }
 
     public static Identifier id(String path) {

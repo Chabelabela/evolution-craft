@@ -159,6 +159,26 @@ def picture(colours, rows):
     return image
 
 
+def bar(name, edge, dark, middle, light, seed=None):
+    """As long as Minecraft's experience bar and with the same 18 parts. With a seed, it's filled and every part looks a little different."""
+    dice = random.Random(seed)
+    image = Image.new("RGBA", (182, 5))
+    for x in range(182):
+        within = (x - 1) % 10
+        for y in range(5):
+            if x in (0, 181) or y in (0, 4) or within == 9:
+                shade = edge
+            elif seed is None:
+                shade = dark if within in (0, 8) or y != 2 else middle
+            else:
+                bright = 2 - abs(within - 4) / 2.5 - (0 if y == 2 else 0.7) + dice.uniform(-0.45, 0.45)
+                shade = light if bright > 1.4 else middle if bright > 0.35 else dark
+            image.putpixel((x, y), rgba(shade))
+    for corner in ((0, 0), (0, 4), (181, 0), (181, 4)):
+        image.putpixel(corner, (0, 0, 0, 0))
+    save_texture(f"gui/sprites/hud/{name}", image)
+
+
 def drawing(name, colours, rows):
     """An item with a drawn picture."""
     save_texture(f"item/{name}", picture(colours, rows))
@@ -606,6 +626,33 @@ model("fire_pit_flames", {"fire": "minecraft:block/campfire_fire"}, [
 parts.append({"when": {"fire": "burning"}, "apply": {"model": "evolutioncraft:block/fire_pit_flames"}})
 save_json("blockstates/fire_pit", {"multipart": parts})
 block_item("fire_pit")
+
+# How warm you are
+bar("warmth_background", "#170f0b", "#3a2a22", "#2b1e18", None)
+bar("warmth", "#3b1206", "#a93b12", "#e0701c", "#ffc24d", seed=11)
+bar("warmth_freezing", "#12232f", "#4f7f9c", "#8fc0d8", "#e4f6ff", seed=12)
+save_texture("gui/sprites/hud/getting_warmer", picture({"o": "#3b1206", "r": "#b93c12", "f": "#f0801f", "y": "#ffd35e"}, """
+....o....
+...oro...
+...orro..
+..orffro.
+.orffyfro
+.orfyyfro
+.orfyyfro
+..orffro.
+...oooo..
+"""))
+save_texture("gui/sprites/hud/getting_colder", picture({"o": "#17303f", "b": "#8cc4e0", "w": "#eefaff"}, """
+...obo...
+.o.owo.o.
+obo.w.obo
+.oowwwoo.
+bwwwbwwwb
+.oowwwoo.
+obo.w.obo
+.o.owo.o.
+...obo...
+"""))
 
 
 # Hides, and the clothes that are made of them

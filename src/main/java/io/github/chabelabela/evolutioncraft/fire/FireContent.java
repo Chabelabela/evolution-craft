@@ -52,6 +52,7 @@ public final class FireContent {
     static final Supplier<BlockEntityType<FirePit>> FIRE_PIT_ENTITY = BLOCK_ENTITIES.register("fire_pit",
             () -> new BlockEntityType<>(FirePit::new, FIRE_PIT.get()));
     static final DeferredHolder<PoiType, PoiType> BURNING = PLACES_TO_FIND.register("burning_fire_pit", () -> firePitsThatAre(Stage.BURNING));
+    static final DeferredHolder<PoiType, PoiType> GLOWING = PLACES_TO_FIND.register("glowing_fire_pit", () -> firePitsThatAre(Stage.GLOWING));
 
     public static final DeferredBlock<SmoulderingLogBlock> SMOULDERING_LOG = BLOCKS.registerBlock("smouldering_log", SmoulderingLogBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_BLACK)

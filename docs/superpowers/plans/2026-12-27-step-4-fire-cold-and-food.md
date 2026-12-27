@@ -5943,7 +5943,7 @@ git add -A && git commit -m "feat: make clothes out of hides"
 - Create: `src/main/resources/data/evolutioncraft/tags/item/warm_clothes.json`
 - Modify: `src/main/resources/evolutioncraft.mixins.json`, `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the plain tests**
+- [x] **Step 1: Write the plain tests**
 
 The first one is the table in section 5 of the spec, word for word.
 
@@ -6071,12 +6071,12 @@ class WarmthTest {
 }
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew test`
 Expected: `error: cannot find symbol`, because there's no `Warmth`
 
-- [ ] **Step 3: Write the rules**
+- [x] **Step 3: Write the rules**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/survival/Warmth.java`:
 
@@ -6166,12 +6166,12 @@ public record Warmth(float left, float cold, int wetFor, int frozenFor) {
 }
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew test`
 Expected: `BUILD SUCCESSFUL`, 50 tests
 
-- [ ] **Step 5: Write the tests in the game**
+- [x] **Step 5: Write the tests in the game**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/ColdTest.java`:
 
@@ -6402,12 +6402,12 @@ final class ColdTest {
              FireDrillTest.class,
 ```
 
-- [ ] **Step 6: See them fail**
+- [x] **Step 6: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:cold/*'`
 Expected: `error: cannot find symbol`, because there's no `Cold` and there are no `Settings`
 
-- [ ] **Step 7: Let players get cold**
+- [x] **Step 7: Let players get cold**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/Settings.java`:
 
@@ -6709,7 +6709,7 @@ abstract class PlayerMixin {
    ],
 ```
 
-- [ ] **Step 8: Show it**
+- [x] **Step 8: Show it**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/WarmthBar.java`:
 
@@ -6873,12 +6873,12 @@ final class WarmthBar {
 
 Run: `python3 tools/art.py`
 
-- [ ] **Step 9: See them pass**
+- [x] **Step 9: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 161 required tests passed`
 
-- [ ] **Step 10: Break it once**
+- [x] **Step 10: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -6897,7 +6897,7 @@ Expected: `BUILD SUCCESSFUL` and `All 161 required tests passed`
 | In `Cold.passSecond`, `Settings.COLD_STRENGTH.get().floatValue()` to `1` | `cold/the_cold_can_be_switched_off` |
 | In `Cold.onSleep`, `warmth(event.getEntity()).isFalling()` to `false` | `cold/whoever_gets_colder_cannot_fall_asleep` |
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add -A && git commit -m "feat: make the cold dangerous, and fires and clothes warm"

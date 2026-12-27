@@ -109,6 +109,7 @@
   "message.evolutioncraft.other_world": "This world wasn't made for Evolution Craft. Please open it without the mod.",
   "message.evolutioncraft.told": "%s told you about %s (%s)",
   "message.evolutioncraft.told.several": "%s told you about %s discoveries (%s)",
+  "message.evolutioncraft.too_cold_to_sleep": "You are too cold to fall asleep",
   "message.evolutioncraft.too_wet": "The rain keeps it out",
   "screen.evolutioncraft.chronicle": "Chronicle",
   "screen.evolutioncraft.chronicle.needed": "Still needed to end this age: %s",
