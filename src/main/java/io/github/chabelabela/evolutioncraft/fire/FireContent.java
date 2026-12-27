@@ -64,6 +64,8 @@ public final class FireContent {
             .ignoreSwapAnimation());
     public static final DeferredItem<EmberItem> EMBER = ITEMS.registerItem("ember", EmberItem::new, () -> new Item.Properties().stacksTo(1));
 
+    public static final DeferredItem<FireDrillItem> FIRE_DRILL = ITEMS.registerItem("fire_drill", FireDrillItem::new, () -> new Item.Properties().durability(10));
+
     private static final Codec<Set<GlobalPos>> PLACES = GlobalPos.CODEC.listOf().xmap(Set::copyOf, List::copyOf);
     /** On a tribe: the fire pits that its players have lit. Some of them may be out by now. */
     static final Supplier<AttachmentType<Set<GlobalPos>>> FIRES = ATTACHMENTS.register("fires",

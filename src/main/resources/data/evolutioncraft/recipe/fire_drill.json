@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["minecraft:stick", "minecraft:stick", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:fire_drill"},
+  "show_notification": false
+}

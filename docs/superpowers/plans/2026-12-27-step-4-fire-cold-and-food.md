@@ -4633,7 +4633,7 @@ git add -A && git commit -m "feat: tell the tribe at the fire"
 - Modify: `src/main/resources/data/evolutioncraft/evolutioncraft/knowledge/kindling.json`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/FireDrillTest.java`:
 
@@ -4760,12 +4760,12 @@ final class FireDrillTest {
              HomeTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:fire_drill/*'`
 Expected: `error: cannot find symbol`, because there's no `FIRE_DRILL`
 
-- [ ] **Step 3: Add the drill**
+- [x] **Step 3: Add the drill**
 
 It works like Minecraft's brush: hold the button, and look at the same thing until it's done.
 
@@ -4943,12 +4943,12 @@ public final class FireDrillItem extends Item {
 
 Run: `python3 tools/art.py`
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 145 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -4959,7 +4959,7 @@ Expected: `BUILD SUCCESSFUL` and `All 145 required tests passed`
 | In `FireDrillItem.useOn`, `FirePit.isTooWet(…)` to `false` | `fire_drill/not_in_the_rain` |
 | In `kindling.json`, take away `"opens"` | `made_in_the_hands/every_recipe_is_opened_by_one_discovery` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: light a fire with a fire drill"

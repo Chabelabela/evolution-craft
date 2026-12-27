@@ -58,6 +58,7 @@ final class GameTests {
     /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
     private static final List<Class<?>> AT_ANY_TIME = List.of(
             EmberTest.class,
+            FireDrillTest.class,
             FirePitTest.class,
             HomeTest.class,
             NextLightningTest.class,
