@@ -60,7 +60,8 @@ public final class CraftingContent {
             () -> new BlockEntityType<>(FlintCore::new, FLINT_CORE.get()));
 
     // Tools
-    public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerItem("flint_flake", FlintFlakeItem::new, () -> tool(20, 2, 2));
+    public static final DeferredItem<Item> FLINT_FLAKE = ITEMS.registerItem("flint_flake", FlintBladeItem::new, () -> tool(20, 2, 2));
+    public static final DeferredItem<Item> FLINT_KNIFE = ITEMS.registerItem("flint_knife", FlintBladeItem::new, () -> tool(60, 3, 2));
     public static final DeferredItem<Item> HAND_AXE = ITEMS.registerItem("hand_axe", HandAxeItem::new, () -> tool(60, 4, 1.2)
             .delayedComponent(DataComponents.TOOL, context -> new Tool(
                     List.of(Tool.Rule.minesAndDrops(context.getOrThrow(BlockTags.MINEABLE_WITH_AXE), 2)), 1, 1, true)));
@@ -72,6 +73,7 @@ public final class CraftingContent {
 
     // Grass and what's made of it
     public static final TagKey<Block> GIVES_FIBRE = TagKey.create(Registries.BLOCK, EvolutionCraft.id("gives_fibre"));
+    public static final TagKey<Item> CUTS_GRASS = TagKey.create(Registries.ITEM, EvolutionCraft.id("cuts_grass"));
     public static final DeferredItem<Item> PLANT_FIBRE = ITEMS.registerSimpleItem("plant_fibre");
     public static final DeferredItem<Item> CORD = ITEMS.registerSimpleItem("cord");
     public static final DeferredBlock<BasketBlock> BASKET = BLOCKS.registerBlock("basket", BasketBlock::new, () -> BlockBehaviour.Properties.of()

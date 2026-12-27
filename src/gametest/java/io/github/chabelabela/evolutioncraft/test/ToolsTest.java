@@ -23,6 +23,7 @@ final class ToolsTest {
 
     static void usesAndDamageAreThoseOfTheSpec(GameTestHelper helper) {
         assertTool(helper, CraftingContent.FLINT_FLAKE, 20, 2);
+        assertTool(helper, CraftingContent.FLINT_KNIFE, 60, 3);
         assertTool(helper, CraftingContent.HAND_AXE, 60, 4);
         assertTool(helper, CraftingContent.SCRAPER, 30, 1);
         assertTool(helper, CraftingContent.FLINT_SPEAR, 80, 6);
@@ -37,7 +38,7 @@ final class ToolsTest {
 
     static void hittingAnAnimalWearsThem(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
-        for (DeferredItem<Item> tool : List.of(CraftingContent.FLINT_FLAKE, CraftingContent.HAND_AXE, CraftingContent.SCRAPER)) {
+        for (DeferredItem<Item> tool : List.of(CraftingContent.FLINT_FLAKE, CraftingContent.FLINT_KNIFE, CraftingContent.HAND_AXE, CraftingContent.SCRAPER)) {
             player.setItemInHand(InteractionHand.MAIN_HAND, tool.toStack());
             player.attack(helper.spawn(EntityTypes.COW, POS));
             helper.assertValueEqual(player.getMainHandItem().getDamageValue(), 1, "uses lost by " + tool.getId());
@@ -45,15 +46,17 @@ final class ToolsTest {
         Players.leaveAndSucceed(helper, player);
     }
 
-    static void aFlakeCutsFibreFromGrass(GameTestHelper helper) {
+    static void flakesAndKnivesCutFibreFromGrass(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
         List<Block> plants = List.of(Blocks.SHORT_GRASS, Blocks.TALL_GRASS, Blocks.SHORT_DRY_GRASS, Blocks.TALL_DRY_GRASS, Blocks.FERN, Blocks.LARGE_FERN);
-        player.setItemInHand(InteractionHand.MAIN_HAND, CraftingContent.FLINT_FLAKE.toStack());
-        for (Block plant : plants) {
-            int fibre = cut(helper, player, plant);
-            helper.assertTrue(fibre == 1 || fibre == 2, plant + " gave " + fibre + " fibre");
+        for (DeferredItem<Item> tool : List.of(CraftingContent.FLINT_FLAKE, CraftingContent.FLINT_KNIFE)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, tool.toStack());
+            for (Block plant : plants) {
+                int fibre = cut(helper, player, plant);
+                helper.assertTrue(fibre == 1 || fibre == 2, plant + " gave " + fibre + " fibre");
+            }
+            helper.assertValueEqual(player.getMainHandItem().getDamageValue(), plants.size(), "uses lost by " + tool.getId());
         }
-        helper.assertValueEqual(player.getMainHandItem().getDamageValue(), plants.size(), "uses lost");
         helper.assertValueEqual(cut(helper, player, Blocks.POPPY), 0, "fibre from a flower");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, CraftingContent.HAND_AXE.toStack());

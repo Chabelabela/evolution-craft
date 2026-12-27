@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.test;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.BASKET_ITEM;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.CORD;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_FLAKE;
+import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_KNIFE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_SPEAR;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.HAND_AXE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.LOOSE_STONE;
@@ -57,7 +58,9 @@ final class MadeInTheHandsTest {
         assertMakes(helper, player, THATCH_STAIRS_ITEM, 3, THATCH_ITEM, THATCH_ITEM, THATCH_ITEM);
         assertMakes(helper, player, Items.STRAW_BED, 2, THATCH_ITEM, THATCH_ITEM, CORD);
         assertMakes(helper, player, Items.STICK, 4, Items.OAK_LOG, HAND_AXE);
+        assertMakes(helper, player, FLINT_KNIFE, 1, FLINT_FLAKE, CORD);
         assertMakes(helper, player, Items.WOODEN_SPEAR, 1, Items.STICK, FLINT_FLAKE);
+        assertMakes(helper, player, Items.WOODEN_SPEAR, 1, Items.STICK, FLINT_KNIFE);
         assertMakes(helper, player, FLINT_SPEAR, 1, Items.STICK, SPEAR_POINT, CORD);
         assertMakes(helper, player, FIRE_PIT_ITEM, 1, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE);
         assertMakes(helper, player, FIRE_DRILL, 1, Items.STICK, Items.STICK, CORD);

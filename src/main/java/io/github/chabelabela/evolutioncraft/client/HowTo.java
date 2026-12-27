@@ -46,8 +46,8 @@ final class HowTo {
         } else if (stack.is(CraftingContent.LOOSE_STONE)) {
             add(event, "loose_stone.light", SNEAK, USE);
             add(event, "loose_stone", USE);
-        } else if (stack.is(CraftingContent.FLINT_FLAKE)) {
-            add(event, "flint_flake", ATTACK);
+        } else if (stack.is(CraftingContent.CUTS_GRASS)) {
+            add(event, "cuts_grass", ATTACK);
         } else if (stack.is(CraftingContent.HAND_AXE)) {
             add(event, "hand_axe", ATTACK);
         } else if (stack.is(ItemTags.SPEARS)) {
@@ -82,7 +82,7 @@ final class HowTo {
         }
         BlockState state = player.level().getBlockState(target.getBlockPos());
         if (state.is(CraftingContent.GIVES_FIBRE)) {
-            return player.getMainHandItem().is(CraftingContent.FLINT_FLAKE) && !knowledge.canUse(Discovery.CORD) ? line("cut", ATTACK) : null;
+            return player.getMainHandItem().is(CraftingContent.CUTS_GRASS) && !knowledge.canUse(Discovery.CORD) ? line("cut", ATTACK) : null;
         }
         if (TakeEmber.isPossible(state) && knowledge.canHappen(Discovery.CARRIED_FIRE)) {
             return line("ember", USE);

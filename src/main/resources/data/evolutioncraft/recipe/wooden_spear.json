@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "equipment",
-  "ingredients": ["minecraft:stick", "evolutioncraft:flint_flake"],
+  "ingredients": ["minecraft:stick", "#evolutioncraft:cuts_grass"],
   "result": {"id": "minecraft:wooden_spear"},
   "show_notification": false
 }

@@ -7,6 +7,7 @@
   "opens": [
     "evolutioncraft:cord",
     "evolutioncraft:basket",
-    "evolutioncraft:straw_bed"
+    "evolutioncraft:straw_bed",
+    "evolutioncraft:flint_knife"
   ]
 }

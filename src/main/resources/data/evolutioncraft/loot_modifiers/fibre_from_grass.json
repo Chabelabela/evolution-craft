@@ -4,7 +4,7 @@
     "type": "minecraft:all_of",
     "terms": [
       {"type": "minecraft:match_block", "blocks": "#evolutioncraft:gives_fibre"},
-      {"type": "minecraft:match_tool", "predicate": {"items": "evolutioncraft:flint_flake"}}
+      {"type": "minecraft:match_tool", "predicate": {"items": "#evolutioncraft:cuts_grass"}}
     ]
   },
   "table": "evolutioncraft:fibre"

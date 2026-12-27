@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": ["evolutioncraft:flint_flake", "evolutioncraft:cord"],
+  "result": {"id": "evolutioncraft:flint_knife"},
+  "show_notification": false
+}
