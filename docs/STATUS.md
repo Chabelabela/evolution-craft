@@ -1,6 +1,6 @@
 # Status
 
-_Updated 2026-12-26. Rewritten after every piece of work, never longer than 60 lines._
+_Updated 2026-12-27. Rewritten after every piece of work, never longer than 60 lines._
 
 ## Now
 
@@ -24,7 +24,7 @@ How it was checked:
 
 ## Next
 
-Build step 4, "Fire, cold and food" (sections 4 and 5 of `docs/superpowers/specs/2026-12-25-stone-age-design.md`): write the plan with the `writing-plans` skill, then build it. **It needs the owner's go-ahead first.** From then on you tell your tribe at the fire and not with a command. So far the others only see a red dot in their Chronicle when somebody tells something new. Proposal: the short line above the hotbar for them too. Thinking in the evening follows in step 6.
+Build step 4, "Fire, cold and food". The owner gave the go-ahead. The plan is `docs/superpowers/plans/2026-12-27-step-4-fire-cold-and-food.md`, with all code in it. Build it task by task: `git log` shows which tasks are done, one commit each. After that the owner decides about merging into `main`, and about step 5.
 
 ## Later
 
@@ -50,3 +50,4 @@ Build step 4, "Fire, cold and food" (sections 4 and 5 of `docs/superpowers/specs
 | 2026-12-25 | The owner had step 2 merged into `main`, decided that a discovery makes no sound, and gave the go-ahead for build step 3 |
 | 2026-12-26 | Build step 3 planned and built: shaping stone, cord, basket, thatch, spears and felling trees |
 | 2026-12-26 | The owner had step 3 merged into `main` and allowed Claude to accept Minecraft's EULA for tests. Tried the mod on a normal server with two real players |
+| 2026-12-27 | The owner gave the go-ahead for build step 4. Planned it. All of its code has run in a copy first |
