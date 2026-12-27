@@ -3790,7 +3790,7 @@ git add -A && git commit -m "feat: bring the first fire from the sky"
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/client/ChronicleScreen.java`, `fire/FireContent.java`, `fire/FirePitBlock.java`, `knowledge/Knowledge.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/chronicle_art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/Players.java`:
 
@@ -3953,12 +3953,12 @@ final class FireMenuTest {
              GroundTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:fire_menu/*'`
 Expected: `error: cannot find symbol`, because there's no `FireMenu`
 
-- [ ] **Step 3: Tell the others**
+- [x] **Step 3: Tell the others**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/knowledge/Knowledge.java`:
 
@@ -3989,7 +3989,7 @@ Expected: `error: cannot find symbol`, because there's no `FireMenu`
      }
 ```
 
-- [ ] **Step 4: Sit down at the fire**
+- [x] **Step 4: Sit down at the fire**
 
 Minecraft's menus already do what's needed here: the server knows who sits where, sends two numbers to the screen, and closes it when the player walks away or the fire pit is gone. This one just has no slots.
 
@@ -4158,7 +4158,7 @@ public final class FireMenu extends AbstractContainerMenu {
      protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean isPrecise) {
 ```
 
-- [ ] **Step 5: Share the cave wall**
+- [x] **Step 5: Share the cave wall**
 
 The Chronicle and the fire screen are painted on the same wall.
 
@@ -4363,7 +4363,7 @@ final class CaveWall {
 
 Run: `python3 tools/chronicle_art.py`
 
-- [ ] **Step 6: Add the fire screen**
+- [x] **Step 6: Add the fire screen**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/PaintedButton.java`:
 
@@ -4600,12 +4600,12 @@ final class FireScreen extends Screen implements MenuAccess<FireMenu> {
    "tooltip.evolutioncraft.flint_flake": "%s on grass: cut fibre",
 ```
 
-- [ ] **Step 7: See them pass**
+- [x] **Step 7: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 141 required tests passed`
 
-- [ ] **Step 8: Break it once**
+- [x] **Step 8: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -4616,7 +4616,7 @@ Expected: `BUILD SUCCESSFUL` and `All 141 required tests passed`
 | In `FireMenu.stillValid`, return `true` | `fire_menu/only_an_empty_hand_sits_down` |
 | In `FirePitBlock.useWithoutItem`, `!player.getMainHandItem().isEmpty()` to `false` | `fire_menu/only_an_empty_hand_sits_down` |
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: tell the tribe at the fire"

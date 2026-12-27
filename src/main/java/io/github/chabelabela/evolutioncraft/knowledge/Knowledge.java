@@ -57,11 +57,24 @@ public final class Knowledge {
         return true;
     }
 
+    /** What only this player knows, in the order in which it happened to them. */
+    public static List<ResourceKey<Discovery>> untold(Player player) {
+        PlayerKnowledge<ResourceKey<Discovery>> knowledge = of(player);
+        return knowledge.untold().stream().filter(discovery -> knowledge.state(discovery) == DiscoveryState.YOURS).toList();
+    }
+
     /** The player tells the tribe everything it hasn't heard yet. Returns what that was. */
     public static List<ResourceKey<Discovery>> tell(ServerPlayer player) {
-        List<ResourceKey<Discovery>> told = List.copyOf(player.getData(KnowledgeContent.UNTOLD));
+        List<ResourceKey<Discovery>> told = untold(player);
         change(player, of(player).tell());
         player.removeData(KnowledgeContent.UNTOLD);
+        if (!told.isEmpty()) {
+            Component chronicle = Component.keybind("key.evolutioncraft.chronicle");
+            Component news = told.size() == 1
+                    ? Component.translatable("message.evolutioncraft.told", player.getDisplayName(), Discovery.text(told.getFirst(), "title"), chronicle)
+                    : Component.translatable("message.evolutioncraft.told.several", player.getDisplayName(), told.size(), chronicle);
+            Tribes.of(player).playersOnline(player.level().getServer()).filter(other -> other != player).forEach(other -> other.sendOverlayMessage(news));
+        }
         return told;
     }
 

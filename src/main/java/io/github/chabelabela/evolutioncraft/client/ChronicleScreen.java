@@ -17,14 +17,8 @@ import org.jspecify.annotations.Nullable;
 
 /** A painted cave wall. On the left are the drawings, on the right the words for the chosen one, and at the bottom what's needed to end the age. */
 final class ChronicleScreen extends Screen {
-    private static final Identifier WALL = texture(EvolutionCraft.id("wall"));
-    private static final Identifier SHADOW = texture(EvolutionCraft.id("shadow"));
-    private static final Identifier CHOSEN = texture(EvolutionCraft.id("chosen"));
-    private static final Identifier NEW = texture(EvolutionCraft.id("new"));
-    private static final int DRAWING = 32;
-    private static final int CHARCOAL = 0xFF2B1C16;
-    private static final int FAINT_CHARCOAL = 0x502B1C16;
-    private static final int RED = 0xFF8A2C14;
+    private static final Identifier CHOSEN = CaveWall.texture(EvolutionCraft.id("chosen"));
+    private static final Identifier NEW = CaveWall.texture(EvolutionCraft.id("new"));
 
     /** Stays when the screen closes, so that it opens again in the same place. */
     private static @Nullable ResourceKey<Discovery> chosen;
@@ -43,10 +37,6 @@ final class ChronicleScreen extends Screen {
                 .findFirst().orElseGet(this::chosen).key();
     }
 
-    private static Identifier texture(Identifier name) {
-        return name.withPath(path -> "textures/gui/chronicle/" + path + ".png");
-    }
-
     private Entry chosen() {
         return this.content.entries().stream()
                 .filter(entry -> entry.key().equals(chosen))
@@ -60,7 +50,7 @@ final class ChronicleScreen extends Screen {
 
     @Override
     protected void init() {
-        this.margin = Math.max(12, this.width / 24);
+        this.margin = CaveWall.margin(this.width);
         this.neededY = this.height - this.margin - this.font.lineHeight * this.font.split(this.content.needed(), this.width - 2 * this.margin).size();
         int wallWidth = (this.width - 3 * this.margin) * 3 / 5;
         this.wordsX = 2 * this.margin + wallWidth;
@@ -70,8 +60,8 @@ final class ChronicleScreen extends Screen {
         // With some room around it, but so that every pixel of a drawing becomes a whole number of pixels on the screen.
         // It's never smaller than its own size, which just fits on a screen of 320 by 180.
         float pixel = 1F / this.minecraft.getWindow().getGuiScale();
-        float scale = Math.max(1, (int) (0.9F * Math.min(cellWidth, cellHeight) / DRAWING / pixel) * pixel);
-        float size = DRAWING * scale;
+        float scale = Math.max(1, (int) (0.9F * Math.min(cellWidth, cellHeight) / CaveWall.DRAWING / pixel) * pixel);
+        float size = CaveWall.DRAWING * scale;
         for (Entry entry : this.content.entries()) {
             int place = entry.discovery().place();
             // Nobody paints a cave in straight rows
@@ -94,9 +84,7 @@ final class ChronicleScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics) {
-        graphics.blit(GuiPipeline.TEXTURED, WALL, 0, 0, 0, 0, this.width, this.height, 512, 512);
-        graphics.blit(GuiPipeline.TEXTURED, SHADOW, 0, 0, 0, 0, this.width, this.height, 64, 64, 64, 64);
-        this.minecraft.gui.hud.extractDeferredSubtitles();
+        CaveWall.extract(graphics);
     }
 
     @Override
@@ -106,15 +94,15 @@ final class ChronicleScreen extends Screen {
         int wordsWidth = this.width - this.margin - this.wordsX;
         int y = this.margin + 8;
         if (entry.title() != null) {
-            y = graphics.textWithWordWrap(this.font, entry.title(), this.wordsX, y, wordsWidth, RED, false) + 5;
+            y = graphics.textWithWordWrap(this.font, entry.title(), this.wordsX, y, wordsWidth, CaveWall.RED, false) + 5;
         }
         for (Component words : entry.words()) {
-            y = graphics.textWithWordWrap(this.font, words, this.wordsX, y, wordsWidth, CHARCOAL, false) + 8;
+            y = graphics.textWithWordWrap(this.font, words, this.wordsX, y, wordsWidth, CaveWall.CHARCOAL, false) + 8;
         }
         if (entry.state() == DiscoveryState.TOLD) { // a stroke for every thought, in groups of five
             for (int i = 0; i < entry.discovery().thoughts(); i++) {
                 int x = this.wordsX + i * 8 + i / 5 * 6;
-                graphics.fill(x, y, x + 3, y + 12, i < entry.thoughts() ? RED : FAINT_CHARCOAL);
+                graphics.fill(x, y, x + 3, y + 12, i < entry.thoughts() ? CaveWall.RED : CaveWall.FAINT_CHARCOAL);
             }
             y += 20;
         }
@@ -122,7 +110,7 @@ final class ChronicleScreen extends Screen {
         for (int i = 0; i < entry.shapes().size(); i++) {
             drawShape(graphics, entry.shapes().get(i), this.wordsX + i * (Cells.SIZE + 1) * cell, y, cell);
         }
-        graphics.textWithWordWrap(this.font, this.content.needed(), this.margin, this.neededY, this.width - 2 * this.margin, CHARCOAL, false);
+        graphics.textWithWordWrap(this.font, this.content.needed(), this.margin, this.neededY, this.width - 2 * this.margin, CaveWall.CHARCOAL, false);
     }
 
     /** What has to be left of a stone, and behind it the whole stone. */
@@ -130,7 +118,7 @@ final class ChronicleScreen extends Screen {
         for (int y = 0; y < Cells.SIZE; y++) {
             for (int x = 0; x < Cells.SIZE; x++) {
                 if (Cells.STONE.has(x, y)) {
-                    graphics.fill(left + x * cell, top + y * cell, left + (x + 1) * cell, top + (y + 1) * cell, shape.has(x, y) ? CHARCOAL : FAINT_CHARCOAL);
+                    graphics.fill(left + x * cell, top + y * cell, left + (x + 1) * cell, top + (y + 1) * cell, shape.has(x, y) ? CaveWall.CHARCOAL : CaveWall.FAINT_CHARCOAL);
                 }
             }
         }
@@ -145,35 +133,28 @@ final class ChronicleScreen extends Screen {
         return super.keyPressed(event);
     }
 
-    /** Its picture shows the same drawing four times, side by side: as a smudge, half finished, finished, and with colour. */
     private static final class Drawing extends Button {
         private final Entry entry;
         private final float scale;
 
         private Drawing(Entry entry, int x, int y, float scale) {
-            super(x, y, Math.round(DRAWING * scale), Math.round(DRAWING * scale), entry.spoken(), button -> choose(entry), DEFAULT_NARRATION);
+            super(x, y, Math.round(CaveWall.DRAWING * scale), Math.round(CaveWall.DRAWING * scale), entry.spoken(), button -> choose(entry), DEFAULT_NARRATION);
             this.entry = entry;
             this.scale = scale;
         }
 
         @Override
         protected void extractContents(GuiGraphicsExtractor graphics) {
-            int stage = switch (this.entry.state()) {
-                case HIDDEN, HINTED -> 0;
-                case YOURS -> 1;
-                case TOLD -> 2;
-                case KNOWN -> 3;
-            };
             graphics.pose().pushMatrix();
             graphics.pose().translate(this.getX(), this.getY());
             graphics.pose().scale(this.scale);
-            graphics.blit(GuiPipeline.TEXTURED, texture(this.entry.key().identifier()), 0, 0, stage * DRAWING, 0, DRAWING, DRAWING, 4 * DRAWING, DRAWING);
+            CaveWall.extractDrawing(graphics, this.entry.key(), this.entry.state());
             boolean isChosen = this.entry.key().equals(chosen);
             if (isChosen || this.isHighlighted()) {
-                graphics.blit(GuiPipeline.TEXTURED, CHOSEN, 0, DRAWING, 0, 0, DRAWING, 6, DRAWING, 6, isChosen ? 0xFFFFFFFF : 0x70FFFFFF);
+                graphics.blit(GuiPipeline.TEXTURED, CHOSEN, 0, CaveWall.DRAWING, 0, 0, CaveWall.DRAWING, 6, CaveWall.DRAWING, 6, isChosen ? 0xFFFFFFFF : 0x70FFFFFF);
             }
             if (Seen.isNew(this.entry.key(), this.entry.state())) {
-                graphics.blit(GuiPipeline.TEXTURED, NEW, DRAWING - 3, 0, 0, 0, 6, 6, 6, 6);
+                graphics.blit(GuiPipeline.TEXTURED, NEW, CaveWall.DRAWING - 3, 0, 0, 0, 6, 6, 6, 6);
             }
             graphics.pose().popMatrix();
         }

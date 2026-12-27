@@ -40,6 +40,7 @@ final class GameTests {
             ContentTest.class,
             DimensionsTest.class,
             FellingTest.class,
+            FireMenuTest.class,
             FlintCoreTest.class,
             GroundTest.class,
             KnowledgeTest.class,

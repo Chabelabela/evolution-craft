@@ -8,12 +8,16 @@ import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.tribe.Tribe;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
 import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,6 +59,14 @@ final class Players {
         BlockPos pos = helper.absolutePos(block);
         BlockHitResult hit = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(point), side, pos, false);
         player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
+    }
+
+    /** Every line that has been shown above this player's hotbar, by its name in the language file. */
+    static List<String> linesAboveTheHotbar(ServerPlayer player) {
+        return ((EmbeddedChannel) player.connection.getConnection().channel()).outboundMessages().stream()
+                .filter(packet -> packet instanceof ClientboundSystemChatPacket(Component _, boolean overlay) && overlay)
+                .map(packet -> ((TranslatableContents) ((ClientboundSystemChatPacket) packet).content().getContents()).getKey())
+                .toList();
     }
 
     /** The player's tribe, as it comes back when the world is closed and opened again. */

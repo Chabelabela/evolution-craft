@@ -3,6 +3,7 @@
 
 Usage: python3 tools/chronicle_art.py      (writes into src/main/resources, and the results are committed)
 """
+import json
 import math
 import random
 from array import array
@@ -342,6 +343,11 @@ def marks():
     save("chronicle/chosen", colour(RED, rough(chosen, dice, 0.6)).crop((0, 0, 32, 6)))
     new = mask([circle(3, 3, 0.9, 1.8)])
     save("chronicle/new", colour(RED, rough(new, dice, 0.85)).crop((0, 0, 6, 6)))
+    # The line around a button. It's white, so that the button can choose the colour, and only its middle part is repeated
+    frame = mask([curve("3,2.5 8,1.6 14,2.2 20,1.8 26,2.4 29,2.2 30.2,6 29.6,10 30,14 29.4,17.6 24,18.4 17,17.8 10,18.3 4,17.9 2,17 2.5,12 1.8,8 3,2.5", 1.4)])
+    save("sprites/chronicle/frame", colour("#ffffff", rough(frame, dice, 0.55)).crop((0, 0, 32, 20)))
+    (GUI / "sprites/chronicle/frame.png.mcmeta").write_text(
+        json.dumps({"gui": {"scaling": {"type": "nine_slice", "width": 32, "height": 20, "border": 8}}}, indent=2) + "\n")
 
 
 def button(name, outline, edge, face, shade, print_colour):

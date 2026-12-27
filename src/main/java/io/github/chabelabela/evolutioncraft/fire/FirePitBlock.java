@@ -100,6 +100,18 @@ public final class FirePitBlock extends BaseEntityBlock {
         return player instanceof ServerPlayer serverPlayer && pit.add(serverPlayer, stack) ? InteractionResult.SUCCESS_SERVER : InteractionResult.CONSUME;
     }
 
+    /** Sits down at it. */
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!player.getMainHandItem().isEmpty()) {
+            return InteractionResult.PASS;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            FireMenu.open(serverPlayer, pos);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effects, boolean isPrecise) {
         if (state.getValue(FIRE) == Stage.BURNING && entity instanceof LivingEntity) {

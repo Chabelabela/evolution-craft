@@ -9,6 +9,8 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -30,6 +32,7 @@ public final class FireContent {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EvolutionCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, EvolutionCraft.ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EvolutionCraft.ID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, EvolutionCraft.ID);
 
@@ -52,6 +55,8 @@ public final class FireContent {
             .noLootTable());
     static final Supplier<BlockEntityType<SmoulderingLog>> SMOULDERING_LOG_ENTITY = BLOCK_ENTITIES.register("smouldering_log",
             () -> new BlockEntityType<>(SmoulderingLog::new, SMOULDERING_LOG.get()));
+
+    public static final Supplier<MenuType<FireMenu>> FIRE_MENU = MENUS.register("fire", () -> new MenuType<>(FireMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     static final Supplier<DataComponentType<EmberItem.Life>> EMBER_LIFE = COMPONENTS.registerComponentType("ember_life", builder -> builder
             .persistent(EmberItem.Life.CODEC)
@@ -80,6 +85,7 @@ public final class FireContent {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        MENUS.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
         modBus.addListener(RegisterDataMapTypesEvent.class, event -> event.register(FUEL));
