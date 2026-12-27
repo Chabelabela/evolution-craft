@@ -503,7 +503,7 @@ git add -A && git commit -m "feat: count the time that passes, also while everyo
 - Create: `src/test/java/io/github/chabelabela/evolutioncraft/fire/FireTest.java`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/fire/Fire.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/test/java/io/github/chabelabela/evolutioncraft/fire/FireTest.java`:
 
@@ -611,12 +611,12 @@ class FireTest {
 }
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew test`
 Expected: `error: cannot find symbol`, because there's no `Fire`
 
-- [ ] **Step 3: Write the rules**
+- [x] **Step 3: Write the rules**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/fire/Fire.java`:
 
@@ -678,12 +678,12 @@ public record Fire(int wood, int glow, int rain) {
 }
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew test`
 Expected: `BUILD SUCCESSFUL`, 37 tests
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change in `Fire` | Must fail |
 |---|---|
@@ -694,7 +694,7 @@ Expected: `BUILD SUCCESSFUL`, 37 tests
 | In `after`, `raining && glowLeft > 0 ? this.rain + (int) ticks : 0` to `this.rain + (raining ? (int) ticks : 0)` | `itDriesAsSoonAsTheRainStops` |
 | In `burns`, `raining ? Math.min(ticks, STANDS_RAIN - this.rain) : ticks` to `ticks` | `foodCooksOnlyWhileItBurns` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the rules of a fire"
