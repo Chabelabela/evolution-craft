@@ -59,14 +59,17 @@ final class GameTests {
             EmberTest.class,
             FirePitTest.class,
             HomeTest.class,
+            NextLightningTest.class,
             PassingTimeTest.class);
+    /** These begin just before sunset. */
+    private static final List<Class<?>> IN_THE_EVENING = List.of(LightningTest.class);
 
     private GameTests() {
     }
 
     @SubscribeEvent
     static void registerFunctions(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, registry -> Stream.of(CLASSES, AT_ANY_TIME)
+        event.register(Registries.TEST_FUNCTION, registry -> Stream.of(CLASSES, AT_ANY_TIME, IN_THE_EVENING)
                 .forEach(classes -> forEachTest(classes, (name, test) -> registry.register(name, test))));
     }
 
@@ -74,6 +77,7 @@ final class GameTests {
     static void registerTests(RegisterGameTestsEvent event) {
         register(event, CLASSES, at(event, "morning"), false);
         register(event, AT_ANY_TIME, event.registerEnvironment(EvolutionCraft.id("any_time")), true);
+        register(event, IN_THE_EVENING, at(event, "evening"), true);
     }
 
     /** There's a function with this name that sets the clock. */

@@ -94,6 +94,18 @@ def bark(name, palette, seed):
     save_texture(f"block/{name}", image)
 
 
+def rings(name, palette, seed):
+    """The end of a trunk."""
+    dice = random.Random(seed)
+    image = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            ring = min(x, y, 15 - x, 15 - y)
+            shade = 0 if ring == 0 else 1 + (ring // 2 + (dice.random() < 0.25)) % 3
+            image.putpixel((x, y), rgba(palette[shade]))
+    save_texture(f"block/{name}", image)
+
+
 def pulse(name, spots, phases=(0, 1, 2, 1)):
     """Something that glows, now more and now less. Spots says how hot each pixel is, from 0 to 1. Everything else stays free."""
     image = Image.new("RGBA", (16, 16 * len(phases)))
@@ -514,7 +526,20 @@ save_json("models/block/flint_core", {"textures": {"particle": "evolutioncraft:b
 save_json("blockstates/flint_core", {"variants": {"": {"model": "evolutioncraft:block/flint_core"}}})
 
 bark("charred_log", CHARRED, seed=8)
+rings("charred_log_top", CHARRED, seed=9)
 pulse("glowing_cracks", cracks(seed=3))
+cube = {"from": [0, 0, 0], "to": [16, 16, 16]}
+sides = ("north", "south", "west", "east")
+charred = cube | {"faces": {side: {"texture": "#side", "cullface": side} for side in sides} | {end: {"texture": "#end", "cullface": end} for end in ("up", "down")}}
+glowing = cube | {"faces": {side: {"texture": "#cracks", "cullface": side} for side in sides}, "light_emission": 15}
+trunk = {"side": "charred_log", "end": "charred_log_top"}
+model("charred_log", trunk, [charred])
+model("smouldering_log", trunk | {"cracks": "glowing_cracks"}, [charred, glowing])
+save_json("blockstates/smouldering_log", {"variants": {
+    f"axis={axis},lit={lit}": {"model": f"evolutioncraft:block/{name}"} | angles
+    for lit, name in (("true", "smouldering_log"), ("false", "charred_log"))
+    for axis, angles in (("x", {"x": 90, "y": 90}), ("y", {}), ("z", {"x": 90}))
+}})
 
 # The fire pit: a ring of stones, the logs one by one, and what the fire looks like
 grain("ash", ASH, seed=10, stretch=0)

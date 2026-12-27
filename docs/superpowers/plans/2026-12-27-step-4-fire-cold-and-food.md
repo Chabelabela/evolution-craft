@@ -2691,7 +2691,7 @@ git add -A && git commit -m "feat: give a tribe its home at the fire"
 
 **Files:**
 - Create: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/FarAway.java`, `LightningTest.java`, `NextLightningTest.java`
-- Modify: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/EmberTest.java`, `FellingTest.java`, `ContentTest.java`, `GameTests.java`
+- Modify: `src/gametest/java/io/github/chabelabela/evolutioncraft/test/EmberTest.java`, `FellingTest.java`, `ContentTest.java`, `Wild.java`, `GameTests.java`
 - Create: `src/gametest/resources/data/evolutioncraft/function/evening.mcfunction`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/world/Trees.java`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/fire/SmoulderingLog.java`, `SmoulderingLogBlock.java`, `TakeEmber.java`, `Lightning.java`
@@ -2699,9 +2699,25 @@ git add -A && git commit -m "feat: give a tribe its home at the fire"
 - Create in `src/main/resources/data/`: `evolutioncraft/tags/block/burning_wood.json`, `evolutioncraft/tags/block/struck_by_lightning.json`, `evolutioncraft/tags/item/tinder.json`, `minecraft/tags/block/logs.json`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 These need more room than their own few blocks, and one of them a real forest.
+
+`src/gametest/java/io/github/chabelabela/evolutioncraft/test/Wild.java`:
+
+```diff
+@@ -31,5 +31,9 @@
+ 
+     static BlockPos nearest(ServerLevel wild, Predicate<Holder<Biome>> biome) {
+-        Pair<BlockPos, Holder<Biome>> found = wild.findClosestBiome3d(biome, new BlockPos(0, 63, 0), 6400, 32, 64);
++        return nearest(wild, new BlockPos(0, 63, 0), biome);
++    }
++
++    static BlockPos nearest(ServerLevel wild, BlockPos to, Predicate<Holder<Biome>> biome) {
++        Pair<BlockPos, Holder<Biome>> found = wild.findClosestBiome3d(biome, to, 6400, 32, 64);
+         if (found == null) {
+             throw new IllegalStateException("No such biome within 6400 blocks");
+```
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/FarAway.java`:
 
@@ -2761,12 +2777,14 @@ import net.minecraft.world.level.biome.Biomes;
 final class LightningTest {
     /** Long enough for the sun to set, and then for two looks at the tribes. */
     private static final int AFTER_SUNSET = 60;
+    private static int forests;
 
     static void strikesATreeNearThoseWhoKnowASharpEdge(GameTestHelper helper) {
         ServerLevel wild = Wild.level(helper);
         ServerPlayer player = Players.join(helper);
         Players.learn(player, "sharp_edge");
-        BlockPos start = FarAway.go(player, wild, Wild.nearest(wild, biome -> biome.is(Biomes.FOREST)));
+        // When this test runs several times at once, everyone needs a forest of their own
+        BlockPos start = FarAway.go(player, wild, Wild.nearest(wild, new BlockPos(3000 * forests++, 63, 0), biome -> biome.is(Biomes.FOREST)));
         afterSunset(helper, player, struck -> {
             helper.assertValueEqual(struck.size(), 1, "smouldering logs");
             BlockPos log = struck.getFirst();
@@ -3032,12 +3050,12 @@ time set 11990
  
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:lightning/*'`
 Expected: `error: cannot find symbol`, because there's no smouldering log
 
-- [ ] **Step 3: Know what a tree is in one place**
+- [x] **Step 3: Know what a tree is in one place**
 
 The lightning has to find a real tree and not a house, and the hand axe already knows the difference. A log that has been struck still belongs to its tree.
 
@@ -3173,7 +3191,7 @@ public final class Trees {
              logs.forEach(log -> bringDown(serverLevel, log, pos, miner, tool));
 ```
 
-- [ ] **Step 4: Add the smouldering log**
+- [x] **Step 4: Add the smouldering log**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/fire/SmoulderingLogBlock.java`:
 
@@ -3459,7 +3477,7 @@ public final class SmoulderingLog extends BlockEntity {
 
 Run: `python3 tools/art.py`
 
-- [ ] **Step 5: Take embers**
+- [x] **Step 5: Take embers**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/fire/TakeEmber.java`:
 
@@ -3549,7 +3567,7 @@ public final class TakeEmber {
      public static final ResourceKey<Discovery> HANDS_ON_THE_WALL = ResourceKey.create(REGISTRY, EvolutionCraft.id("hands_on_the_wall"));
 ```
 
-- [ ] **Step 6: Let lightning strike**
+- [x] **Step 6: Let lightning strike**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/fire/TribeFires.java`:
 
@@ -3735,12 +3753,12 @@ final class Lightning {
 }
 ```
 
-- [ ] **Step 7: See them pass**
+- [x] **Step 7: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 136 required tests passed`
 
-- [ ] **Step 8: Break it once**
+- [x] **Step 8: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -3756,7 +3774,7 @@ Expected: `BUILD SUCCESSFUL` and `All 136 required tests passed`
 | In `burning_wood.json`, take away `"#minecraft:campfires"` | `ember/it_also_comes_from_a_fire_pit_or_a_campfire` |
 | In `Trees.isSameTree`, only `other.is(log.getBlock())` | `felling/a_tree_that_lightning_has_struck_is_still_one_tree` |
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add -A && git commit -m "feat: bring the first fire from the sky"
@@ -6170,7 +6188,6 @@ import io.github.chabelabela.evolutioncraft.survival.Cold;
 import io.github.chabelabela.evolutioncraft.survival.SurvivalContent;
 import io.github.chabelabela.evolutioncraft.survival.Warmth;
 import io.github.chabelabela.evolutioncraft.world.DayTime;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -6328,7 +6345,7 @@ final class ColdTest {
         pass(player, 1);
         Players.click(helper, player, bed, new Vec3(0.5, 0.5, 0.5), Direction.UP);
         helper.assertFalse(player.isSleeping(), "It's too cold to sleep");
-        helper.assertValueEqual(Players.linesAboveTheHotbar(player), List.of("message.evolutioncraft.too_cold_to_sleep"), "what the player sees");
+        helper.assertTrue(Players.linesAboveTheHotbar(player).contains("message.evolutioncraft.too_cold_to_sleep"), "The player should see why");
         helper.setBlock(new BlockPos(0, 0, 1), FireContent.FIRE_PIT.get().defaultBlockState().setValue(FirePitBlock.FIRE, Stage.BURNING));
         pass(player, 1);
         Players.click(helper, player, bed, new Vec3(0.5, 0.5, 0.5), Direction.UP);

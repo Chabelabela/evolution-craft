@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,lit=true": {
+      "model": "evolutioncraft:block/smouldering_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,lit=true": {
+      "model": "evolutioncraft:block/smouldering_log"
+    },
+    "axis=z,lit=true": {
+      "model": "evolutioncraft:block/smouldering_log",
+      "x": 90
+    },
+    "axis=x,lit=false": {
+      "model": "evolutioncraft:block/charred_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,lit=false": {
+      "model": "evolutioncraft:block/charred_log"
+    },
+    "axis=z,lit=false": {
+      "model": "evolutioncraft:block/charred_log",
+      "x": 90
+    }
+  }
+}

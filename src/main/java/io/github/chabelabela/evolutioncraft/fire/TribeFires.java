@@ -3,13 +3,17 @@ package io.github.chabelabela.evolutioncraft.fire;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.tribe.Home;
+import io.github.chabelabela.evolutioncraft.tribe.Tribe;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
+import java.util.HashSet;
+import java.util.Set;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
-/** What a tribe has to do with its fires: which of them is its home, and what they teach. */
+/** What a tribe has to do with its fires: which of them is its home, whether one is left, and what they teach. */
 final class TribeFires {
     /** This near to the old one, a new fire pit takes the place of a home that was destroyed. */
     private static final int SAME_PLACE = 8;
@@ -19,7 +23,11 @@ final class TribeFires {
 
     /** A player has lit this one. Their tribe lives at the first one. */
     static void lit(ServerPlayer player, GlobalPos pos) {
-        if (Home.of(Tribes.of(player)).isEmpty()) {
+        Tribe tribe = Tribes.of(player);
+        Set<GlobalPos> fires = new HashSet<>(tribe.getData(FireContent.FIRES));
+        fires.add(pos);
+        tribe.setData(FireContent.FIRES, fires);
+        if (Home.of(tribe).isEmpty()) {
             makeHome(player, pos);
         }
     }
@@ -39,6 +47,22 @@ final class TribeFires {
         Home.move(Tribes.of(player), pos);
         player.sendOverlayMessage(Component.translatable("message.evolutioncraft.home"));
         return true;
+    }
+
+    /** Whether one of the fires that the tribe has lit is still alive. */
+    static boolean isAnyAlive(MinecraftServer server, Tribe tribe) {
+        Set<GlobalPos> fires = new HashSet<>(tribe.getData(FireContent.FIRES));
+        fires.removeIf(pos -> !isAlive(server.getLevel(pos.dimension()), pos));
+        tribe.setData(FireContent.FIRES, fires);
+        return !fires.isEmpty();
+    }
+
+    private static boolean isAlive(ServerLevel level, GlobalPos pos) {
+        if (level == null || !(level.getBlockEntity(pos.pos()) instanceof FirePit pit)) {
+            return false;
+        }
+        pit.passTime(level); // nobody may have been near it for days
+        return !pit.fire().isOut();
     }
 
     /** Whoever lives at this fire has seen how it lives. */

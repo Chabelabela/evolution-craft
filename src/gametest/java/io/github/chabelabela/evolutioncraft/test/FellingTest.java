@@ -1,6 +1,7 @@
 package io.github.chabelabela.evolutioncraft.test;
 
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
+import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
@@ -46,6 +47,15 @@ final class FellingTest {
         cut(helper, player);
         assertGone(helper, CUT, CUT.above());
         helper.assertBlockPresent(Blocks.BIRCH_LOG, BRANCH);
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void aTreeThatLightningHasStruckIsStillOneTree(GameTestHelper helper) {
+        ServerPlayer player = woodcutter(helper);
+        growTree(helper);
+        helper.setBlock(CUT.above(), FireContent.SMOULDERING_LOG.get());
+        cut(helper, player);
+        assertGone(helper, CUT, CUT.above(), BRANCH);
         Players.leaveAndSucceed(helper, player);
     }
 

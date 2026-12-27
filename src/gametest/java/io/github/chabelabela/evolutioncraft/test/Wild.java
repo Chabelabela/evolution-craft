@@ -30,7 +30,11 @@ final class Wild {
     }
 
     static BlockPos nearest(ServerLevel wild, Predicate<Holder<Biome>> biome) {
-        Pair<BlockPos, Holder<Biome>> found = wild.findClosestBiome3d(biome, new BlockPos(0, 63, 0), 6400, 32, 64);
+        return nearest(wild, new BlockPos(0, 63, 0), biome);
+    }
+
+    static BlockPos nearest(ServerLevel wild, BlockPos to, Predicate<Holder<Biome>> biome) {
+        Pair<BlockPos, Holder<Biome>> found = wild.findClosestBiome3d(biome, to, 6400, 32, 64);
         if (found == null) {
             throw new IllegalStateException("No such biome within 6400 blocks");
         }
