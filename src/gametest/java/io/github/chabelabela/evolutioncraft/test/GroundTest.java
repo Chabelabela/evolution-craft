@@ -38,11 +38,11 @@ final class GroundTest {
         helper.succeed();
     }
 
-    /** About 14 in 9 chunks of badlands, and 6 in 25 chunks around a river. */
+    /** About 10 in 9 chunks of badlands, and 4 in 81 chunks around a river. Often there are many in one place and none in the next. */
     static void redOchreLiesInBadlandsAndByRivers(GameTestHelper helper) {
         ServerLevel wild = Wild.level(helper);
         List<BlockPos> inBadlands = find(wild, Wild.ground(wild, Wild.nearest(wild, biome -> biome.is(BiomeTags.IS_BADLANDS)), 1).toList(), WorldContent.RED_OCHRE);
-        List<BlockPos> byRiver = find(wild, Wild.ground(wild, Wild.nearest(wild, biome -> biome.is(BiomeTags.IS_RIVER)), 2).toList(), WorldContent.RED_OCHRE);
+        List<BlockPos> byRiver = find(wild, Wild.ground(wild, Wild.nearest(wild, biome -> biome.is(BiomeTags.IS_RIVER)), 4).toList(), WorldContent.RED_OCHRE);
         assertAtLeast(helper, 4, inBadlands, "red ochre in badlands");
         assertAtLeast(helper, 1, byRiver, "red ochre by a river");
         for (BlockPos ochre : byRiver) {

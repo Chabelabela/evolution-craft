@@ -6911,7 +6911,7 @@ git add -A && git commit -m "feat: make the cold dangerous, and fires and clothe
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/survival/RawFood.java`
 - Create in `src/main/resources/data/evolutioncraft/`: `worldgen/placed_feature/berries.json`, `neoforge/biome_modifier/berries.json`, `tags/worldgen/biome/has_berries.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/FoodTest.java`:
 
@@ -6992,12 +6992,12 @@ final class FoodTest {
              HidesTest.class,
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:food/*'`
 Expected: `2 required tests failed`. `cooked_food_is_safe` passes already, because it always was.
 
-- [ ] **Step 3: Make raw food a gamble**
+- [x] **Step 3: Make raw food a gamble**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/survival/RawFood.java`:
 
@@ -7039,7 +7039,7 @@ final class RawFood {
 }
 ```
 
-- [ ] **Step 4: Let berries grow in more places**
+- [x] **Step 4: Let berries grow in more places**
 
 As often as Minecraft's rare berries in taigas.
 
@@ -7160,12 +7160,12 @@ When something new grows in a biome, everything else there moves to other places
          assertAtLeast(helper, 1, byRiver, "red ochre by a river");
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 164 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -7173,7 +7173,7 @@ Expected: `BUILD SUCCESSFUL` and `All 164 required tests passed`
 | In `RawFood`, 600 ticks to 300 | `food/raw_meat_and_fish_are_a_gamble` |
 | In `has_berries.json`, take away `"minecraft:plains"` | `food/berries_grow_in_plains_and_forests_too` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: make raw food a gamble, and let berries grow in more places"

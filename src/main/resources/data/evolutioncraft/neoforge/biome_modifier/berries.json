@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#evolutioncraft:has_berries",
+  "features": "evolutioncraft:berries",
+  "step": "vegetal_decoration"
+}
