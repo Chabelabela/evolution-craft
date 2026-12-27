@@ -6,13 +6,16 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.FunctionGameTestInstance;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestData;
+import net.minecraft.gametest.framework.TestEnvironmentDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -23,11 +26,12 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 /**
- * Every method in {@link #CLASSES} that takes only a GameTestHelper and isn't private is a test, named after the class and the method.
+ * Every method in these classes that takes only a GameTestHelper and isn't private is a test, named after the class and the method.
  * They only exist in development. Run them with ./gradlew runGameTestServer.
  */
 @EventBusSubscriber(modid = EvolutionCraft.ID)
 final class GameTests {
+    /** These begin in the morning, long before lightning could strike. */
     private static final List<Class<?>> CLASSES = List.of(
             BanishedTest.class,
             BasketAndThatchTest.class,
@@ -50,28 +54,40 @@ final class GameTests {
             ToolsTest.class,
             TribesTest.class,
             WorldOriginTest.class);
+    /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
+    private static final List<Class<?>> AT_ANY_TIME = List.of(PassingTimeTest.class);
 
     private GameTests() {
     }
 
     @SubscribeEvent
     static void registerFunctions(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, registry -> forEachTest((name, test) -> registry.register(name, test)));
+        event.register(Registries.TEST_FUNCTION, registry -> Stream.of(CLASSES, AT_ANY_TIME)
+                .forEach(classes -> forEachTest(classes, (name, test) -> registry.register(name, test))));
     }
 
     @SubscribeEvent
     static void registerTests(RegisterGameTestsEvent event) {
-        var environment = event.registerEnvironment(EvolutionCraft.id("plain"));
+        register(event, CLASSES, at(event, "morning"), false);
+        register(event, AT_ANY_TIME, event.registerEnvironment(EvolutionCraft.id("any_time")), true);
+    }
+
+    /** There's a function with this name that sets the clock. */
+    private static Holder<TestEnvironmentDefinition<?>> at(RegisterGameTestsEvent event, String time) {
+        return event.registerEnvironment(EvolutionCraft.id(time), new TestEnvironmentDefinition.Functions(Optional.of(EvolutionCraft.id(time)), Optional.empty()));
+    }
+
+    private static void register(RegisterGameTestsEvent event, List<Class<?>> classes, Holder<TestEnvironmentDefinition<?>> environment, boolean openSky) {
         // Every test gets an empty area of 5 by 5 by 5 blocks. Outside of it the world may stand still.
         // 16 blocks between tests, so that creatures and items from one don't end up in another
         var data = new TestData<>(environment, Level.OVERWORLD, EvolutionCraft.id("empty"),
-                200, 1, true, Rotation.NONE, false, 1, 1, false, 16);
-        forEachTest((name, test) -> event.registerTest(name,
+                200, 1, true, Rotation.NONE, false, 1, 1, openSky, 16);
+        forEachTest(classes, (name, test) -> event.registerTest(name,
                 new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, name), data)));
     }
 
-    private static void forEachTest(BiConsumer<Identifier, Consumer<GameTestHelper>> action) {
-        for (Class<?> type : CLASSES) {
+    private static void forEachTest(List<Class<?>> classes, BiConsumer<Identifier, Consumer<GameTestHelper>> action) {
+        for (Class<?> type : classes) {
             Stream.of(type.getDeclaredMethods())
                     .filter(method -> List.of(method.getParameterTypes()).equals(List.of(GameTestHelper.class)))
                     .filter(method -> !Modifier.isPrivate(method.getModifiers()) && !method.isSynthetic())

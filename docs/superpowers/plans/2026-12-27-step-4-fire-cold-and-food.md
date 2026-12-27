@@ -180,7 +180,7 @@ The tests need control over the time of day too. So there are now two kinds: tho
 - Create: `src/gametest/resources/data/evolutioncraft/function/morning.mcfunction`
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/world/DayTime.java`, `PassingTime.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 Test environments are registered so early that the game has no clock yet. That's why a function sets the time.
 
@@ -375,12 +375,12 @@ final class PassingTimeTest {
 }
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:passing_time/*'`
 Expected: `error: cannot find symbol`, because there's no `DayTime` and no `PassingTime`
 
-- [ ] **Step 3: Count the time**
+- [x] **Step 3: Count the time**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/world/DayTime.java`:
 
@@ -478,12 +478,12 @@ public final class PassingTime extends SavedData {
 }
 ```
 
-- [ ] **Step 4: See them pass**
+- [x] **Step 4: See them pass**
 
 Run: `./gradlew runGameTestServer`
 Expected: `All 105 required tests passed`
 
-- [ ] **Step 5: Break it once**
+- [x] **Step 5: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -491,7 +491,7 @@ Expected: `All 105 required tests passed`
 | In `PassingTime`, take away `this.ahead = aheadNow;` where the clock was put back | `passing_time/never_goes_back` |
 | In `DayTime`, `now(level) >= NIGHTFALL` to `>` | `passing_time/knows_the_time_of_day` |
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: count the time that passes, also while everyone sleeps"
