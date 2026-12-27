@@ -4,7 +4,7 @@ _Updated 2026-12-27. Rewritten after every piece of work, never longer than 60 l
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 4 of 9 are done.** Steps 1 to 3 are in `main`. Step 4, "Fire, cold and food", is on the work branch and waits for the owner's word to merge it.
+Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 4 are done and in `main`.** The newest is step 4, "Fire, cold and food".
 
 New in step 4 (README, "The first evening", says how it plays):
 
@@ -15,8 +15,6 @@ New in step 4 (README, "The first evening", says how it plays):
 - Animals already leave hides, otherwise there would be no clothes until step 5.
 - `think` still stands in for the evenings at the fire, which come with step 6.
 
-**A mistake from step 3 is still in `main`:** it rains through thatch roofs there. Step 4 corrects it.
-
 How it was checked:
 
 - 165 tests in the game and 50 plain ones pass, here and on GitHub. Each new rule was taken away once, to see that a test notices.
@@ -26,7 +24,7 @@ How it was checked:
 
 ## Next
 
-The owner sent a video as the model for the survival part. It's compared with ours in `docs/GAME_DESIGN.md`, "Survival", with a proposal for each point. **Don't plan step 5 before the owner has decided about that,** because it changes how animals work. Then: change the spec, get the owner's OK for it, plan step 5. The owner also still decides about merging step 4 into `main`.
+The owner sent a video as the model for the survival part and agreed to what we take from it: `docs/GAME_DESIGN.md`, "Survival". The owner also gave the go-ahead for step 5, "Animals". First write those additions into the Stone Age spec, because they change how animals work (section 6) and add two build steps (section 17). Then plan step 5 and build it.
 
 ## Later
 
@@ -56,4 +54,4 @@ The owner sent a video as the model for the survival part. It's compared with ou
 | 2026-12-26 | The owner had step 3 merged into `main` and allowed Claude to accept Minecraft's EULA for tests. Tried the mod on a normal server with two real players |
 | 2026-12-27 | The owner gave the go-ahead for build step 4. Planned it. All of its code has run in a copy first |
 | 2026-12-27 | Build step 4 built: fire, home, telling at the fire, cold, hides and food. Tried on a server with two real players |
-| 2026-12-27 | The owner sent a video as the model for the survival part. Compared it with ours, nothing built for it yet |
+| 2026-12-27 | The owner sent a video as the model for the survival part and agreed to what we take from it. Step 4 merged into `main`, go-ahead for step 5 |

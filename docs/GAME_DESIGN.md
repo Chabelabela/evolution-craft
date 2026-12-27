@@ -49,9 +49,9 @@ Step 3 is the part that plays like a research tree. It grows with the ages: the 
 
 The owner's model for the survival part is a video of 68 seconds: ["I added Extreme realism to Minecraft!"](https://www.instagram.com/reel/DhdkbKQSauO/) by mynekraft01. In the owner's words: "it is what I want for the survival part, but ours will be better because we have lore and more features."
 
-What the video shows, in its order, and what we have after build step 4. **The last column is only proposed. The owner hasn't approved it, so don't build it yet.**
+What the video shows, in its order, and what we have after build step 4. The owner agreed to the last column on 2026-12-27.
 
-| The video | Ours after step 4 | Proposed |
+| The video | Ours after step 4 | Decided |
 |---|---|---|
 | Punching a tree costs health, and the tree doesn't notice | Bare hands do nothing to a tree | 0.1: it hurts too |
 | Gravel hides flint. One hit on a rock splits it into two blades | Flint lies on the ground, and gravel gives it as in Minecraft. You shape it strike by strike | Keep ours |
@@ -70,7 +70,7 @@ What the video shows, in its order, and what we have after build step 4. **The l
 | The flint axe snaps, and you start again | Tools wear out and break | Keep ours |
 | It works on the ender dragon too | No dragon, by rule 6 | Leave out |
 
-Three of these would change the approved spec of version 0.1: its section 13 leaves out seasons and food that spoils, its section 6 lets animals drop their things at once, and thirst isn't in it at all.
+How each of these works in version 0.1 belongs into the Stone Age spec.
 
 ### The Chronicle
 
@@ -156,7 +156,8 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-26 | The hand axe cuts one log as fast as Minecraft's wooden axe. It hits 1.2 times per second, the flake and the scraper 2 times | Default | The spec only gives uses and damage |
 | 2026-12-26 | Ferns and dry grass give fibre too | Default | They look like something you could twist |
 | 2026-12-26 | Thatch and baskets burn. A basket that's broken drops what was in it | Default | Thatch burns like Minecraft's hay |
-| 2026-12-27 | The survival part follows the video "I added Extreme realism to Minecraft!", only better, because of the story and the other features | Owner | See Survival. What comes in which version is still open |
+| 2026-12-27 | The survival part follows the video "I added Extreme realism to Minecraft!", only better, because of the story and the other features | Owner | See Survival |
+| 2026-12-27 | What the video adds comes in as proposed: trees that tip over, a knife and an axe with a handle, cutting up animals, thirst, food that spoils and seasons in version 0.1, crops by season in 0.2, ore in crumbs and the cleaver with the metals | Accepted | Two more build steps for 0.1. The Stone Age spec says how it works |
 | 2026-12-27 | When somebody tells the tribe something new, the others get a short line about it above the hotbar, without a sound | Default | The spec doesn't say how they notice |
 | 2026-12-27 | The first fire a tribe lights becomes its home, and a line says so to everyone in the tribe. At another fire you can move there with a button, but not where another tribe lives. Who joins a tribe comes to its home | Default | Nobody should lose their home to a click of somebody else |
 | 2026-12-27 | Telling needs a burning fire. If it only glows, it needs wood first | Default | The spec says "at your burning home fire" |
