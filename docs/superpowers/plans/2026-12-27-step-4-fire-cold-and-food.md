@@ -2261,7 +2261,7 @@ git add -A && git commit -m "feat: add the fire pit, embers and cooking"
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/tribe/Tribes.java`, `fire/FirePit.java`, `fire/FirePitBlock.java`, `knowledge/Discovery.java`, `EvolutionCraft.java`
 - Modify: `src/main/resources/assets/evolutioncraft/lang/en_us.json`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/HomeTest.java`:
 
@@ -2387,12 +2387,12 @@ final class HomeTest {
  
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:home/*'`
 Expected: `error: cannot find symbol`, because there's no `Home`
 
-- [ ] **Step 3: Remember where a tribe lives**
+- [x] **Step 3: Remember where a tribe lives**
 
 The home is a place and not a fire pit, so it stays when the fire pit is gone.
 
@@ -2502,7 +2502,7 @@ public final class Home {
          CraftingContent.register(modBus);
 ```
 
-- [ ] **Step 4: Let the fire make it**
+- [x] **Step 4: Let the fire make it**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/fire/TribeFires.java`:
 
@@ -2664,12 +2664,12 @@ The fire remembers when it was lit. If it's still alive when the sun rises, and 
    "message.evolutioncraft.how.finish": "Hold %s to finish it",
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 125 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -2681,7 +2681,7 @@ Expected: `BUILD SUCCESSFUL` and `All 125 required tests passed`
 | In `TribeFires.livedThroughTheNight`, take away the filter `Home.isNear` | `home/a_fire_that_lives_through_the_night_teaches_how_it_lives` |
 | In `FirePit.passTime`, take away `&& this.litAt <= sunrise - (DayTime.DAY - DayTime.DARK)` | `home/a_fire_that_was_lit_at_night_does_not` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: give a tribe its home at the fire"

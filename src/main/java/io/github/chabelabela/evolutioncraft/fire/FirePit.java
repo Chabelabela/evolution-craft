@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.fire;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.chabelabela.evolutioncraft.fire.FirePitBlock.Stage;
+import io.github.chabelabela.evolutioncraft.world.DayTime;
 import io.github.chabelabela.evolutioncraft.world.PassingTime;
 import java.util.Arrays;
 import java.util.Optional;
@@ -10,6 +11,7 @@ import java.util.OptionalInt;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
@@ -58,8 +60,9 @@ public final class FirePit extends BlockEntity {
     private final NonNullList<ItemStack> food = NonNullList.withSize(PLACES, ItemStack.EMPTY);
     private final int[] cooked = new int[PLACES];
     private Fire fire = Fire.NONE;
-    /** In passing time: up to when we know what happened here. */
+    /** In passing time: up to when we know what happened here, and when it was lit. */
     private long knownUntil;
+    private long litAt;
 
     public FirePit(BlockPos pos, BlockState state) {
         super(FireContent.FIRE_PIT_ENTITY.get(), pos, state);
@@ -127,8 +130,10 @@ public final class FirePit extends BlockEntity {
             return false;
         }
         this.burn(this.fire.lit());
+        this.litAt = this.knownUntil;
         this.setChanged();
         level.playSound(null, this.worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4F, 0.8F + 0.4F * level.getRandom().nextFloat());
+        TribeFires.lit(player, new GlobalPos(level.dimension(), this.worldPosition));
         return true;
     }
 
@@ -149,6 +154,10 @@ public final class FirePit extends BlockEntity {
         this.burn(this.fire.after(now - before, raining));
         if (raining && this.fire.isOut()) {
             level.playSound(null, this.worldPosition, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 0.7F, 1.6F + 0.8F * level.getRandom().nextFloat());
+        }
+        long sunrise = now - DayTime.now(level);
+        if (before < sunrise && this.litAt <= sunrise - (DayTime.DAY - DayTime.DARK) && !this.fire.isOut()) {
+            TribeFires.livedThroughTheNight(level, new GlobalPos(level.dimension(), this.worldPosition));
         }
     }
 
@@ -220,6 +229,7 @@ public final class FirePit extends BlockEntity {
         output.putIntArray("cooked", this.cooked);
         output.store("fire", FIRE, this.fire);
         output.putLong("known_until", this.knownUntil);
+        output.putLong("lit_at", this.litAt);
     }
 
     @Override
@@ -230,6 +240,7 @@ public final class FirePit extends BlockEntity {
         System.arraycopy(input.getIntArray("cooked").map(cooked -> Arrays.copyOf(cooked, PLACES)).orElseGet(() -> new int[PLACES]), 0, this.cooked, 0, PLACES);
         this.fire = input.read("fire", FIRE).orElse(Fire.NONE);
         this.knownUntil = input.getLongOr("known_until", 0);
+        this.litAt = input.getLongOr("lit_at", 0);
     }
 
     @Override

@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.fire;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -124,6 +125,14 @@ public final class FirePitBlock extends BaseEntityBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return context.getLevel().getFluidState(context.getClickedPos()).isEmpty() ? this.defaultBlockState() : null;
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, by, stack);
+        if (by instanceof ServerPlayer player) {
+            TribeFires.built(player, new GlobalPos(level.dimension(), pos));
+        }
     }
 
     @Override

@@ -30,6 +30,7 @@ public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Dis
 
     public static final ResourceKey<Discovery> SHARP_EDGE = ResourceKey.create(REGISTRY, EvolutionCraft.id("sharp_edge"));
     public static final ResourceKey<Discovery> CORD = ResourceKey.create(REGISTRY, EvolutionCraft.id("cord"));
+    public static final ResourceKey<Discovery> KINDLING = ResourceKey.create(REGISTRY, EvolutionCraft.id("kindling"));
     public static final ResourceKey<Discovery> HANDS_ON_THE_WALL = ResourceKey.create(REGISTRY, EvolutionCraft.id("hands_on_the_wall"));
 
     static final Codec<Discovery> CODEC = RecordCodecBuilder.<Discovery>create(instance -> instance.group(

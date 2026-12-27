@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import io.github.chabelabela.evolutioncraft.knowledge.KnowledgeContent;
+import io.github.chabelabela.evolutioncraft.tribe.TribeContent;
 import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +26,7 @@ public final class EvolutionCraft {
 
     public EvolutionCraft(IEventBus modBus) {
         WorldContent.register(modBus);
+        TribeContent.register(modBus);
         KnowledgeContent.register(modBus);
         CraftingContent.register(modBus);
         FireContent.register(modBus);

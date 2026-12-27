@@ -58,6 +58,7 @@ final class GameTests {
     private static final List<Class<?>> AT_ANY_TIME = List.of(
             EmberTest.class,
             FirePitTest.class,
+            HomeTest.class,
             PassingTimeTest.class);
 
     private GameTests() {

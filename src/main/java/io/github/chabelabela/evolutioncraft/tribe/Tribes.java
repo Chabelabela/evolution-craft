@@ -5,6 +5,7 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -24,6 +25,10 @@ public final class Tribes extends SavedData {
 
     private static Tribes in(MinecraftServer server) {
         return server.getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    public static Stream<Tribe> all(MinecraftServer server) {
+        return in(server).all.stream();
     }
 
     public static Tribe of(ServerPlayer player) {
