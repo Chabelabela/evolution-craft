@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "evolutioncraft:hide/fox"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "evolutioncraft:hide/fox"
+      }
+    ]
+  }
+}

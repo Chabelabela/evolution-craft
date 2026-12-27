@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "evolutioncraft:raw_meat",
+  "result": {"id": "evolutioncraft:cooked_meat"},
+  "cookingtime": 600,
+  "experience": 0,
+  "show_notification": false
+}

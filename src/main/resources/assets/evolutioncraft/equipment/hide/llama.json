@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "evolutioncraft:hide/llama"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "evolutioncraft:hide/llama"
+      }
+    ]
+  }
+}

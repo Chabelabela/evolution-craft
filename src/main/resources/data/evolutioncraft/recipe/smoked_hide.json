@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:campfire_cooking",
+  "type": "evolutioncraft:smoking_keeps_fur",
   "category": "misc",
   "ingredient": "evolutioncraft:scraped_hide",
   "result": {"id": "evolutioncraft:smoked_hide"},

@@ -1,6 +1,111 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolutioncraft:item/hide_cloak"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "evolutioncraft:fur",
+    "cases": [
+      {
+        "when": "camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/camel"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/cow"
+        }
+      },
+      {
+        "when": "donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/donkey"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/fox"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/goat"
+        }
+      },
+      {
+        "when": "horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/horse"
+        }
+      },
+      {
+        "when": "llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/llama"
+        }
+      },
+      {
+        "when": "mammoth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/mammoth"
+        }
+      },
+      {
+        "when": "mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/mooshroom"
+        }
+      },
+      {
+        "when": "mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/mule"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/pig"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/sheep"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_cloak/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "evolutioncraft:item/hide_cloak"
+    }
   }
 }

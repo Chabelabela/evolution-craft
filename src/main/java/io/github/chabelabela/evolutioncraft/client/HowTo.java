@@ -1,6 +1,7 @@
 package io.github.chabelabela.evolutioncraft.client;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.animals.Fur;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.crafting.FlintCore;
 import io.github.chabelabela.evolutioncraft.crafting.ShapesMade;
@@ -60,6 +61,9 @@ final class HowTo {
             add(event, "ember", USE);
         } else if (stack.is(FireContent.FIRE_DRILL)) {
             add(event, "fire_drill", USE);
+        }
+        if (Fur.of(stack) != Fur.PLAIN) {
+            event.getToolTip().add(1, Fur.of(stack).text().withStyle(ChatFormatting.GRAY));
         }
     }
 

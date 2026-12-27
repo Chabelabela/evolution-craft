@@ -1,6 +1,111 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolutioncraft:item/smoked_hide"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "evolutioncraft:fur",
+    "cases": [
+      {
+        "when": "camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/camel"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/cow"
+        }
+      },
+      {
+        "when": "donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/donkey"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/fox"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/goat"
+        }
+      },
+      {
+        "when": "horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/horse"
+        }
+      },
+      {
+        "when": "llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/llama"
+        }
+      },
+      {
+        "when": "mammoth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/mammoth"
+        }
+      },
+      {
+        "when": "mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/mooshroom"
+        }
+      },
+      {
+        "when": "mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/mule"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/pig"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/sheep"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/smoked_hide/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "evolutioncraft:item/smoked_hide"
+    }
   }
 }

@@ -673,7 +673,90 @@ obo.w.obo
 """))
 
 
-# Hides, and the clothes that are made of them
+# Hides, and the clothes that are made of them. Each kind of fur has its own pictures
+
+def shades(colour):
+    """From the outline to the light."""
+    return ["#" + "".join(f"{min(255, round(part * light)):02x}" for part in rgba(colour)[:3]) for light in (0.3, 0.62, 0.8, 1, 1.16)]
+
+
+# The colour of the fur, a second one, where the second one is, the ears, and the horns
+FURS = {
+    "camel": ("#c8953f", "#8a6126", "back", "side", None),
+    "cow": ("#4a3324", "#c4c0b8", "patches", "side", "#d8d0bc"),
+    "donkey": ("#85725e", "#4b3f36", "back", "long", None),
+    "fox": ("#cc6724", "#e6dccb", "belly", "pointed", None),
+    "goat": ("#d9d3c5", "#a88f7a", "back", "side", "#8d8272"),
+    "horse": ("#6b3c1e", "#2c1a10", "back", "pointed", None),
+    "llama": ("#dfca98", "#a87a42", "belly", "long", None),
+    "mammoth": ("#6e4326", "#3f2615", "streaks", "side", "#ddd2b6"),
+    "mooshroom": ("#a31a18", "#c4c0b8", "patches", "side", "#d8d0bc"),
+    "mule": ("#4a2a17", "#1f130c", "back", "long", None),
+    "pig": ("#dd8a86", "#c2676a", "belly", "side", None),
+    "polar_bear": ("#e4e4d8", "#bdbcaa", "belly", "round", None),
+    "sheep": ("#dedad0", "#b9b2a4", "curls", "side", None),
+    "wolf": ("#c2b7b4", "#77706f", "back", "pointed", None),
+}
+# The left one on a hood, and where it is. The other one is its mirror image. The letter i is the inside
+EARS = {
+    "pointed": (3, 0, "o... olo. oilo omlo"),
+    "round": (2, 1, ".oo. oilo omlo .oo."),
+    "long": (3, 0, "oo.. olo. oilo omlo"),
+    "side": (0, 4, ".ooo omil .ooo"),
+}
+HORN = (4, 0, "o... Ho.. oHo.")
+
+
+def blotches(seed, share):
+    """Which pixels of a tile belong to large patches that cover about this share of it."""
+    dice = random.Random(seed)
+    middles = [(dice.uniform(0, 16), dice.uniform(0, 16)) for _ in range(12)]
+
+    def distance(x, y, middle):
+        return min(abs(x - middle[0]), 16 - abs(x - middle[0])) ** 2 + min(abs(y - middle[1]), 16 - abs(y - middle[1])) ** 2
+
+    return {(x, y) for x in range(16) for y in range(16) if min(range(12), key=lambda i: distance(x, y, middles[i])) < 12 * share}
+
+
+PATCHES = blotches(seed=293, share=0.4)
+
+
+def has_second_colour(kind, x, y, across, along):
+    """Across goes from 0 at the spine to 1 at the belly, and along from 0 at the head to 1 at the tail."""
+    if kind == "patches":
+        return (x % 16, y % 16) in PATCHES
+    if kind == "curls":
+        return (x + 2 * (y // 2 % 2)) % 4 == 0 and y % 2 == 0
+    if kind == "streaks":
+        return (x * 7 + y // 5 * 3) % 5 < 2
+    return across < 0.17 if kind == "back" else across > 0.7 or along > 0.93
+
+
+def furry(name, plain, rows, inside="", ears=False):
+    """An item with one picture for each kind of fur. The letters o, d, m, l and h become fur, except those inside, and g, f and w its second colour."""
+    save_texture(f"item/{name}", picture(plain, rows))
+    cases = []
+    for fur, (main, second, kind, ear, horn) in FURS.items():
+        first, other = (dict(zip("odmlh", shades(colour))) for colour in (main, second))
+        image = picture(plain | first | dict(zip("gfw", shades(second)[2:])) | {letter: plain[letter] for letter in inside}, rows)
+        for y, row in enumerate(rows.split()):
+            for x, letter in enumerate(row):
+                if letter in set("dmlh") - set(inside) and has_second_colour(kind, x, y, abs(x - 7.5) / 7, y / 15):
+                    image.putpixel((x, y), rgba(other[letter]))
+        if ears:
+            sprites = [(EARS[ear], first | {"i": "#b5675a"})] + ([(HORN, {"o": first["o"], "H": horn})] if horn else [])
+            for (x, y, drawn), colours in sprites:
+                sprite = picture(colours, drawn)
+                image.alpha_composite(sprite, (x, y))
+                image.alpha_composite(sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (16 - x - sprite.width, y))
+        save_texture(f"item/{name}/{fur}", image)
+        save_json(f"models/item/{name}/{fur}", {"parent": "minecraft:item/generated", "textures": {"layer0": f"evolutioncraft:item/{name}/{fur}"}})
+        cases.append({"when": fur, "model": {"type": "minecraft:model", "model": f"evolutioncraft:item/{name}/{fur}"}})
+    save_json(f"models/item/{name}", {"parent": "minecraft:item/generated", "textures": {"layer0": f"evolutioncraft:item/{name}"}})
+    save_json(f"items/{name}", {"model": {"type": "minecraft:select", "property": "minecraft:component", "component": "evolutioncraft:fur",
+                                          "cases": cases, "fallback": {"type": "minecraft:model", "model": f"evolutioncraft:item/{name}"}}})
+
+
 PELT = """
 ................
 .oo..........oo.
@@ -692,12 +775,12 @@ PELT = """
 ......oddo......
 .......oo.......
 """
-drawing("raw_hide", {"o": "#2a1a12", "d": "#5a3d28", "m": "#7d5a3c", "l": "#b5675a", "h": "#cf8a7c"}, PELT)
-drawing("scraped_hide", {"o": "#6b553c", "d": "#a98f6c", "m": "#cbb48e", "l": "#dfcdab", "h": "#efe3c8"}, PELT)
-drawing("smoked_hide", {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440"}, PELT)
+furry("raw_hide", {"o": "#2a1a12", "d": "#5a3d28", "m": "#7d5a3c", "l": "#b5675a", "h": "#cf8a7c"}, PELT, inside="lh")
+furry("scraped_hide", {"o": "#6b553c", "d": "#a98f6c", "m": "#cbb48e", "l": "#dfcdab", "h": "#efe3c8"}, PELT, inside="lh")
+furry("smoked_hide", {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440"}, PELT)
 CLOTHES = {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440",
            "g": "#8d7757", "f": "#c9b48f", "w": "#e0cfae", "k": "#8f783a", "c": "#d6c38a", "b": "#170d07"}
-drawing("hide_hood", CLOTHES, """
+furry("hide_hood", CLOTHES, """
 ................
 .....oooooo.....
 ...oolhhhhloo...
@@ -714,8 +797,8 @@ drawing("hide_hood", CLOTHES, """
 ...oodmccmdoo...
 .....ookcoo.....
 .......oo.......
-""")
-drawing("hide_cloak", CLOTHES, """
+""", ears=True)
+furry("hide_cloak", CLOTHES, """
 ................
 ....ooggggoo....
 ..oogfwffwfgoo..
@@ -733,7 +816,7 @@ omllomlmmlmdoddo
 ....oggfggfgo...
 .....ooooooo....
 """)
-drawing("hide_leggings", CLOTHES, """
+furry("hide_leggings", CLOTHES, """
 ................
 ...oooooooooo...
 ..okcckcckcckko.
@@ -751,7 +834,7 @@ drawing("hide_leggings", CLOTHES, """
 ..owfwo..owfwgo.
 ..oooo....oooo..
 """)
-drawing("foot_wraps", CLOTHES, """
+furry("foot_wraps", CLOTHES, """
 ................
 ................
 ..oooo....oooo..
@@ -772,31 +855,106 @@ omlmmmdomlmmmddo
 
 
 def worn(layer, parts, cords):
-    """What the clothes look like on somebody, on the sheet that Minecraft cuts up for that. A part is a rectangle and its colours."""
-    dice = random.Random(layer)
-    sheet = Image.new("RGBA", (64, 32))
-    for left, top, width, height, palette in parts:
-        for x in range(left, left + width):
-            tone = dice.randrange(1, 4)
-            for y in range(top, top + height):
-                if dice.random() < 0.45:  # fur hangs down, so a hair is longer than it's wide
-                    tone = dice.randrange(1, 4)
-                at_the_edge = x in (left, left + width - 1) or y == top + height - 1
-                sheet.putpixel((x, y), rgba(palette[max(0, tone - 1) if at_the_edge else tone]))
-    for x, y in cords:
-        sheet.putpixel((x, y), rgba(CORD["h"] if (x + y) % 2 else CORD["m"]))
-    save_texture(f"entity/equipment/{layer}/hide", sheet)
+    """What the clothes look like on somebody, on the sheet that Minecraft cuts up for that. A part is a rectangle, and whether it's the rim."""
+    kinds = {"hide": (HIDE, FUR, None, None, None)}
+    kinds |= {f"hide/{fur}": (shades(main)[1:], shades(second)[1:], kind, ear, horn) for fur, (main, second, kind, ear, horn) in FURS.items()}
+    for name, (hide, rim, kind, ear, horn) in kinds.items():
+        dice = random.Random(layer)
+        sheet = Image.new("RGBA", (64, 32))
+        for left, top, width, height, is_rim in parts:
+            for x in range(left, left + width):
+                tone = dice.randrange(1, 4)
+                for y in range(top, top + height):
+                    if dice.random() < 0.45:  # fur hangs down, so a hair is longer than it's wide
+                        tone = dice.randrange(1, 4)
+                    at_the_edge = x in (left, left + width - 1) or y == top + height - 1
+                    second = is_rim or (kind and has_second_colour(kind, x, y, *across_and_along(layer, x, y)))
+                    sheet.putpixel((x, y), rgba((rim if second else hide)[max(0, tone - 1) if at_the_edge else tone]))
+        for x, y in cords:
+            sheet.putpixel((x, y), rgba(CORD["h"] if (x + y) % 2 else CORD["m"]))
+        if kind and layer == "humanoid":
+            face(sheet, hide, rim, ear, horn)
+        save_texture(f"entity/equipment/{layer}/{name}", sheet)
+
+
+def across_and_along(layer, x, y):
+    """The spine runs over the top of the hood, down its back, and down the back of the cloak. The belly is in front."""
+    spine = {"humanoid": ((8, 0, 8, 8), (24, 8, 8, 8), (32, 20, 8, 12)), "humanoid_leggings": ()}[layer]
+    for left, top, width, height in spine:
+        if left <= x < left + width and top <= y < top + height:
+            return abs(x - left - width / 2 + 0.5) / 4, 0
+    return 1 if layer == "humanoid" and 21 <= x < 27 and y >= 22 else 0.5, 0
+
+
+def face(sheet, hide, rim, ear, horn):
+    """The animal's own face is on the front of the hood, above the player's. Its ears and horns are on the layer above that, so they stick out."""
+    for x in range(8, 16):
+        sheet.putpixel((x, 8), rgba(hide[2]))
+        sheet.putpixel((x, 9), rgba("#0e0b0a" if x in (9, 14) else rim[1] if x in (11, 12) else hide[1]))
+    # Pixels of the front, the top, and the side next to them
+    left_ear = {"pointed": [(40, 8), (41, 8), (40, 7), (41, 7), (39, 8), (40, 9)],
+                "round": [(40, 8), (41, 8), (40, 7), (41, 7), (39, 8)],
+                "long": [(40, 8), (40, 7), (41, 7), (40, 6), (39, 8), (40, 9), (40, 10), (39, 9), (39, 10)],
+                "side": [(39, 9), (40, 9), (39, 10), (38, 9), (40, 10)]}[ear]
+    left_horn = [(42, 7), (42, 8), (42, 6)] if horn else []
+    for pixels, colour in ((left_ear, hide[0]), (left_horn, horn)):
+        for x, y in pixels:
+            for mirrored in (x, 87 - x):
+                sheet.putpixel((mirrored, y), rgba(colour))
 
 
 worn("humanoid", [
-    (0, 8, 8, 8, HIDE), (16, 8, 8, 8, HIDE), (24, 8, 8, 8, HIDE), (8, 0, 8, 8, HIDE),  # the hood
-    (8, 8, 8, 2, FUR), (8, 10, 1, 6, FUR), (15, 10, 1, 6, FUR), (9, 15, 6, 1, FUR),  # and its rim
-    (16, 20, 24, 12, HIDE), (20, 16, 8, 4, HIDE), (16, 20, 24, 2, FUR), (16, 30, 24, 2, FUR),  # the cloak
-    (40, 20, 16, 9, HIDE), (44, 16, 4, 4, HIDE), (40, 28, 16, 2, FUR),  # its sleeves
-    (0, 25, 16, 7, HIDE), (0, 24, 16, 2, FUR), (8, 16, 4, 4, HIDE),  # the foot wraps
+    (0, 8, 8, 8, False), (16, 8, 8, 8, False), (24, 8, 8, 8, False), (8, 0, 8, 8, False),  # the hood
+    (8, 8, 8, 2, True), (8, 10, 1, 6, True), (15, 10, 1, 6, True), (9, 15, 6, 1, True),  # and its rim
+    (16, 20, 24, 12, False), (20, 16, 8, 4, False), (16, 20, 24, 2, True), (16, 30, 24, 2, True),  # the cloak
+    (40, 20, 16, 9, False), (44, 16, 4, 4, False), (40, 28, 16, 2, True),  # its sleeves
+    (0, 25, 16, 7, False), (0, 24, 16, 2, True), (8, 16, 4, 4, False),  # the foot wraps
 ], [(23, 22), (24, 22), (23, 23), (24, 24), (23, 25)]
      + [(x, 27 + (x + 1) % 3) for x in range(16)] + [(x, 29 - (x + 1) % 3) for x in range(16)])
 worn("humanoid_leggings", [
-    (16, 27, 24, 5, HIDE), (0, 20, 16, 10, HIDE), (4, 16, 4, 4, HIDE), (0, 29, 16, 1, FUR),
+    (16, 27, 24, 5, False), (0, 20, 16, 10, False), (4, 16, 4, 4, False), (0, 29, 16, 1, True),
 ], [(x, 27) for x in range(16, 40)] + [(23, 28), (24, 28), (24, 29)])
-save_json("equipment/hide", {"layers": {layer: [{"texture": "evolutioncraft:hide"}] for layer in ("humanoid", "humanoid_leggings")}})
+for name in ["hide"] + [f"hide/{fur}" for fur in FURS]:
+    save_json(f"equipment/{name}", {"layers": {layer: [{"texture": f"evolutioncraft:{name}"}] for layer in ("humanoid", "humanoid_leggings")}})
+
+# What's inside an animal
+MEAT = """
+................
+.....oooooo.....
+...oolllhhloo...
+..ollllhhhhllo..
+.olllmllhhllllo.
+.ollmmmllllfmlo.
+.olmmmmmllffmmo.
+.olfmmmmlffmmdo.
+.ommffmmmmmmddo.
+..ommmmmmmmddo..
+...oommmmdddoo..
+.....oodddoowwo.
+.......ooo.oWwo.
+...........owWWo
+............owwo
+.............oo.
+"""
+drawing("raw_meat", {"o": "#3d1210", "d": "#7c2222", "m": "#a8322f", "l": "#c9453f", "h": "#e06a60", "f": "#e8b9a8", "w": "#d9d2bf", "W": "#f2eddf"}, MEAT)
+drawing("cooked_meat", {"o": "#2b160a", "d": "#5a2e14", "m": "#7d4420", "l": "#9a5a2c", "h": "#b97a42", "f": "#c9955e", "w": "#c9bfa6", "W": "#e6ddc8"}, MEAT)
+INNARDS = """
+................
+.........ooo.oo.
+........ohrrorro
+..oooo..orhrrrro
+.ollllooorrrrrdo
+ollhlllllorrrdo.
+olhllllllmorrdo.
+ollllllllmmodo..
+ollllllllmmooo..
+olllllllmmmokko.
+.ollllmmmmokhkko
+.ommmmmmmmokkkdo
+..oommmddookkdo.
+....oooo..okkdo.
+...........ooo..
+................
+"""
+drawing("raw_innards", {"o": "#2a0d10", "l": "#7a2a28", "h": "#b5524a", "m": "#5c1d1f", "r": "#c23a36", "d": "#8f2424", "k": "#a8483f"}, INNARDS)
+drawing("cooked_innards", {"o": "#21110a", "l": "#6b4028", "h": "#a87448", "m": "#4f2d1b", "r": "#8f5330", "d": "#5f3520", "k": "#7f4a2b"}, INNARDS)

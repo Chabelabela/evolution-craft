@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "evolutioncraft:raw_innards",
+  "result": {"id": "evolutioncraft:cooked_innards"},
+  "cookingtime": 600,
+  "experience": 0,
+  "show_notification": false
+}

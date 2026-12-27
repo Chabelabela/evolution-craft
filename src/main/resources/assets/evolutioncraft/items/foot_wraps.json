@@ -1,6 +1,111 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolutioncraft:item/foot_wraps"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "evolutioncraft:fur",
+    "cases": [
+      {
+        "when": "camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/camel"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/cow"
+        }
+      },
+      {
+        "when": "donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/donkey"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/fox"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/goat"
+        }
+      },
+      {
+        "when": "horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/horse"
+        }
+      },
+      {
+        "when": "llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/llama"
+        }
+      },
+      {
+        "when": "mammoth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/mammoth"
+        }
+      },
+      {
+        "when": "mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/mooshroom"
+        }
+      },
+      {
+        "when": "mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/mule"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/pig"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/sheep"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/foot_wraps/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "evolutioncraft:item/foot_wraps"
+    }
   }
 }

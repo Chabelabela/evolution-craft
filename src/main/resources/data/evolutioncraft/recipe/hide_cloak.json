@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "evolutioncraft:keeps_fur",
   "category": "equipment",
   "ingredients": ["evolutioncraft:smoked_hide", "evolutioncraft:smoked_hide", "evolutioncraft:smoked_hide", "evolutioncraft:cord"],
   "result": {"id": "evolutioncraft:hide_cloak"},

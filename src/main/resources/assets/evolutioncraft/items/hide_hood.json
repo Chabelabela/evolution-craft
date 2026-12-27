@@ -1,6 +1,111 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolutioncraft:item/hide_hood"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "evolutioncraft:fur",
+    "cases": [
+      {
+        "when": "camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/camel"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/cow"
+        }
+      },
+      {
+        "when": "donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/donkey"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/fox"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/goat"
+        }
+      },
+      {
+        "when": "horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/horse"
+        }
+      },
+      {
+        "when": "llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/llama"
+        }
+      },
+      {
+        "when": "mammoth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/mammoth"
+        }
+      },
+      {
+        "when": "mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/mooshroom"
+        }
+      },
+      {
+        "when": "mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/mule"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/pig"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/sheep"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_hood/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "evolutioncraft:item/hide_hood"
+    }
   }
 }

@@ -1,5 +1,6 @@
 package io.github.chabelabela.evolutioncraft;
 
+import io.github.chabelabela.evolutioncraft.animals.AnimalsContent;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import io.github.chabelabela.evolutioncraft.knowledge.KnowledgeContent;
@@ -33,6 +34,7 @@ public final class EvolutionCraft {
         KnowledgeContent.register(modBus);
         CraftingContent.register(modBus);
         FireContent.register(modBus);
+        AnimalsContent.register(modBus);
         SurvivalContent.register(modBus);
         TABS.register(modBus);
         container.registerConfig(ModConfig.Type.SYNCED, Settings.SPEC);

@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.test;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.animals.Fur;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -38,6 +39,19 @@ final class ContentTest {
                 .filter(file -> ContentTest.class.getResource("/assets/evolutioncraft/" + file + ".json") == null)
                 .toList();
         helper.assertValueEqual(missing, List.of(), "missing model files");
+        helper.succeed();
+    }
+
+    static void everyFurHasItsPictures(GameTestHelper helper) {
+        List<String> missing = Stream.of(Fur.values()).filter(fur -> fur != Fur.PLAIN).map(Fur::getSerializedName)
+                .flatMap(fur -> Stream.concat(
+                        Stream.of("equipment/hide/" + fur + ".json", "textures/entity/equipment/humanoid/hide/" + fur + ".png", "textures/entity/equipment/humanoid_leggings/hide/" + fur + ".png"),
+                        Stream.of("raw_hide", "scraped_hide", "smoked_hide", "hide_hood", "hide_cloak", "hide_leggings", "foot_wraps")
+                                .flatMap(item -> Stream.of("models/item/" + item + "/" + fur + ".json", "textures/item/" + item + "/" + fur + ".png"))))
+                .filter(file -> ContentTest.class.getResource("/assets/evolutioncraft/" + file) == null)
+                .toList();
+        helper.assertValueEqual(missing, List.of(), "missing files");
+        helper.assertValueEqual(Stream.of(Fur.values()).map(fur -> "fur.evolutioncraft." + fur.getSerializedName()).filter(key -> !names().has(key)).toList(), List.of(), "names missing in en_us.json");
         helper.succeed();
     }
 

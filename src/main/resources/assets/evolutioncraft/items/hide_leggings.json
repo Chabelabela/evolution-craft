@@ -1,6 +1,111 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "evolutioncraft:item/hide_leggings"
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "evolutioncraft:fur",
+    "cases": [
+      {
+        "when": "camel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/camel"
+        }
+      },
+      {
+        "when": "cow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/cow"
+        }
+      },
+      {
+        "when": "donkey",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/donkey"
+        }
+      },
+      {
+        "when": "fox",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/fox"
+        }
+      },
+      {
+        "when": "goat",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/goat"
+        }
+      },
+      {
+        "when": "horse",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/horse"
+        }
+      },
+      {
+        "when": "llama",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/llama"
+        }
+      },
+      {
+        "when": "mammoth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/mammoth"
+        }
+      },
+      {
+        "when": "mooshroom",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/mooshroom"
+        }
+      },
+      {
+        "when": "mule",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/mule"
+        }
+      },
+      {
+        "when": "pig",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/pig"
+        }
+      },
+      {
+        "when": "polar_bear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/polar_bear"
+        }
+      },
+      {
+        "when": "sheep",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/sheep"
+        }
+      },
+      {
+        "when": "wolf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "evolutioncraft:item/hide_leggings/wolf"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "evolutioncraft:item/hide_leggings"
+    }
   }
 }

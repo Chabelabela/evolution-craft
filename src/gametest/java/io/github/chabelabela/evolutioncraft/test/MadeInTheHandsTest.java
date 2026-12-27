@@ -1,5 +1,8 @@
 package io.github.chabelabela.evolutioncraft.test;
 
+import static io.github.chabelabela.evolutioncraft.animals.AnimalsContent.RAW_HIDE;
+import static io.github.chabelabela.evolutioncraft.animals.AnimalsContent.SCRAPED_HIDE;
+import static io.github.chabelabela.evolutioncraft.animals.AnimalsContent.SMOKED_HIDE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.BASKET_ITEM;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.CORD;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_FLAKE;
@@ -23,9 +26,6 @@ import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.FOOT
 import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_CLOAK;
 import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_HOOD;
 import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.HIDE_LEGGINGS;
-import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.RAW_HIDE;
-import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.SCRAPED_HIDE;
-import static io.github.chabelabela.evolutioncraft.survival.SurvivalContent.SMOKED_HIDE;
 import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
 import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
 
@@ -183,7 +183,7 @@ final class MadeInTheHandsTest {
     }
 
     /** Puts one of each into the 2 by 2 grid of the inventory, and takes out what was there before. */
-    private static void put(ServerPlayer player, ItemStack... stacks) {
+    static void put(ServerPlayer player, ItemStack... stacks) {
         for (int slot = 0; slot < InventoryMenu.CRAFT_SLOT_COUNT; slot++) {
             player.inventoryMenu.getInputGridSlots().get(slot).set(slot < stacks.length ? stacks[slot].copy() : ItemStack.EMPTY);
         }

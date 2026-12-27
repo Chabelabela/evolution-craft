@@ -1,5 +1,5 @@
 {
-  "type": "evolutioncraft:hide_instead_of_leather",
+  "type": "evolutioncraft:leaves_a_body",
   "condition": {
     "type": "minecraft:entity_properties",
     "entity": "this",

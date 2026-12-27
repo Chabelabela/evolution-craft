@@ -1,0 +1,69 @@
+package io.github.chabelabela.evolutioncraft.animals;
+
+import com.mojang.serialization.MapCodec;
+import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+/** Everything the animals part registers. */
+public final class AnimalsContent {
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
+    private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, EvolutionCraft.ID);
+    private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, EvolutionCraft.ID);
+
+    // Hides
+    public static final Supplier<DataComponentType<Fur>> FUR = COMPONENTS.registerComponentType("fur", builder -> builder
+            .persistent(Fur.CODEC)
+            .networkSynchronized(Fur.STREAM_CODEC));
+    public static final DeferredItem<Item> RAW_HIDE = ITEMS.registerSimpleItem("raw_hide");
+    public static final DeferredItem<Item> SCRAPED_HIDE = ITEMS.registerSimpleItem("scraped_hide");
+    public static final DeferredItem<Item> SMOKED_HIDE = ITEMS.registerSimpleItem("smoked_hide");
+
+    // What's inside. The meat is as good as beef
+    public static final DeferredItem<Item> RAW_MEAT = ITEMS.registerSimpleItem("raw_meat", () -> new Item.Properties().food(food(3, 0.3F), illness(0.5F)));
+    public static final DeferredItem<Item> COOKED_MEAT = ITEMS.registerSimpleItem("cooked_meat", () -> new Item.Properties().food(food(8, 0.8F)));
+    public static final DeferredItem<Item> RAW_INNARDS = ITEMS.registerSimpleItem("raw_innards", () -> new Item.Properties().food(food(2, 0.3F), illness(1)));
+    public static final DeferredItem<Item> COOKED_INNARDS = ITEMS.registerSimpleItem("cooked_innards", () -> new Item.Properties().food(food(6, 0.8F)));
+
+    static {
+        RECIPES.register("keeps_fur", () -> FurRecipes.Crafting.SERIALIZER);
+        RECIPES.register("smoking_keeps_fur", () -> FurRecipes.Smoking.SERIALIZER);
+        LOOT_MODIFIERS.register("leaves_a_body", () -> LeavesABody.CODEC);
+    }
+
+    private AnimalsContent() {
+    }
+
+    private static FoodProperties food(int nutrition, float saturation) {
+        return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+    }
+
+    /** 30 seconds of hunger, this often. */
+    private static Consumable illness(float probability) {
+        return Consumables.defaultFood()
+                .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600), probability))
+                .build();
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+        COMPONENTS.register(modBus);
+        RECIPES.register(modBus);
+        LOOT_MODIFIERS.register(modBus);
+    }
+}
