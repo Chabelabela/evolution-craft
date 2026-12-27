@@ -129,3 +129,24 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-26 | The hand axe cuts one log as fast as Minecraft's wooden axe. It hits 1.2 times per second, the flake and the scraper 2 times | Default | The spec only gives uses and damage |
 | 2026-12-26 | Ferns and dry grass give fibre too | Default | They look like something you could twist |
 | 2026-12-26 | Thatch and baskets burn. A basket that's broken drops what was in it | Default | Thatch burns like Minecraft's hay |
+| 2026-12-27 | When somebody tells the tribe something new, the others get a short line about it above the hotbar, without a sound | Default | The spec doesn't say how they notice |
+| 2026-12-27 | The first fire a tribe lights becomes its home, and a line says so to everyone in the tribe. At another fire you can move there with a button, but not where another tribe lives. Who joins a tribe comes to its home | Default | Nobody should lose their home to a click of somebody else |
+| 2026-12-27 | Telling needs a burning fire. If it only glows, it needs wood first | Default | The spec says "at your burning home fire" |
+| 2026-12-27 | The game goes on while you sit at the fire, also when you play alone | Default | The meat keeps cooking, and evening comes |
+| 2026-12-27 | A fire that only glows still counts as alive: it gives embers, and it teaches how a fire lives through the night. For that it has to be lit before the last colour has left the sky, about 90 seconds after the lightning | Default | Lightning only comes at sunset, so the first evening would never count otherwise |
+| 2026-12-27 | Rain puts a fire out after 30 seconds without a break, and every shower counts from the beginning. Snow doesn't put it out, and rain doesn't put out a tree that lightning has struck | Default | The spec says 30 seconds of rain. The first fire shouldn't be lost before anyone gets there |
+| 2026-12-27 | Wood in a fire pit that somebody breaks is lost, and food falls out | Default | Wood that has burnt can't be picked up |
+| 2026-12-27 | Meat that's half cooked when the fire goes out stays where it is, and goes on when the fire burns again | Default | Nobody loses their food |
+| 2026-12-27 | After a day the struck log is only charred. It stays in its tree and drops nothing | Default | The spec only says that it burns for one day |
+| 2026-12-27 | The recipe for a fire pit comes with Sharp Edge, and only the recipe for the fire drill needs Kindling. Carrying embers, using a drill and smoking hides work for everyone who has the things | Default | The first ember needs a place to go |
+| 2026-12-27 | Looking away stops the fire drill | Default | As with Minecraft's brush |
+| 2026-12-27 | Only fire pits keep you warm, no campfires, lava or torches | Default | The spec only names fire pits. None of the others is found or made in this age |
+| 2026-12-27 | Leaves keep the rain off, but they aren't a roof | Default | Otherwise every forest would be a house |
+| 2026-12-27 | Night is as long as you could sleep. At 0 warmth, the first damage comes after 8 seconds | Default | The spec doesn't say when they begin |
+| 2026-12-27 | Warmth is a bar where Minecraft shows experience. A small flame or snowflake over it says which way it's going. Below 30 it turns to ice, and at 0 the hearts look frozen | Default | The spec only asks for frost at the edges |
+| 2026-12-27 | Hide clothes protect and wear like leather clothes | Default | The spec only says how warm they are |
+| 2026-12-27 | Young animals leave no hide | Default | As with leather in Minecraft |
+| 2026-12-27 | Animals leave hides already in build step 4 | Default | Without hides there are no clothes, and cold land would stay closed until step 5 |
+| 2026-12-27 | Wild wolves turn round about 14 blocks from a burning fire, also when they hunt somebody. Tame wolves aren't afraid of it, and a fire that only glows keeps none away | Default | They're fast, so this keeps them 10 blocks away |
+| 2026-12-27 | Raw tropical fish is as risky as other raw fish, and it can't be cooked | Default | It can't in Minecraft either |
+| 2026-12-27 | The strength of the cold can be set from 0 to 10, for all worlds or for one. 0 switches it off | Default | The spec asks for the setting, but not how far it goes |

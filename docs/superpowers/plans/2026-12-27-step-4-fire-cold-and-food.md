@@ -7950,15 +7950,15 @@ git add -A && git commit -m "feat: say how a fire works, and play the first even
 **Files:**
 - Modify: `README.md`, `docs/STATUS.md`, `docs/DEV_NOTES.md`, `docs/GAME_DESIGN.md`
 
-- [ ] **Step 1: Play it with two players on a server**
+- [x] **Step 1: Play it with two players on a server**
 
 Copy the finished `.jar` onto a normal dedicated server and let two players do it together: tell something at the fire (the other one gets the line), sit at the fire of the other tribe, get cold and warm again, leave and come back, also after a restart.
 
-- [ ] **Step 2: README**
+- [x] **Step 2: README**
 
 After "The first hour" comes "The first evening": the tree with the smoke, the ember, the fire pit, cooking, telling at the fire, and surviving the night. The command `tell` isn't needed any more, `think` still stands in for the evenings.
 
-- [ ] **Step 3: Developer notes**
+- [x] **Step 3: Developer notes**
 
 Correct what turned out wrong, and add what this step found out:
 
@@ -7971,15 +7971,15 @@ Correct what turned out wrong, and add what this step found out:
 - In tests in the game: the three lists, turning the clock and making rain, places far away, creatures that need a ticket to move, players that can be hurt.
 - In scenes: `/tick sprint`.
 
-- [ ] **Step 4: Game design**
+- [x] **Step 4: Game design**
 
 What this plan decided because the spec leaves it open goes into the table of decisions as "Default".
 
-- [ ] **Step 5: Status**
+- [x] **Step 5: Status**
 
 Step 4 is done, next is the plan for step 5 (animals). Point the owner to the new rows in the table of decisions, and to the mistake with the thatch.
 
-- [ ] **Step 6: Run everything once more, commit and push**
+- [x] **Step 6: Run everything once more, commit and push**
 
 ```bash
 ./gradlew build runGameTestServer
@@ -7987,4 +7987,6 @@ git add -A && git commit -m "docs: record that build step 4 is done"
 git push -u origin HEAD
 ```
 
-Expected: `BUILD SUCCESSFUL`, `All 164 required tests passed`, and a green run on GitHub.
+Expected: `BUILD SUCCESSFUL`, `All 165 required tests passed`, and a green run on GitHub.
+
+Step 1 found two mistakes, corrected in `fix: tell the whole tribe where its home is`: only the player who lit the first fire saw the line about the home (test number 165), and `Settings` named the wrong folder for its file. It's `config`, not the world's folder.

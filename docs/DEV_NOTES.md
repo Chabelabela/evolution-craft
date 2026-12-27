@@ -32,7 +32,7 @@ The owner's cloud environment for mods has a setup script that does all of this 
 | `./gradlew runGameTestServer` | Runs all tests inside the game and stops | 30 seconds |
 | the same with `-Ptests='evolutioncraft:ground/*'` | Runs the tests of one class, here `GroundTest`. The pattern only understands `*` and `?`, so it can't list two classes | 15 seconds |
 | the same with `-Ptests='evolutioncraft:*' -Prepeat=20` | Runs every test 20 times, to find unreliable ones | 2 minutes |
-| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With file names it plays only those. The script explains how to write one | 8 minutes, one scene 1 to 2 minutes |
+| `tools/play.sh` | Plays the scenes in `tools/scenes` in the real game, without a screen, and takes pictures. With file names it plays only those. The script explains how to write one | About 15 minutes, one scene 1 to 2 minutes |
 | `tools/screenshot.sh picture.png` | Opens the real game up to its first screen and takes a picture | 45 seconds |
 | `python3 tools/art.py` | Draws the textures and writes the models. Needs Pillow | 1 second |
 | `python3 tools/chronicle_art.py` | Paints the Chronicle: the wall, the drawings and the button. Needs Pillow | 1 second |
@@ -50,14 +50,15 @@ curl -sSfLO https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.5
 java -jar neoforge-26.4.1.5-beta-installer.jar --installServer .   # 8 seconds
 mkdir mods && cp /path/to/the/project/build/libs/evolutioncraft-*.jar mods/
 echo eula=true > eula.txt
-printf 'server-ip=127.0.0.1\nonline-mode=false\nwhite-list=false\nlevel-seed=1\n' > server.properties   # only this machine can reach it
+printf 'server-ip=127.0.0.1\nonline-mode=false\nwhite-list=false\nlevel-seed=1\nspawn-protection=0\n' > server.properties   # only this machine can reach it
 ./run.sh nogui
 ```
 
 - **Without `white-list=false` nobody gets in.** It's on by default in 26.4. And `whitelist add` doesn't help players of a development client: it looks the name up at Mojang and writes down the id of the real account with that name.
+- **Without `spawn-protection=0`** players who aren't operators can't click on anything within 16 blocks of the start.
 - `An exception occurred processing Appender DebugFile` in the log is Minecraft's own: it tries a network library for Macs.
 
-**Two real players on it,** as tried on 2026-12-26: two copies of the project, each with its own `--username` in the run `scene` of `build.gradle`, and `tools/play.sh` in both at the same time with a different `PLAY_DISPLAY`. The scene player still lacks two steps for this. One joins the server and then waits like `world` does:
+**Two real players on it,** as tried on 2026-12-26 and 2026-12-27: two copies of the project, each with its own `--username` in the run `scene` of `build.gradle`, and `tools/play.sh` in both at the same time with a different `PLAY_DISPLAY`. The scene player still lacks two steps for this. One joins the server and then waits like `world` does:
 
 ```java
 ConnectScreen.startConnecting(new TitleScreen(), minecraft, ServerAddress.parseString(address), new ServerData("test", address, ServerData.Type.OTHER), false, null);
@@ -76,8 +77,8 @@ unzip -qo ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-b
 
 ## How the project is laid out
 
-- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge`, `crafting` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
-- Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`), what's needed to end the age (`StillNeeded`), and what a strike breaks off a stone (`Cells`, `Strike`).
+- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge`, `crafting`, `fire`, `survival` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
+- Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`), what's needed to end the age (`StillNeeded`), what a strike breaks off a stone (`Cells`, `Strike`), what wood and rain do to a fire (`Fire`), and how cold somebody gets (`Warmth`). `WarmthTest` holds the table of section 5 of the spec, so change both together.
 - `src/gametest` holds the tests inside the game and the player for scenes. They belong to the mod during development but aren't in the finished `.jar`.
 - Names (`en_us.json`) and drops (`loot_table`) are written by hand. Textures, models and blockstates come from `tools/art.py`. `ContentTest` fails when a block or item has no name, model or drop.
 
@@ -95,6 +96,8 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - Every new creature passes through `EntityType.create`. Vanilla returns null there for monsters on peaceful difficulty, so everything that calls it can cope with that. `Banished` uses it.
 - Phantoms, patrols, village cats, sieges and wandering traders don't come from biomes. They're five separate spawners, removed with `ModifyCustomSpawnersEvent`.
 - Animals that burn to death drop raw meat, because Minecraft looks up the cooked version in the smelting recipes, and those are gone.
+- **Every solid block has to be on Minecraft's list** `data/minecraft/tags/block/blocks_motion_no_leaves.json`, or it rains and snows through it and it's no roof for the cold. Minecraft doesn't look at the shape. `ContentTest` fails when one is missing.
+- **Something new that grows in a biome moves everything else there,** because Minecraft rolls its dice in order. So a version with a new feature makes slightly different worlds from the same seed.
 
 ## Tribes and discoveries
 
@@ -118,6 +121,15 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - `tools/art.py` has helpers for items (`drawing`), spears, slabs and stairs.
 - There's room for one short line above the hotbar, and `ShortLine` decides which. Add a new one in `HowTo.line`. It should only come while it matters and is new to the player.
 
+## Fire, cold and food
+
+- **To add fuel:** `data_maps/item/fuel.json`, in minutes. **Something to cook:** a recipe of the type `minecraft:campfire_cooking`, opened by a discovery like any other recipe. **Warm clothes:** the item tag `warm_clothes`. **An animal with a hide:** the entity type tag `has_a_hide`. **Something that gives embers:** the block tag `burning_wood`.
+- **Everything that burns, cooks or spoils asks `PassingTime.now(level)`** and works out how much has gone by since it last looked. Minecraft's own clocks don't fit: the game time doesn't count the hours that everyone sleeps through, and the time of day can be stopped and put back by commands.
+- `Home` says where a tribe lives, and `TribeFires` which fires its players have lit. `FirePits` finds fires around a place. It's quick, because burning and glowing pits are on Minecraft's list of points of interest, the one that villagers find beds with. Both only know land that has been loaded once.
+- The fire screen is a menu without slots (`FireMenu`). So Minecraft checks by itself that the player is still there, and two numbers go to the screen. What the player knows is on their own computer already.
+- The strength of the cold is in `Settings`: `config/evolutioncraft-synced.toml`, on a server the server's. A change works at once. A copy in the folder `syncedconfig` of a world counts for that world only.
+- By the formula of the spec a forest is a little cold even on a dry day (0.8 points). That costs about half the warmth in a whole day without fire.
+
 ## Tests inside the game
 
 - A test is a static method with only a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`. Private methods aren't tests.
@@ -129,6 +141,13 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - The test server's own world is a flat desert. `Wild.level(helper)` is a second dimension with normal land and always the same seed. It only exists in tests, because `src/gametest/resources` replaces the world type that the test server uses (`flat_all_dimensions`).
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
 - Nothing bigger than that area grows in it, trees and giant mushrooms for example. A test that they don't grow would always pass there, so it belongs in `Wild`.
+- **There are three lists in `GameTests`:** tests that begin in the morning and may take a while, tests that turn the clock and make rain (`Sky`), and tests of the evening. All tests of a list run at the same time in one world, so whatever `Sky` changes has to be over within the same tick. What needs room or a forest goes far away with `FarAway`.
+- The clock can't be set when the lists are made, because the game has none yet. A `.mcfunction` in `src/gametest/resources` does it when a list starts.
+- Creatures more than a few blocks from their test only move with `level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, ChunkPos.containing(pos), 5)`, which lasts 300 ticks. `WolvesTest` has an example.
+- Nothing can hurt a player whose computer hasn't said yet that it has loaded the world. `Players.join` says it for them.
+- `player.doTick()` can be called many times within one tick. It doesn't raise `tickCount`, and new items are only noticed after `player.inventoryMenu.broadcastChanges()`.
+- `runAtTickTime` and `onEachTick` inside another `onEachTick` crash the server. Use `helper.startSequence()`.
+- Relative height 0 is the first free layer, so what needs ground there needs a block below it first.
 - `assertEntityNotPresent` without a position only looks inside that area, so it passes when the creature is next to it. `assertEntitiesPresent(type, pos, 0, distance)` looks around a place.
 - A test that has only failed to compile hasn't proved anything. Take its rule away once, see it fail, and put the rule back. In step 1 this uncovered three checks that looked at nothing, and two rules without any test.
 - The same seed gives the same land and caves, but slightly different trees each time, in plain Minecraft too. The start of a new world is a clearing, so it moves with them. Don't expect exact places or numbers.
@@ -159,7 +178,7 @@ All of these are in the source of this version. Many guides still show older nam
 | Do something when a block breaks | `BreakBlockEvent` (older: `BlockEvent.BreakEvent`), or the item's `mineBlock`, which comes just before the block goes and only in survival mode. Drops see the tool as it was before |
 | Add drops to one of Minecraft's blocks | A file in `loot_modifiers` with `neoforge:add_table`. All files there are loaded, there's no list to add them to |
 | Make a block burn | `data/neoforge/data_maps/block/flammable.json` |
-| Draw on the HUD | `RegisterHudLayersEvent`, `VanillaHudLayers` (older: GUI layers) |
+| Draw on the HUD | `RegisterHudLayersEvent`, `VanillaHudLayers` (older: GUI layers). `WarmthBar` has an example |
 | Write a line above the hotbar | On the server `player.sendOverlayMessage(…)`, on the client `minecraft.gui.hud.setOverlayMessage(…)`. It stays for 60 ticks and fades in the last 20. `HudAccessor` tells how many are left, so that a line that keeps coming back doesn't wipe away another one |
 | Make a screen | Override `extractRenderState` and `extractBackground`, draw with `GuiGraphicsExtractor` (older: `render`, `GuiGraphics`) |
 | Open a screen | `minecraft.gui.setScreen(…)`. To come back to the screen before with Escape: `minecraft.gui.pushScreenLayer(…)` |
@@ -173,6 +192,13 @@ All of these are in the source of this version. Many guides still show older nam
 | Write a loot table | `condition` with one object, `modifier` with one object or a list (older: `conditions`, `functions`) |
 | Give a block its sound and what a piston does to it | `BlockSoundSets`, `PushReaction.POPPED` (older: `SoundType`, `DESTROY`) |
 | Get what a block drops | `Block.getDrops(state, level, pos, blockEntity, entity, tool)`, all six |
+| Change what creatures leave | A `LootModifier` with a file in `loot_modifiers`. Its conditions now begin with `"type"` (older: `"condition"`) |
+| Find blocks of a kind quickly | A `PoiType` with the block states, in a `DeferredRegister` for `Registries.POINT_OF_INTEREST_TYPE`, then `level.getPoiManager()` |
+| Open a screen that the server knows about | A `MenuType`, `player.openMenu(new SimpleMenuProvider(…))`, and the screen in `ClientRegistries.MENU_SCREEN` (older: `RegisterMenuScreensEvent`). Buttons: `gameMode.handleInventoryButtonClick`, then `clickMenuButton` on the server |
+| Offer settings that the server decides | `ModConfigSpec` with `ModConfig.Type.SYNCED` (older: `SERVER`) |
+| Stop somebody from falling asleep | `CanPlayerSleepEvent.setProblem(new Player.BedSleepingProblem(…))` |
+| Let somebody move slower | An attribute modifier on `Attributes.MOVEMENT_SPEED`. Sprinting is a question of its own, see `PlayerMixin` |
+| Send a creature away from a place | `LandRandomPos.getPosAway`. `DefaultRandomPos` finds nothing on flat land |
 
 **Vanilla parts to reuse:** `Item.Properties.spear(...)` and `wooden_spear`; `straw_bed` (for sleeping, never sets the spawn, breaks when you leave it); `RecipeType.CAMPFIRE_COOKING`; `MenuType.GENERIC_9x2` (two-row container); `MultifaceBlock` (for hand prints); `HumanoidMobRenderer`; the berry features `patch_berry_common`, `patch_berry_bush` and `patch_berry_rare`; brushable blocks.
 
@@ -187,6 +213,8 @@ All of these are in the source of this version. Many guides still show older nam
 - **Screens have to fit into 320 by 180.** Usually Minecraft allows no less than 320 by 240. But with the option "Force Unicode Font" it rounds an odd scale up, and a window of 1280 by 720 then gives only 320 by 180. To see that, put `guiScale:3` and `forceUnicodeFont:true` into the options that `tools/play.sh` writes. Otherwise Minecraft's default window gives 427 by 240, full HD 480 by 270, and our scenes 640 by 360.
 - **In a scene, put `wait 1` after every `press` that opens a screen.** Opening one moves the mouse to the middle, and a click before that is lost. Between `look` and `shot` it's needed too, otherwise the picture still shows the old view.
 - **Animals push the player,** and then every look in a scene misses. Begin with `/gamerule spawn_mobs false` and `/kill @e[type=!player]`, and put the player in the middle of a block. Build trees by command: leaves of a grown one can be at head height, and then the player crawls. Drops fly in random directions, so cut grass at the player's own feet.
+- **`/tick sprint 600t` and then `wait 2`** lets half a minute of the game pass at once in a scene. `wait` only takes whole seconds.
+- **`MOTION_BLOCKING_NO_LEAVES` counts water too,** so a player under water seems to have a roof. `Cold.hasRoof` asks for both.
 - **A new world doesn't always start at the same place,** even with the same seed. How far a loose stone or flint lies to one side depends on the place, so a scene that clicks on one has to go to a fixed place first, as `first-hour.txt` does.
 - **What a right-click asks, in this order:** the event `RightClickBlock`, the item's `onItemUseFirst`, the block's `useItemOn` and `useWithoutItem` (neither while sneaking with something in a hand), then the item's `useOn`. `useWithoutItem` also comes when there's something in the hand that does nothing here. The other hand is only asked when the main hand did nothing.
 - **While an item counts as used, clicks are lost.** The server's word that it's in use can arrive after the button was let go, and then the next quick click does nothing. So `LooseStoneItem` only calls `startUsingItem` on the server when holding the button really does something.
@@ -208,4 +236,4 @@ On 2026-12-25, for NeoForge 26.4.1:
 ## Not tried yet
 
 - The mod in the normal launcher.
-- Our own entities and HUD, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).
+- Our own entities, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).

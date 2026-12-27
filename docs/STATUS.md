@@ -4,27 +4,29 @@ _Updated 2026-12-27. Rewritten after every piece of work, never longer than 60 l
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 3 of 9 are done and in `main`.** The newest is step 3, "Stone, cord and wood".
+Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 4 of 9 are done.** Steps 1 to 3 are in `main`. Step 4, "Fire, cold and food", is on the work branch and waits for the owner's word to merge it.
 
-New in step 3:
+New in step 4 (README, "The first evening", says how it plays):
 
-- **The first four discoveries happen by playing:** Sharp Edge, Hand Axe, Cord and Bound Stone. README, "The first hour", says how.
-- A flint on the ground is struck into a hand axe, a scraper or a spear point. After three of a kind, the tribe can make that shape by holding the button.
-- Grass gives fibre, fibre gives cord, and nine things can be made in the inventory's grid, from a basket to a flint spear. A hand axe brings down whole trees.
-- Tooltips, and a short line above the hotbar, say which button does what.
-- **Commands still stand in for the fire:** `/evolutioncraft tell` and `think`. And the scraper has nothing to scrape yet, because hides come with the next two steps.
-- Small things that the spec leaves open are decided in the table of `docs/GAME_DESIGN.md`, in the rows marked "Default". The owner can change any of them.
+- **Fire:** lightning strikes a tree on the first evening. An ember from it lights a fire pit, which needs wood, goes out in the rain, cooks, and keeps wild wolves away. Later the tribe makes fire with a drill.
+- **Home:** the first fire is the tribe's home. Sitting there, you tell the tribe what you've found out. The command `tell` isn't needed any more.
+- **Cold:** a bar shows your warmth. Night, snow and wet clothes take it, and fire, a roof and hide clothes keep it. Whoever gets colder can't fall asleep.
+- **Food:** raw meat can make you ill. Berries grow in more places.
+- Animals already leave hides, otherwise there would be no clothes until step 5.
+- `think` still stands in for the evenings at the fire, which come with step 6.
+
+**A mistake from step 3 is still in `main`:** it rains through thatch roofs there. Step 4 corrects it.
 
 How it was checked:
 
-- 101 tests in the game and 27 plain ones pass, here and on GitHub, which checks every push. Each new rule was taken away once, to see that a test notices.
-- Seen in the real game, with pictures from `tools/play.sh`: the whole first hour in one go, from picking up a flint to the flint spear. Then each part more closely: shaping, mastering, all tools and tooltips, felling, a hut of thatch, the basket, the recipe book, and a small window.
-- The finished `.jar` runs on a normal dedicated server. Two real players did all this there together: strike the same stone, share a tribe, tell, master a shape, die, use one basket, fell a tree, leave and come back, also after a restart. Shaping and crafting work over a slow connection too.
+- 165 tests in the game and 50 plain ones pass, here and on GitHub. Each new rule was taken away once, to see that a test notices.
+- Seen in the real game: all 17 scenes of `tools/play.sh`, with every picture looked at.
+- Two real players on a normal server: light, feed and cook together, tell, freeze and get warm, sleep, a second tribe with its own home. Home, fire and warmth are still there after a restart.
 - Not tried: how it sounds, because there are no speakers here.
 
 ## Next
 
-Build step 4, "Fire, cold and food". The owner gave the go-ahead. The plan is `docs/superpowers/plans/2026-12-27-step-4-fire-cold-and-food.md`, with all code in it. Build it task by task: `git log` shows which tasks are done, one commit each. After that the owner decides about merging into `main`, and about step 5.
+The owner decides about merging step 4 into `main` and about starting step 5, "Animals" (section 6 of the spec). After the go-ahead: write its plan, then build it.
 
 ## Later
 
@@ -32,6 +34,8 @@ Build step 4, "Fire, cold and food". The owner gave the go-ahead. The plan is `d
 
 ## Open questions for the owner
 
+- **Small things in step 4** that the spec leaves open are the rows of 2026-12-27 in the table of `docs/GAME_DESIGN.md`. The owner can change any of them.
+- **Forests are a little cold by day too,** by the spec's own formula. A whole day there without fire costs about half your warmth. Say so if that's annoying.
 - **Flakes:** every flint leaves 2 or 3 of them, and they don't stack, because each one wears. After three flints they fill the hotbar. If that's annoying when you play, a flint could give fewer.
 - **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. The owner keeps them and will change their purpose. To what is still open, so don't change them until the owner says.
 - **Licence:** none chosen, so for now nobody else may copy or change the mod. Needed before the first release.
@@ -51,3 +55,4 @@ Build step 4, "Fire, cold and food". The owner gave the go-ahead. The plan is `d
 | 2026-12-26 | Build step 3 planned and built: shaping stone, cord, basket, thatch, spears and felling trees |
 | 2026-12-26 | The owner had step 3 merged into `main` and allowed Claude to accept Minecraft's EULA for tests. Tried the mod on a normal server with two real players |
 | 2026-12-27 | The owner gave the go-ahead for build step 4. Planned it. All of its code has run in a copy first |
+| 2026-12-27 | Build step 4 built: fire, home, telling at the fire, cold, hides and food. Tried on a server with two real players |
