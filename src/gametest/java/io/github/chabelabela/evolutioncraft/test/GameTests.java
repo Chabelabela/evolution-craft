@@ -54,6 +54,7 @@ final class GameTests {
             StartingLandTest.class,
             ToolsTest.class,
             TribesTest.class,
+            WolvesTest.class,
             WorldOriginTest.class);
     /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
     private static final List<Class<?>> AT_ANY_TIME = List.of(

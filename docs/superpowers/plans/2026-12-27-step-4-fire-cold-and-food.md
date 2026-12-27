@@ -4974,7 +4974,7 @@ git add -A && git commit -m "feat: light a fire with a fire drill"
 - Create: `src/main/java/io/github/chabelabela/evolutioncraft/survival/AfraidOfFire.java`
 - Modify: `src/main/java/io/github/chabelabela/evolutioncraft/fire/FireContent.java`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 Nothing can hurt a player whose computer hasn't said yet that it has loaded the world. These players have no computer, so the test says it for them.
 
@@ -5097,12 +5097,12 @@ final class WolvesTest {
      /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:wolves/*'`
 Expected: `2 required tests failed`. `a_glowing_fire_does_not_keep_them_away` passes already, because Minecraft's wolves know no fear.
 
-- [ ] **Step 3: Find fires quickly**
+- [x] **Step 3: Find fires quickly**
 
 Minecraft keeps a list of beds and workplaces for its villagers, so that they don't have to search every block. Burning fire pits go on that list too.
 
@@ -5181,7 +5181,7 @@ public final class FirePits {
 }
 ```
 
-- [ ] **Step 4: Make wild wolves afraid**
+- [x] **Step 4: Make wild wolves afraid**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/survival/AfraidOfFire.java`:
 
@@ -5255,12 +5255,12 @@ final class AfraidOfFire extends Goal {
 }
 ```
 
-- [ ] **Step 5: See them pass**
+- [x] **Step 5: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 148 required tests passed`
 
-- [ ] **Step 6: Break it once**
+- [x] **Step 6: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -5268,7 +5268,7 @@ Expected: `BUILD SUCCESSFUL` and `All 148 required tests passed`
 | In `AfraidOfFire.canUse`, take away `this.wolf.isTame() \|\|` | `wolves/only_tame_ones_lie_at_the_fire` |
 | In `FireContent`, `firePitsThatAre(Stage.BURNING)` to `Stage.GLOWING` | `wolves/a_glowing_fire_does_not_keep_them_away` |
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A && git commit -m "feat: keep wild wolves away from a burning fire"

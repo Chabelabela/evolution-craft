@@ -2,13 +2,16 @@ package io.github.chabelabela.evolutioncraft.fire;
 
 import com.mojang.serialization.Codec;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.fire.FirePitBlock.Stage;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -21,6 +24,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -32,6 +36,7 @@ public final class FireContent {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EvolutionCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister<PoiType> PLACES_TO_FIND = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, EvolutionCraft.ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, EvolutionCraft.ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EvolutionCraft.ID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, EvolutionCraft.ID);
@@ -46,6 +51,7 @@ public final class FireContent {
     public static final DeferredItem<BlockItem> FIRE_PIT_ITEM = ITEMS.registerSimpleBlockItem(FIRE_PIT);
     static final Supplier<BlockEntityType<FirePit>> FIRE_PIT_ENTITY = BLOCK_ENTITIES.register("fire_pit",
             () -> new BlockEntityType<>(FirePit::new, FIRE_PIT.get()));
+    static final DeferredHolder<PoiType, PoiType> BURNING = PLACES_TO_FIND.register("burning_fire_pit", () -> firePitsThatAre(Stage.BURNING));
 
     public static final DeferredBlock<SmoulderingLogBlock> SMOULDERING_LOG = BLOCKS.registerBlock("smouldering_log", SmoulderingLogBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_BLACK)
@@ -83,10 +89,17 @@ public final class FireContent {
     private FireContent() {
     }
 
+    private static PoiType firePitsThatAre(Stage stage) {
+        return new PoiType(FIRE_PIT.get().getStateDefinition().getPossibleStates().stream()
+                .filter(state -> state.getValue(FirePitBlock.FIRE) == stage)
+                .collect(Collectors.toUnmodifiableSet()), 0, 1);
+    }
+
     public static void register(IEventBus modBus) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
+        PLACES_TO_FIND.register(modBus);
         MENUS.register(modBus);
         COMPONENTS.register(modBus);
         ATTACHMENTS.register(modBus);
