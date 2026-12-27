@@ -1,0 +1,99 @@
+# From the animal to the hood
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set 1000
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 20
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/kill @e[type=item]
+/evolutioncraft discover evolutioncraft:sharp_edge
+/evolutioncraft discover evolutioncraft:cord
+/evolutioncraft discover evolutioncraft:carried_fire
+/setblock ~2 ~ ~-2 evolutioncraft:fire_pit
+/item replace entity @s hotbar.0 with oak_log
+/item replace entity @s hotbar.1 with evolutioncraft:ember
+/item replace entity @s hotbar.2 with evolutioncraft:flint_spear
+/summon cow ~ ~ ~-2 {NoAI:1b,Health:6f}
+press j
+wait 1
+press escape
+look 225 28
+wait 1
+hold hotbar.1 0.1
+hold use 0.1
+wait 1
+hold hotbar.2 0.1
+hold use 0.1
+wait 1
+# Hunt it
+hold hotbar.3 0.1
+look 180 20
+wait 2
+hold attack 0.1
+wait 3
+shot hides-1-hunted
+/tp @e[type=item,distance=..8] @s
+wait 1
+shot hides-2-hide
+/evolutioncraft tell
+/evolutioncraft think evolutioncraft:hides 6
+/evolutioncraft learn evolutioncraft:second_skin
+# Scrape it
+/clear @s
+/item replace entity @s hotbar.0 with evolutioncraft:raw_hide
+/item replace entity @s hotbar.1 with evolutioncraft:scraper
+/item replace entity @s hotbar.2 with evolutioncraft:cord
+wait 1
+press e
+wait 1
+mouse 496 494
+click
+mouse 676 246
+click
+mouse 532 494
+click
+mouse 712 246
+click
+mouse 1000 600
+wait 1
+shot hides-3-scraped
+mouse 788 266
+click
+mouse 496 494
+click
+press escape
+# Smoke it
+hold hotbar.1 0.1
+look 225 28
+wait 1
+hold use 0.1
+wait 1
+shot hides-4-in-the-smoke
+/tick sprint 1210t
+wait 2
+/tp @e[type=item,distance=..8] @s
+wait 1
+# Tie it, and put it on
+press e
+wait 1
+mouse 496 494
+click
+mouse 676 246
+click
+mouse 568 494
+click
+mouse 712 246
+click
+wait 1
+shot hides-5-hood
+mouse 788 266
+click
+mouse 496 226
+click
+mouse 900 600
+wait 1
+shot hides-6-on-the-head

@@ -1,0 +1,59 @@
+# The cold: the bar, the frost, too cold to sleep, what a fire does, and what clothes look like
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set 13500
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 10
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/kill @e[type=item]
+press j
+wait 1
+press escape
+wait 5
+shot cold-1-evening
+# 80 seconds in colder land, and then 35 more
+/fillbiome ~-8 ~-2 ~-8 ~8 ~9 ~8 snowy_plains
+/tick sprint 1600t
+wait 2
+shot cold-2-frost
+/tick sprint 700t
+wait 2
+shot cold-3-frozen
+/setblock ~ ~ ~-2 straw_bed[facing=north,part=foot]
+/setblock ~ ~ ~-3 straw_bed[facing=north,part=head]
+look 180 40
+wait 1
+hold use 0.1
+wait 1
+shot cold-4-no-sleep
+# A fire warms even here, but only with clothes
+/setblock ~2 ~ ~-2 evolutioncraft:fire_pit[fire=burning,wood=3]
+/item replace entity @s armor.head with evolutioncraft:hide_hood
+/item replace entity @s armor.chest with evolutioncraft:hide_cloak
+/item replace entity @s armor.legs with evolutioncraft:hide_leggings
+/item replace entity @s armor.feet with evolutioncraft:foot_wraps
+/tick sprint 800t
+wait 2
+look 205 30
+wait 1
+shot cold-5-fire
+/item replace entity @s hotbar.0 with evolutioncraft:raw_hide 2
+/item replace entity @s hotbar.1 with evolutioncraft:scraped_hide 2
+/item replace entity @s hotbar.2 with evolutioncraft:smoked_hide 2
+/item replace entity @s hotbar.3 with evolutioncraft:fire_drill
+/time set 1000
+press e
+wait 1
+shot cold-6-clothes
+press escape
+press f5
+look 180 0
+wait 1
+shot cold-7-behind
+press f5
+wait 1
+shot cold-8-front

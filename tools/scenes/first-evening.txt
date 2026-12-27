@@ -1,0 +1,140 @@
+# The first evening, from the lightning to the next morning. The other scenes show how to get what's given by command here
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set 11000
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 10
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/kill @e[type=item]
+/evolutioncraft discover evolutioncraft:sharp_edge
+press j
+wait 1
+press escape
+# Lightning strikes somewhere between 30 and 50 blocks away. Its smoke is easier to see from above the trees
+/execute at @s run fill ~-1 ~25 ~-1 ~1 ~25 ~1 stone
+/execute at @s run tp @s ~ ~26 ~
+wait 3
+/time set 11990
+wait 6
+look 0 20
+wait 1
+shot evening-1-south
+look 90 20
+wait 1
+shot evening-2-west
+look 180 20
+wait 1
+shot evening-3-north
+look 270 20
+wait 1
+shot evening-4-east
+/execute at @s run fill ~-1 ~-1 ~-1 ~1 ~-1 ~1 air
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 10
+wait 1
+# As if it had struck here
+/fill ~ ~ ~-4 ~ ~5 ~-4 oak_log
+/setblock ~ ~1 ~-4 evolutioncraft:smouldering_log
+/fill ~-2 ~3 ~-6 ~2 ~4 ~-2 oak_leaves[distance=1] keep
+/fill ~-1 ~5 ~-5 ~1 ~6 ~-3 oak_leaves[distance=1] keep
+/item replace entity @s hotbar.0 with evolutioncraft:loose_stone 4
+/item replace entity @s hotbar.1 with evolutioncraft:plant_fibre
+/item replace entity @s hotbar.2 with oak_log 3
+/item replace entity @s hotbar.3 with beef 2
+/item replace entity @s hotbar.4 with straw_bed
+# Four stones make a fire pit
+press e
+wait 1
+mouse 496 494
+click
+mouse 676 246
+click right
+mouse 712 246
+click right
+mouse 676 282
+click right
+mouse 712 282
+click right
+wait 1
+shot evening-5-four-stones
+mouse 788 266
+click
+mouse 496 494
+click
+press escape
+hold hotbar.1 0.1
+look 225 30
+wait 1
+hold use 0.1
+wait 1
+shot evening-6-fire-pit
+hold hotbar.2 0.1
+look 180 2
+wait 1
+shot evening-7-burning-tree
+hold use 0.1
+wait 1
+shot evening-8-ember
+look 225 28
+wait 2
+shot evening-9-light-it
+hold use 0.1
+wait 3
+shot evening-10-glows
+hold hotbar.3 0.1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+hold hotbar.4 0.1
+wait 3
+shot evening-11-raw-meat
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+shot evening-12-cooks
+/effect give @s hunger 5 60 true
+/tick sprint 620t
+wait 2
+shot evening-13-cooked
+/tp @e[type=item,distance=..8] @s
+wait 1
+hold hotbar.1 0.1
+shot evening-14-meat
+hold use 2
+wait 3
+shot evening-15-eaten
+hold hotbar.9 0.1
+wait 3
+shot evening-16-sit-down
+hold use 0.1
+wait 1
+shot evening-17-tell
+mouse 640 410
+wait 1
+click
+wait 1
+shot evening-18-told
+press escape
+hold hotbar.5 0.1
+look 135 30
+wait 1
+hold use 0.1
+wait 1
+/time set 12800
+wait 1
+hold use 0.1
+wait 3
+shot evening-19-asleep
+wait 6
+shot evening-20-morning
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 225 28
+wait 3
+shot evening-21-fire-in-the-morning
+press j
+wait 1
+shot evening-22-chronicle

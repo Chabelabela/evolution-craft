@@ -7189,7 +7189,7 @@ Tests in the game can't see the screen, so this part is checked with pictures.
 - Create: `tools/scenes/first-evening.txt`, `cold.txt`, `rain.txt`, `telling.txt`, `hides.txt`, `fire-looks.txt`
 - Modify: `tools/scenes/first-hour.txt`
 
-- [ ] **Step 1: Say which button does what**
+- [x] **Step 1: Say which button does what**
 
 Every hint goes away once it isn't needed any more: how to take an ember when you know Carried Fire, how to light and feed a fire when one has lived through a night, how to cook when you know Cooked Meat, and how to use the drill when it has been used once. The hint to sit down comes whenever there's something to tell.
 
@@ -7307,7 +7307,7 @@ Every hint goes away once it isn't needed any more: how to take an ember when yo
    "tooltip.evolutioncraft.flint_flake": "%s on grass: cut fibre",
 ```
 
-- [ ] **Step 2: Write six scenes**
+- [x] **Step 2: Write six scenes**
 
 The first plays the whole first evening. The others look closer at one thing each. `/tick sprint` lets time pass quickly.
 
@@ -7673,7 +7673,7 @@ press escape
 /evolutioncraft discover evolutioncraft:cooked_meat
 /evolutioncraft discover evolutioncraft:kindling
 /evolutioncraft discover evolutioncraft:hides
-/evolutioncraft discover evolutioncraft:second_skin
+/evolutioncraft discover evolutioncraft:red_bone
 /evolutioncraft discover evolutioncraft:straight_stone
 wait 1
 hold use 0.1
@@ -7744,6 +7744,7 @@ mouse 532 494
 click
 mouse 712 246
 click
+mouse 1000 600
 wait 1
 shot hides-3-scraped
 mouse 788 266
@@ -7880,17 +7881,17 @@ shot fire-looks-7-smoke-at-night
  /evolutioncraft think evolutioncraft:bound_stone 6
 ```
 
-- [ ] **Step 3: See that everything still works**
+- [x] **Step 3: See that everything still works**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 164 required tests passed`
 
-- [ ] **Step 4: Play the scenes**
+- [x] **Step 4: Play the scenes**
 
 Run: `tools/play.sh tools/scenes/first-evening.txt tools/scenes/cold.txt tools/scenes/rain.txt tools/scenes/telling.txt tools/scenes/hides.txt tools/scenes/fire-looks.txt`
 Expected: 22, 8, 6, 9, 6 and 7 pictures in `build/scene/screenshots`
 
-- [ ] **Step 5: Look at every picture**
+- [x] **Step 5: Look at every picture**
 
 | Picture | Must show |
 |---|---|
@@ -7938,7 +7939,7 @@ Expected: 22, 8, 6, 9, 6 and 7 pictures in `build/scene/screenshots`
 
 Then check the log: `grep -iE "error\]|missing (model|texture)|evolutioncraft.*(not found|failed)" build/scene/game.log` should only find lines about Vulkan and about sound. Those are normal on a machine without a graphics card and speakers.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A && git commit -m "feat: say how a fire works, and play the first evening as a scene"

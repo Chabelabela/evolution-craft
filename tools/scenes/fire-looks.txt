@@ -1,0 +1,79 @@
+# What the fire pit looks like, and the log that lightning has struck
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set noon
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 40
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/setblock ~-2 ~ ~-3 evolutioncraft:fire_pit
+/setblock ~ ~ ~-3 evolutioncraft:fire_pit
+/setblock ~2 ~ ~-3 evolutioncraft:fire_pit
+/item replace entity @s hotbar.0 with evolutioncraft:ember
+/item replace entity @s hotbar.1 with oak_log 16
+/item replace entity @s hotbar.2 with beef 4
+/item replace entity @s hotbar.3 with evolutioncraft:plant_fibre 4
+press j
+wait 1
+press escape
+wait 1
+# The right one burns, the middle one is only wood, the left one stays empty
+look 213.7 22
+hold hotbar.2 0.1
+hold use 0.1
+wait 1
+hold use 0.1
+hold hotbar.1 0.1
+hold use 0.1
+wait 1
+look 180 25
+hold hotbar.2 0.1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+look 180 20
+wait 1
+shot fire-looks-1-row
+look 213.7 22
+hold hotbar.3 0.1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+shot fire-looks-2-cooking
+hold hotbar.4 0.1
+hold use 0.1
+wait 1
+shot fire-looks-3-ember
+/time set 15000
+wait 2
+shot fire-looks-4-night
+/time set noon
+# A tree with the log that lightning struck
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/fill ~ ~ ~-4 ~ ~5 ~-4 oak_log
+/setblock ~ ~1 ~-4 evolutioncraft:smouldering_log
+/fill ~-2 ~3 ~-6 ~2 ~4 ~-2 oak_leaves[distance=1] keep
+/fill ~-1 ~5 ~-5 ~1 ~6 ~-3 oak_leaves[distance=1] keep
+/setblock ~3 ~ ~-3 evolutioncraft:smouldering_log[axis=x]
+/setblock ~-3 ~ ~-3 evolutioncraft:smouldering_log[lit=false]
+look 180 10
+wait 3
+shot fire-looks-5-log
+/execute at @s run fill ~ ~ ~26 ~ ~14 ~26 stone
+/execute at @s run tp @s ~ ~15 ~26 180 0
+wait 3
+shot fire-looks-6-smoke
+/time set 15000
+wait 2
+shot fire-looks-7-smoke-at-night

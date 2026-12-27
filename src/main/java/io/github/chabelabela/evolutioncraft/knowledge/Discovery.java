@@ -31,6 +31,7 @@ public record Discovery(int place, Kind kind, int thoughts, List<ResourceKey<Dis
     public static final ResourceKey<Discovery> SHARP_EDGE = ResourceKey.create(REGISTRY, EvolutionCraft.id("sharp_edge"));
     public static final ResourceKey<Discovery> CORD = ResourceKey.create(REGISTRY, EvolutionCraft.id("cord"));
     public static final ResourceKey<Discovery> CARRIED_FIRE = ResourceKey.create(REGISTRY, EvolutionCraft.id("carried_fire"));
+    public static final ResourceKey<Discovery> COOKED_MEAT = ResourceKey.create(REGISTRY, EvolutionCraft.id("cooked_meat"));
     public static final ResourceKey<Discovery> KINDLING = ResourceKey.create(REGISTRY, EvolutionCraft.id("kindling"));
     public static final ResourceKey<Discovery> SECOND_SKIN = ResourceKey.create(REGISTRY, EvolutionCraft.id("second_skin"));
     public static final ResourceKey<Discovery> HANDS_ON_THE_WALL = ResourceKey.create(REGISTRY, EvolutionCraft.id("hands_on_the_wall"));

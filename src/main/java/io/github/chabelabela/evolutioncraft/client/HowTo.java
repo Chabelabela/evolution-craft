@@ -4,17 +4,23 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.crafting.FlintCore;
 import io.github.chabelabela.evolutioncraft.crafting.ShapesMade;
+import io.github.chabelabela.evolutioncraft.fire.FireContent;
+import io.github.chabelabela.evolutioncraft.fire.FirePit;
+import io.github.chabelabela.evolutioncraft.fire.FirePitBlock;
+import io.github.chabelabela.evolutioncraft.fire.TakeEmber;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.knowledge.PlayerKnowledge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,6 +53,13 @@ final class HowTo {
         } else if (stack.is(ItemTags.SPEARS)) {
             add(event, "spear.charge", USE);
             add(event, "spear.jab", ATTACK);
+        } else if (stack.is(FireContent.FIRE_PIT_ITEM)) {
+            add(event, "fire_pit.sit_down", USE);
+            add(event, "fire_pit", USE);
+        } else if (stack.is(FireContent.EMBER)) {
+            add(event, "ember", USE);
+        } else if (stack.is(FireContent.FIRE_DRILL)) {
+            add(event, "fire_drill", USE);
         }
     }
 
@@ -67,8 +80,33 @@ final class HowTo {
         if (!knowledge.canUse(Discovery.SHARP_EDGE)) {
             return player.getMainHandItem().is(Items.FLINT) || player.getOffhandItem().is(Items.FLINT) ? line("put_down", SNEAK, USE) : null;
         }
-        boolean aboutToCut = player.getMainHandItem().is(CraftingContent.FLINT_FLAKE) && player.level().getBlockState(target.getBlockPos()).is(CraftingContent.GIVES_FIBRE);
-        return aboutToCut && !knowledge.canUse(Discovery.CORD) ? line("cut", ATTACK) : null;
+        BlockState state = player.level().getBlockState(target.getBlockPos());
+        if (state.is(CraftingContent.GIVES_FIBRE)) {
+            return player.getMainHandItem().is(CraftingContent.FLINT_FLAKE) && !knowledge.canUse(Discovery.CORD) ? line("cut", ATTACK) : null;
+        }
+        if (TakeEmber.isPossible(state) && knowledge.canHappen(Discovery.CARRIED_FIRE)) {
+            return line("ember", USE);
+        }
+        return state.is(FireContent.FIRE_PIT) ? aboutTheFire(state.getValue(FirePitBlock.FIRE), player, knowledge) : null;
+    }
+
+    private static @Nullable Component aboutTheFire(FirePitBlock.Stage fire, LocalPlayer player, PlayerKnowledge<ResourceKey<Discovery>> knowledge) {
+        boolean keptOneAlive = !knowledge.canHappen(Discovery.KINDLING);
+        return switch (fire) {
+            case COLD -> {
+                if (player.isHolding(stack -> stack.is(FireContent.FIRE_DRILL) && !stack.isDamaged())) {
+                    yield line("drill", USE);
+                }
+                yield player.isHolding(FireContent.EMBER.get()) && !keptOneAlive ? line("light", USE) : null;
+            }
+            case GLOWING -> keptOneAlive ? null : line("wood", USE);
+            case BURNING -> {
+                if (player.isHolding(stack -> stack.has(DataComponents.FOOD) && FirePit.isRaw(player.level(), stack)) && knowledge.canHappen(Discovery.COOKED_MEAT)) {
+                    yield line("cook", USE);
+                }
+                yield Knowledge.untold(player).isEmpty() ? null : line("tell", USE);
+            }
+        };
     }
 
     private static @Nullable Component aboutTheStone(FlintCore core, LocalPlayer player) {

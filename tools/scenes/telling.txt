@@ -1,0 +1,86 @@
+# What you do at a fire: tell your tribe, or make it your home
+world 1 survival
+wait 5
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/kill @e[type=!player]
+/time set 12200
+/execute positioned 171 0 159 positioned over motion_blocking_no_leaves align xyz run tp @s ~0.5 ~ ~0.5 180 40
+wait 1
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~8 grass_block
+/fill ~-8 ~ ~-8 ~8 ~9 ~8 air
+/kill @e[type=item]
+/setblock ~ ~ ~-2 evolutioncraft:fire_pit
+/evolutioncraft discover evolutioncraft:sharp_edge
+/evolutioncraft discover evolutioncraft:hand_axe
+/evolutioncraft discover evolutioncraft:cord
+/evolutioncraft discover evolutioncraft:carried_fire
+/evolutioncraft discover evolutioncraft:bound_stone
+/item replace entity @s hotbar.0 with evolutioncraft:ember
+/item replace entity @s hotbar.1 with oak_log 16
+/item replace entity @s hotbar.2 with beef 4
+press j
+wait 1
+press escape
+look 180 36
+wait 1
+hold hotbar.1 0.1
+hold use 0.1
+wait 1
+shot telling-1-home
+hold hotbar.9 0.1
+hold use 0.1
+wait 1
+shot telling-2-too-low
+press escape
+wait 1
+hold hotbar.2 0.1
+hold use 0.1
+wait 1
+hold hotbar.3 0.1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+hold use 0.1
+wait 1
+shot telling-3-cooking
+hold hotbar.9 0.1
+hold use 0.1
+wait 1
+mouse 640 455
+wait 1
+shot telling-4-before
+click
+wait 1
+shot telling-5-after
+press escape
+wait 1
+hold use 0.1
+wait 1
+shot telling-6-nothing-new
+press escape
+/setblock ~2 ~ ~-2 evolutioncraft:fire_pit
+look 225 28
+wait 1
+hold use 0.1
+wait 1
+shot telling-7-another
+mouse 640 380
+wait 1
+click
+wait 1
+shot telling-8-moved
+# The smallest window
+window 640 360
+wait 1
+press escape
+/evolutioncraft discover evolutioncraft:cooked_meat
+/evolutioncraft discover evolutioncraft:kindling
+/evolutioncraft discover evolutioncraft:hides
+/evolutioncraft discover evolutioncraft:red_bone
+/evolutioncraft discover evolutioncraft:straight_stone
+wait 1
+hold use 0.1
+wait 1
+shot telling-9-small

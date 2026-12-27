@@ -127,7 +127,7 @@ wait 1
 shot hour-5-spear-point
 hold use 0.1
 wait 1
-# The two commands that stand in for the fire
+# The two commands that stand in for the evenings at the fire
 /evolutioncraft tell
 /evolutioncraft think evolutioncraft:bound_stone 6
 # A tree. Its logs lie around the stump, so jump over it
