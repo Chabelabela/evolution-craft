@@ -19,6 +19,9 @@ SOOT = ["#151515", "#1f1e1e", "#2b2723", "#33302c", "#422e1f"]
 STRAW = ["#6a5423", "#8c7330", "#ab903d", "#c4a94c", "#d9c268"]
 REED = ["#64512a", "#7d6733", "#94803f", "#ab954e", "#c3ad63"]
 CHALK = ["#a39c8c", "#b3ac9b", "#c2bbaa", "#cfc9b9"]
+ASH = ["#33302d", "#403c39", "#4f4b47", "#625d58"]
+CHARRED = ["#0f0d0c", "#181513", "#221d1a", "#2f2823"]
+GLOW = ["#5a1a0b", "#9a2f0c", "#d8590f", "#f58a1f", "#ffc24a"]
 
 # The letters in the drawings of stone tools, from the outline to the light on the sharp edge
 KNAPPED = {"o": "#0e0e0e", "d": "#222020", "m": "#2e2d2d", "n": "#3d3c3c", "l": "#565656", "h": "#7f7f7f", "w": "#b4b4b4"}
@@ -71,6 +74,64 @@ def weave(name, palette):
             shade = [2, 3, 3, 2, 1, 0, 0, 1][along] + (1 if y % 2 == 0 and along < 4 else 0)
             image.putpixel((x, y), rgba(palette[shade]))
     save_texture(f"block/{name}", image)
+
+
+def bark(name, palette, seed):
+    """Upright streaks, like the side of a trunk."""
+    dice = random.Random(seed)
+    image = Image.new("RGBA", (16, 16))
+    for x in range(16):
+        y = dice.randrange(16)
+        for _ in range(4):  # one streak after the other, until the column is full
+            shade = dice.randrange(len(palette))
+            for _ in range(dice.randint(3, 7)):
+                image.putpixel((x, y % 16), rgba(palette[shade]))
+                y += 1
+    for x in range(16):
+        for y in range(16):
+            if image.getpixel((x, y))[3] == 0:
+                image.putpixel((x, y), rgba(palette[1]))
+    save_texture(f"block/{name}", image)
+
+
+def pulse(name, spots, phases=(0, 1, 2, 1)):
+    """Something that glows, now more and now less. Spots says how hot each pixel is, from 0 to 1. Everything else stays free."""
+    image = Image.new("RGBA", (16, 16 * len(phases)))
+    for frame, phase in enumerate(phases):
+        for (x, y), heat in spots.items():
+            shade = heat * (len(GLOW) - 1) + (0.6 * phase - 0.6 if (x * 7 + y * 3) % 5 < 3 else 0)
+            image.putpixel((x, y + 16 * frame), rgba(GLOW[max(0, min(len(GLOW) - 1, round(shade)))]))
+    save_texture(f"block/{name}", image)
+    path = ASSETS / f"textures/block/{name}.png.mcmeta"
+    path.write_text(json.dumps({"animation": {"interpolate": True, "frametime": 12}}, indent=2) + "\n")
+
+
+def cracks(seed):
+    """Lines that wander down the side of a trunk, for pulse. They meet again at the edge, so that it tiles."""
+    dice = random.Random(seed)
+    spots = {}
+    for start in (2, 7, 12):
+        x = start
+        for y in range(16):
+            spots[x % 16, y] = 0.6 + 0.4 * dice.random()
+            for side in (-1, 1):
+                if dice.random() < 0.35:
+                    spots.setdefault(((x + side) % 16, y), 0.25 * dice.random())
+            home = x - start
+            x += dice.choice([-1, 0, 0, 1]) if y < 12 else -(home > 0) + (home < 0)
+    return spots
+
+
+def coals(seed):
+    """Lumps with a glow between them, for pulse."""
+    dice = random.Random(seed)
+    middles = [(dice.uniform(0, 16), dice.uniform(0, 16)) for _ in range(14)]
+    spots = {}
+    for y in range(16):
+        for x in range(16):
+            near = sorted(min(abs(x - a), 16 - abs(x - a)) ** 2 + min(abs(y - b), 16 - abs(y - b)) ** 2 for a, b in middles)
+            spots[x, y] = max(0.0, 1 - (near[1] - near[0]) / 7)
+    return spots
 
 
 def picture(colours, rows):
@@ -139,23 +200,33 @@ def flint_core():
 
 # Models
 
-def box(start, end, turn=None):
-    """A box from one corner to the other, in pixels. Turn is an angle around the upright line through a point."""
+def box(start, end, turn=None, texture="all", glow=0):
+    """A box from one corner to the other, in pixels. Turn is an angle around the upright line through a point. Glow goes up to 15."""
     (x1, y1, z1), (x2, y2, z2) = start, end
     faces = {
-        "up": {"uv": [x1, z1, x2, z2], "texture": "#all"},
-        "down": {"uv": [x1, 16 - z2, x2, 16 - z1], "texture": "#all"},
-        "north": {"uv": [16 - x2, 16 - y2, 16 - x1, 16 - y1], "texture": "#all"},
-        "south": {"uv": [x1, 16 - y2, x2, 16 - y1], "texture": "#all"},
-        "west": {"uv": [z1, 16 - y2, z2, 16 - y1], "texture": "#all"},
-        "east": {"uv": [16 - z2, 16 - y2, 16 - z1, 16 - y1], "texture": "#all"},
+        "up": {"uv": [x1, z1, x2, z2]},
+        "down": {"uv": [x1, 16 - z2, x2, 16 - z1]},
+        "north": {"uv": [16 - x2, 16 - y2, 16 - x1, 16 - y1]},
+        "south": {"uv": [x1, 16 - y2, x2, 16 - y1]},
+        "west": {"uv": [z1, 16 - y2, z2, 16 - y1]},
+        "east": {"uv": [16 - z2, 16 - y2, 16 - z1, 16 - y1]},
     }
+    for face in faces.values():
+        face["texture"] = f"#{texture}"
     if y1 == 0:
         faces["down"]["cullface"] = "down"
     element = {"from": list(start), "to": list(end), "faces": faces}
     if turn:
         element["rotation"] = {"origin": turn[0], "axis": "y", "angle": turn[1]}
+    if glow:
+        element["light_emission"] = glow
     return element
+
+
+def model(name, textures, boxes):
+    """A model made of several textures, the first of which is also its dust. Without a colon in the name, a texture is one of ours."""
+    paths = {key: path if ":" in path else f"evolutioncraft:block/{path}" for key, path in textures.items()}
+    save_json(f"models/block/{name}", {"textures": {"particle": next(iter(paths.values()))} | paths, "elements": boxes})
 
 
 def block(name, boxes=None):
@@ -298,6 +369,24 @@ drawing("plant_fibre", {"o": "#2f3d1a", "d": "#4a5f27", "m": "#658036", "l": "#8
 ....odo...o.....
 .....o..........
 """)
+drawing("ember", {"o": "#2f2a14", "d": "#5f5426", "m": "#8a7a3a", "l": "#b3a052", "r": "#9a2f0c", "f": "#f58a1f", "y": "#ffd76a", "s": "#9b9690"}, """
+.........s......
+........s.......
+........s.......
+.........s......
+.......s........
+......ryfr......
+.....rfyyfr.....
+...omrfyyyfrmo..
+..olmmrfyfrmmlo.
+.oldmlmrrrmlmdlo
+.odlmmldmldmmldo
+..odllmmlmmlldo.
+...oodmllmmdoo..
+.....oodddoo....
+.......ooo......
+................
+""")
 CORD = {"o": "#3d3118", "d": "#6b5728", "m": "#8f783a", "l": "#b39a55", "h": "#cdb878"}
 drawing("cord", CORD, """
 ................
@@ -423,3 +512,52 @@ block_item("basket")
 flint_core()
 save_json("models/block/flint_core", {"textures": {"particle": "evolutioncraft:block/loose_flint"}})
 save_json("blockstates/flint_core", {"variants": {"": {"model": "evolutioncraft:block/flint_core"}}})
+
+bark("charred_log", CHARRED, seed=8)
+pulse("glowing_cracks", cracks(seed=3))
+
+# The fire pit: a ring of stones, the logs one by one, and what the fire looks like
+grain("ash", ASH, seed=10, stretch=0)
+pulse("embers", coals(seed=12))
+model("fire_pit", {"stone": "loose_stone", "ash": "ash"}, [
+    box((3, 0, 3), (13, 0.5, 13), texture="ash"),
+    box((5.25, 0, 0.75), (10.5, 4, 4.5), texture="stone"),
+    box((5.5, 0, 11.5), (10.75, 4, 15.25), texture="stone"),
+    box((0.75, 0, 5.5), (4.5, 4, 10.75), texture="stone"),
+    box((11.5, 0, 5.25), (15.25, 4, 10.5), texture="stone"),
+    box((1.5, 0, 2), (6, 3, 5.5), turn=([3.75, 0, 3.75], 45), texture="stone"),
+    box((10, 0, 2), (14.5, 3.5, 5.5), turn=([12.25, 0, 3.75], -45), texture="stone"),
+    box((1.5, 0, 10.5), (6, 3.5, 14), turn=([3.75, 0, 12.25], -45), texture="stone"),
+    box((10, 0, 10.5), (14.5, 3, 14), turn=([12.25, 0, 12.25], 45), texture="stone"),
+])
+LOGS = [
+    box((3.75, 0.5, 6), (12.25, 3, 8.5), turn=([8, 0, 8], 45), texture="log"),
+    box((3.75, 0.5, 8), (12.25, 3, 10.5), turn=([8, 0, 8], -45), texture="log"),
+    box((3.5, 3, 7), (12.5, 5.5, 9.5), turn=([8, 0, 8], 20), texture="log"),
+    box((6.5, 5.5, 3.5), (9, 8, 12.5), turn=([8, 0, 8], 15), texture="log"),
+]
+parts = [{"apply": {"model": "evolutioncraft:block/fire_pit"}}]
+for number, log in enumerate(LOGS, start=1):
+    enough = "|".join(str(wood) for wood in range(number, len(LOGS) + 1))
+    model(f"fire_pit_log_{number}", {"log": "fallen_branch"}, [log])
+    hot = [json.loads(json.dumps(log).replace("#log", f"#{layer}")) for layer in ("log", "cracks")]
+    hot[1]["light_emission"] = 15
+    model(f"fire_pit_burning_log_{number}", {"log": "charred_log", "cracks": "glowing_cracks"}, hot)
+    parts.append({"when": {"wood": enough, "fire": "cold"}, "apply": {"model": f"evolutioncraft:block/fire_pit_log_{number}"}})
+    parts.append({"when": {"wood": enough, "fire": "glowing|burning"}, "apply": {"model": f"evolutioncraft:block/fire_pit_burning_log_{number}"}})
+model("fire_pit_embers", {"embers": "embers"}, [
+    box((4.5, 0.5, 4.5), (11.5, 1, 11.5), texture="embers", glow=15),
+    box((6, 1, 6.5), (8.5, 2.25, 9), turn=([7.25, 0, 7.75], 30), texture="embers", glow=15),
+    box((8.5, 1, 8), (10.5, 2, 10), turn=([9.5, 0, 9], -20), texture="embers", glow=15),
+    box((8, 1, 5), (9.5, 1.75, 6.5), texture="embers", glow=15),
+])
+parts.append({"when": {"fire": "glowing|burning"}, "apply": {"model": "evolutioncraft:block/fire_pit_embers"}})
+FLAME = {"uv": [0, 0, 16, 16], "texture": "#fire"}
+upright = {"rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45, "rescale": True}, "shade_direction_override": "up", "light_emission": 15}
+model("fire_pit_flames", {"fire": "minecraft:block/campfire_fire"}, [
+    {"from": [2.5, 1.5, 8], "to": [13.5, 16.5, 8], "faces": {"north": FLAME, "south": FLAME}} | upright,
+    {"from": [8, 1.5, 2.5], "to": [8, 16.5, 13.5], "faces": {"west": FLAME, "east": FLAME}} | upright,
+])
+parts.append({"when": {"fire": "burning"}, "apply": {"model": "evolutioncraft:block/fire_pit_flames"}})
+save_json("blockstates/fire_pit", {"multipart": parts})
+block_item("fire_pit")

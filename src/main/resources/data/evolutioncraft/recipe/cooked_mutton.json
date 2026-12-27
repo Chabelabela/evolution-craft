@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:mutton",
+  "result": {"id": "minecraft:cooked_mutton"},
+  "cookingtime": 600,
+  "experience": 0,
+  "show_notification": false
+}

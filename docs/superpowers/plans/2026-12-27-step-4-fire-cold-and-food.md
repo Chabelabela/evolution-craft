@@ -712,7 +712,7 @@ git add -A && git commit -m "feat: add the rules of a fire"
 - Modify in `src/main/resources/data/evolutioncraft/evolutioncraft/knowledge/`: `sharp_edge.json`, `carried_fire.json`
 - Modify: `src/main/resources/data/minecraft/tags/block/blocks_motion_no_leaves.json`, `src/main/resources/assets/evolutioncraft/lang/en_us.json`, `tools/art.py`
 
-- [ ] **Step 1: Write the tests**
+- [x] **Step 1: Write the tests**
 
 `src/gametest/java/io/github/chabelabela/evolutioncraft/test/Pits.java`:
 
@@ -1102,12 +1102,12 @@ final class EmberTest {
      private GameTests() {
 ```
 
-- [ ] **Step 2: See them fail**
+- [x] **Step 2: See them fail**
 
 Run: `./gradlew runGameTestServer -Ptests='evolutioncraft:fire_pit/*'`
 Expected: `error: cannot find symbol`, because there's no fire pit
 
-- [ ] **Step 3: Register the fire pit and the ember**
+- [x] **Step 3: Register the fire pit and the ember**
 
 What burns is a data map, so that a later age or another mod can add its own fuel without code.
 
@@ -1194,7 +1194,7 @@ public final class FireContent {
      }
 ```
 
-- [ ] **Step 4: Let it burn and cook**
+- [x] **Step 4: Let it burn and cook**
 
 The block shows whether it burns and how much wood is in it, so players' computers know that without being told anything else. The block entity does everything in `passTime`. It never counts ticks but asks how much time has gone by, so sleeping, a fire that nobody was near and an ordinary tick are the same thing to it.
 
@@ -1723,7 +1723,7 @@ public final class EmberItem extends Item {
 }
 ```
 
-- [ ] **Step 5: Draw the food on its stones**
+- [x] **Step 5: Draw the food on its stones**
 
 `src/main/java/io/github/chabelabela/evolutioncraft/client/FirePitRenderer.java`:
 
@@ -1807,7 +1807,7 @@ final class FirePitRenderer implements BlockEntityRenderer<FirePit, FirePitRende
 }
 ```
 
-- [ ] **Step 6: Add the data**
+- [x] **Step 6: Add the data**
 
 All of Minecraft's recipes are switched off, so the cooked food needs its own files. They're campfire recipes, and their results are Minecraft's items.
 
@@ -2020,7 +2020,7 @@ All of Minecraft's recipes are switched off, so the cooked food needs its own fi
    "screen.evolutioncraft.chronicle.needed": "Still needed to end this age: %s",
 ```
 
-- [ ] **Step 7: Make the pictures and models**
+- [x] **Step 7: Make the pictures and models**
 
 A box can now glow in the dark and use one of several pictures.
 
@@ -2219,12 +2219,12 @@ A box can now glow in the dark and use one of several pictures.
 
 Run: `python3 tools/art.py`
 
-- [ ] **Step 8: See them pass**
+- [x] **Step 8: See them pass**
 
 Run: `./gradlew build runGameTestServer`
 Expected: `BUILD SUCCESSFUL` and `All 121 required tests passed`
 
-- [ ] **Step 9: Break it once**
+- [x] **Step 9: Break it once**
 
 | Change | Must fail |
 |---|---|
@@ -2245,7 +2245,7 @@ Expected: `BUILD SUCCESSFUL` and `All 121 required tests passed`
 | Rename `loot_table/blocks/fire_pit.json` | `content/every_block_drops_something` |
 | In `sharp_edge.json`, take away `"evolutioncraft:fire_pit"` | `made_in_the_hands/every_recipe_is_opened_by_one_discovery` |
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add -A && git commit -m "feat: add the fire pit, embers and cooking"

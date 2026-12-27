@@ -5,11 +5,13 @@ import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.CORD
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_FLAKE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.FLINT_SPEAR;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.HAND_AXE;
+import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.LOOSE_STONE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.PLANT_FIBRE;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.SPEAR_POINT;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.THATCH_ITEM;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.THATCH_SLAB_ITEM;
 import static io.github.chabelabela.evolutioncraft.crafting.CraftingContent.THATCH_STAIRS_ITEM;
+import static io.github.chabelabela.evolutioncraft.fire.FireContent.FIRE_PIT_ITEM;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HIDDEN;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HINTED;
 import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.TOLD;
@@ -48,6 +50,7 @@ final class MadeInTheHandsTest {
         assertMakes(helper, player, Items.STICK, 4, Items.OAK_LOG, HAND_AXE);
         assertMakes(helper, player, Items.WOODEN_SPEAR, 1, Items.STICK, FLINT_FLAKE);
         assertMakes(helper, player, FLINT_SPEAR, 1, Items.STICK, SPEAR_POINT, CORD);
+        assertMakes(helper, player, FIRE_PIT_ITEM, 1, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE, LOOSE_STONE);
         Players.leaveAndSucceed(helper, player);
     }
 
@@ -125,14 +128,14 @@ final class MadeInTheHandsTest {
         ServerPlayer player = Players.join(helper);
         assertBook(helper, player);
         Knowledge.discover(player, discovery("sharp_edge"));
-        assertBook(helper, player, "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
+        assertBook(helper, player, "fire_pit", "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
         Knowledge.tell(player);
         Knowledge.discover(player, discovery("hand_axe"));
-        assertBook(helper, player, "sticks", "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
+        assertBook(helper, player, "fire_pit", "sticks", "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
 
         // Whoever dies before telling has never known how to make sticks
         ServerPlayer after = helper.getLevel().getServer().getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
-        assertBook(helper, after, "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
+        assertBook(helper, after, "fire_pit", "thatch", "thatch_slab", "thatch_stairs", "wooden_spear");
         Players.leaveAndSucceed(helper, after);
     }
 

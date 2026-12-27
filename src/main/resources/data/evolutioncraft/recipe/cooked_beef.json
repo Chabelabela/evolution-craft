@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:beef",
+  "result": {"id": "minecraft:cooked_beef"},
+  "cookingtime": 600,
+  "experience": 0,
+  "show_notification": false
+}

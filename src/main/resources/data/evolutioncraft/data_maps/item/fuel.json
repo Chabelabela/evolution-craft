@@ -1,0 +1,6 @@
+{
+  "values": {
+    "#minecraft:logs_that_burn": {"minutes": 5},
+    "minecraft:stick": {"minutes": 1}
+  }
+}

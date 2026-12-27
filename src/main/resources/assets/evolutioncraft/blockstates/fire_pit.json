@@ -1,0 +1,97 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit"
+      }
+    },
+    {
+      "when": {
+        "wood": "1|2|3|4",
+        "fire": "cold"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_log_1"
+      }
+    },
+    {
+      "when": {
+        "wood": "1|2|3|4",
+        "fire": "glowing|burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_burning_log_1"
+      }
+    },
+    {
+      "when": {
+        "wood": "2|3|4",
+        "fire": "cold"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_log_2"
+      }
+    },
+    {
+      "when": {
+        "wood": "2|3|4",
+        "fire": "glowing|burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_burning_log_2"
+      }
+    },
+    {
+      "when": {
+        "wood": "3|4",
+        "fire": "cold"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_log_3"
+      }
+    },
+    {
+      "when": {
+        "wood": "3|4",
+        "fire": "glowing|burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_burning_log_3"
+      }
+    },
+    {
+      "when": {
+        "wood": "4",
+        "fire": "cold"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_log_4"
+      }
+    },
+    {
+      "when": {
+        "wood": "4",
+        "fire": "glowing|burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_burning_log_4"
+      }
+    },
+    {
+      "when": {
+        "fire": "glowing|burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_embers"
+      }
+    },
+    {
+      "when": {
+        "fire": "burning"
+      },
+      "apply": {
+        "model": "evolutioncraft:block/fire_pit_flames"
+      }
+    }
+  ]
+}

@@ -55,7 +55,10 @@ final class GameTests {
             TribesTest.class,
             WorldOriginTest.class);
     /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
-    private static final List<Class<?>> AT_ANY_TIME = List.of(PassingTimeTest.class);
+    private static final List<Class<?>> AT_ANY_TIME = List.of(
+            EmberTest.class,
+            FirePitTest.class,
+            PassingTimeTest.class);
 
     private GameTests() {
     }

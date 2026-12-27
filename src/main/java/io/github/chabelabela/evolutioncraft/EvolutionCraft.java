@@ -1,6 +1,7 @@
 package io.github.chabelabela.evolutioncraft;
 
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
+import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import io.github.chabelabela.evolutioncraft.knowledge.KnowledgeContent;
 import io.github.chabelabela.evolutioncraft.world.WorldContent;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,6 +27,7 @@ public final class EvolutionCraft {
         WorldContent.register(modBus);
         KnowledgeContent.register(modBus);
         CraftingContent.register(modBus);
+        FireContent.register(modBus);
         TABS.register(modBus);
     }
 

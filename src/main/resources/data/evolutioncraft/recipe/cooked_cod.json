@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:cod",
+  "result": {"id": "minecraft:cooked_cod"},
+  "cookingtime": 600,
+  "experience": 0,
+  "show_notification": false
+}

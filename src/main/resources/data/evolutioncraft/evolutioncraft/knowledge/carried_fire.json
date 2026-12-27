@@ -3,5 +3,14 @@
   "kind": "hands_on",
   "needs": [
     "evolutioncraft:sharp_edge"
+  ],
+  "opens": [
+    "evolutioncraft:cooked_beef",
+    "evolutioncraft:cooked_porkchop",
+    "evolutioncraft:cooked_mutton",
+    "evolutioncraft:cooked_chicken",
+    "evolutioncraft:cooked_rabbit",
+    "evolutioncraft:cooked_cod",
+    "evolutioncraft:cooked_salmon"
   ]
 }

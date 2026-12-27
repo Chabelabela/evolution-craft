@@ -1,0 +1,164 @@
+{
+  "textures": {
+    "particle": "evolutioncraft:block/charred_log",
+    "log": "evolutioncraft:block/charred_log",
+    "cracks": "evolutioncraft:block/glowing_cracks"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        3,
+        7
+      ],
+      "to": [
+        12.5,
+        5.5,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.5,
+            7,
+            12.5,
+            9.5
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            6.5,
+            12.5,
+            9
+          ],
+          "texture": "#log"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            10.5,
+            12.5,
+            13
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            10.5,
+            12.5,
+            13
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            7,
+            10.5,
+            9.5,
+            13
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            10.5,
+            9,
+            13
+          ],
+          "texture": "#log"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 20
+      }
+    },
+    {
+      "from": [
+        3.5,
+        3,
+        7
+      ],
+      "to": [
+        12.5,
+        5.5,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.5,
+            7,
+            12.5,
+            9.5
+          ],
+          "texture": "#cracks"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            6.5,
+            12.5,
+            9
+          ],
+          "texture": "#cracks"
+        },
+        "north": {
+          "uv": [
+            3.5,
+            10.5,
+            12.5,
+            13
+          ],
+          "texture": "#cracks"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            10.5,
+            12.5,
+            13
+          ],
+          "texture": "#cracks"
+        },
+        "west": {
+          "uv": [
+            7,
+            10.5,
+            9.5,
+            13
+          ],
+          "texture": "#cracks"
+        },
+        "east": {
+          "uv": [
+            6.5,
+            10.5,
+            9,
+            13
+          ],
+          "texture": "#cracks"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 20
+      },
+      "light_emission": 15
+    }
+  ]
+}

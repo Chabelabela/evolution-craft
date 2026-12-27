@@ -1,0 +1,85 @@
+{
+  "textures": {
+    "particle": "evolutioncraft:block/fallen_branch",
+    "log": "evolutioncraft:block/fallen_branch"
+  },
+  "elements": [
+    {
+      "from": [
+        3.75,
+        0.5,
+        6
+      ],
+      "to": [
+        12.25,
+        3,
+        8.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.75,
+            6,
+            12.25,
+            8.5
+          ],
+          "texture": "#log"
+        },
+        "down": {
+          "uv": [
+            3.75,
+            7.5,
+            12.25,
+            10
+          ],
+          "texture": "#log"
+        },
+        "north": {
+          "uv": [
+            3.75,
+            13,
+            12.25,
+            15.5
+          ],
+          "texture": "#log"
+        },
+        "south": {
+          "uv": [
+            3.75,
+            13,
+            12.25,
+            15.5
+          ],
+          "texture": "#log"
+        },
+        "west": {
+          "uv": [
+            6,
+            13,
+            8.5,
+            15.5
+          ],
+          "texture": "#log"
+        },
+        "east": {
+          "uv": [
+            7.5,
+            13,
+            10,
+            15.5
+          ],
+          "texture": "#log"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45
+      }
+    }
+  ]
+}

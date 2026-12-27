@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["evolutioncraft:loose_stone", "evolutioncraft:loose_stone", "evolutioncraft:loose_stone", "evolutioncraft:loose_stone"],
+  "result": {"id": "evolutioncraft:fire_pit"},
+  "show_notification": false
+}
