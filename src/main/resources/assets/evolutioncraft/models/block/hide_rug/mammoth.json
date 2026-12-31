@@ -1,0 +1,40 @@
+{
+  "textures": {
+    "particle": "evolutioncraft:block/hide_rug/mammoth",
+    "rug": "evolutioncraft:block/hide_rug/mammoth"
+  },
+  "elements": [
+    {
+      "from": [
+        -8,
+        0.5,
+        -8
+      ],
+      "to": [
+        24,
+        0.5,
+        24
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#rug"
+        },
+        "down": {
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ],
+          "texture": "#rug"
+        }
+      }
+    }
+  ]
+}

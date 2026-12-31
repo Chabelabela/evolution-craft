@@ -1,15 +1,12 @@
 package io.github.chabelabela.evolutioncraft.survival;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.animals.AnimalsContent;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
-import net.minecraft.world.item.component.Consumables;
-import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
@@ -25,9 +22,7 @@ final class RawFood {
 
     @SubscribeEvent
     static void modifyComponents(ModifyDefaultComponentsEvent event) {
-        Consumable gamble = Consumables.defaultFood()
-                .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600), 0.5F))
-                .build();
+        Consumable gamble = AnimalsContent.illness(0.5F);
         for (Item item : ITEMS) {
             event.modify(item, (components, context, same) -> components.set(DataComponents.CONSUMABLE, gamble));
         }

@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.client;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.animals.AnimalBody;
+import io.github.chabelabela.evolutioncraft.animals.AnimalsContent;
 import io.github.chabelabela.evolutioncraft.animals.CuttingUp;
 import io.github.chabelabela.evolutioncraft.animals.Fur;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
@@ -56,6 +57,8 @@ final class HowTo {
             add(event, "hand_axe", ATTACK);
         } else if (stack.is(CraftingContent.CORD)) {
             add(event, "cord", USE);
+        } else if (stack.is(AnimalsContent.SMOKED_HIDE)) {
+            add(event, "smoked_hide", USE);
         } else if (stack.is(ItemTags.SPEARS)) {
             add(event, "spear.charge", USE);
             add(event, "spear.jab", ATTACK);

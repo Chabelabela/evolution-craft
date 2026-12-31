@@ -8,6 +8,7 @@
   "block.evolutioncraft.fallen_branch": "Fallen Branch",
   "block.evolutioncraft.fire_pit": "Fire Pit",
   "block.evolutioncraft.flint_core": "Flint Core",
+  "block.evolutioncraft.hide_rug": "Hide Rug",
   "block.evolutioncraft.loose_flint": "Flint",
   "block.evolutioncraft.loose_stone": "Loose Stone",
   "block.evolutioncraft.red_ochre": "Red Ochre",
@@ -187,6 +188,7 @@
   "tooltip.evolutioncraft.hand_axe": "%s on a trunk: fell the tree",
   "tooltip.evolutioncraft.loose_stone": "%s on a flint on the ground: strike it",
   "tooltip.evolutioncraft.loose_stone.light": "%s + %s: strike it lightly",
+  "tooltip.evolutioncraft.smoked_hide": "%s on the ground: lay it down as a rug",
   "tooltip.evolutioncraft.spear.charge": "Hold %s: charge",
   "tooltip.evolutioncraft.spear.jab": "%s: jab"
 }

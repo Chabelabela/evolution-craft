@@ -33,7 +33,7 @@ class WarmthTest {
     }
 
     private static String night(float land, boolean roof, int clothes, Fireside fire) {
-        Around around = new Around(land, true, false, false, roof, clothes, fire);
+        Around around = new Around(land, true, false, false, roof, false, clothes, fire);
         Warmth warmth = Warmth.FULL;
         int health = HEALTH;
         for (int second = 0; second < NIGHT; second++) {
@@ -68,8 +68,14 @@ class WarmthTest {
     @Test
     void rainAndAGlowingFire() {
         assertEquals(2, Warmth.FULL.afterASecond(day(true, false), 1).cold());
-        Around fire = new Around(0.8F, true, true, false, false, 0, Fireside.GLOWING);
+        Around fire = new Around(0.8F, true, true, false, false, false, 0, Fireside.GLOWING);
         assertEquals(2, Warmth.FULL.afterASecond(fire, 1).cold());
+    }
+
+    @Test
+    void aRugIsWorthAsMuchAsARoof() {
+        Around rug = new Around(0.8F, true, false, false, false, true, 0, Fireside.NONE);
+        assertEquals(2, Warmth.FULL.afterASecond(rug, 1).cold());
     }
 
     @Test
@@ -82,7 +88,7 @@ class WarmthTest {
     void itHurtsEveryEightSecondsWhenNothingIsLeft() {
         Warmth warmth = new Warmth(0.1F, 0, 0, 0);
         for (int second = 0; second <= 24; second++) {
-            warmth = warmth.afterASecond(new Around(0.8F, true, false, false, false, 0, Fireside.NONE), 1);
+            warmth = warmth.afterASecond(new Around(0.8F, true, false, false, false, false, 0, Fireside.NONE), 1);
             assertEquals(second == 8 || second == 16 || second == 24, warmth.hurts(), "after " + second + " seconds");
         }
         assertFalse(warmth.afterASecond(day(false, false), 1).hurts());
@@ -103,10 +109,10 @@ class WarmthTest {
 
     @Test
     void theColdCanBeStrongerOrOff() {
-        Around night = new Around(0.8F, true, false, false, false, 0, Fireside.NONE);
+        Around night = new Around(0.8F, true, false, false, false, false, 0, Fireside.NONE);
         assertEquals(99.4F, Warmth.FULL.afterASecond(night, 2).left(), 0.001F);
         assertEquals(Warmth.FULL, Warmth.FULL.afterASecond(night, 0));
-        assertEquals(51, new Warmth(50, 0, 0, 0).afterASecond(new Around(0.8F, true, false, false, false, 4, Fireside.NONE), 2).left());
+        assertEquals(51, new Warmth(50, 0, 0, 0).afterASecond(new Around(0.8F, true, false, false, false, false, 4, Fireside.NONE), 2).left());
     }
 
     private static Warmth warmth(float left) {
@@ -114,6 +120,6 @@ class WarmthTest {
     }
 
     private static Around day(boolean rain, boolean inWater) {
-        return new Around(0.8F, false, rain, inWater, false, 0, Fireside.NONE);
+        return new Around(0.8F, false, rain, inWater, false, false, 0, Fireside.NONE);
     }
 }

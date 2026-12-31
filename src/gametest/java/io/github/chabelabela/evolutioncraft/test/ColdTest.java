@@ -1,10 +1,11 @@
 package io.github.chabelabela.evolutioncraft.test;
 
 import io.github.chabelabela.evolutioncraft.Settings;
+import io.github.chabelabela.evolutioncraft.animals.AnimalsContent;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
-import io.github.chabelabela.evolutioncraft.fire.FirePitBlock;
 import io.github.chabelabela.evolutioncraft.fire.FirePitBlock.Stage;
+import io.github.chabelabela.evolutioncraft.fire.FirePitBlock;
 import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.survival.Cold;
 import io.github.chabelabela.evolutioncraft.survival.SurvivalContent;
@@ -89,6 +90,14 @@ final class ColdTest {
         assertCold(helper, player, -6, "and foot wraps");
         player.setItemSlot(EquipmentSlot.MAINHAND, SurvivalContent.HIDE_HOOD.toStack());
         assertCold(helper, player, -6, "but only what you wear");
+        Players.leaveAndSucceed(helper, player);
+    }
+
+    static void aRugOnTheGroundHelps(GameTestHelper helper) {
+        ServerPlayer player = joinOnThePlains(helper);
+        assertCold(helper, player, 0, "on the ground");
+        helper.setBlock(new BlockPos(2, 0, 2), AnimalsContent.HIDE_RUG.get());
+        assertCold(helper, player, -1, "on a rug");
         Players.leaveAndSucceed(helper, player);
     }
 

@@ -99,6 +99,7 @@ final class HuntingTest {
         Sky.passUntil(helper, DayTime.DAYBREAK);
         wolf.targetSelector.tick();
         helper.assertTrue(target(wolf) == null, "It should have let go");
+        helper.assertFalse(wolf.isAngry(), "It shouldn't look angry any more");
         wolf.discard();
         Players.leaveAndSucceed(helper, player);
     }

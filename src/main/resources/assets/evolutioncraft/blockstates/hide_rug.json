@@ -1,0 +1,229 @@
+{
+  "variants": {
+    "facing=north,fur=plain": {
+      "model": "evolutioncraft:block/hide_rug"
+    },
+    "facing=north,fur=camel": {
+      "model": "evolutioncraft:block/hide_rug/camel"
+    },
+    "facing=north,fur=cow": {
+      "model": "evolutioncraft:block/hide_rug/cow"
+    },
+    "facing=north,fur=donkey": {
+      "model": "evolutioncraft:block/hide_rug/donkey"
+    },
+    "facing=north,fur=fox": {
+      "model": "evolutioncraft:block/hide_rug/fox"
+    },
+    "facing=north,fur=goat": {
+      "model": "evolutioncraft:block/hide_rug/goat"
+    },
+    "facing=north,fur=horse": {
+      "model": "evolutioncraft:block/hide_rug/horse"
+    },
+    "facing=north,fur=llama": {
+      "model": "evolutioncraft:block/hide_rug/llama"
+    },
+    "facing=north,fur=mammoth": {
+      "model": "evolutioncraft:block/hide_rug/mammoth"
+    },
+    "facing=north,fur=mooshroom": {
+      "model": "evolutioncraft:block/hide_rug/mooshroom"
+    },
+    "facing=north,fur=mule": {
+      "model": "evolutioncraft:block/hide_rug/mule"
+    },
+    "facing=north,fur=pig": {
+      "model": "evolutioncraft:block/hide_rug/pig"
+    },
+    "facing=north,fur=polar_bear": {
+      "model": "evolutioncraft:block/hide_rug/polar_bear"
+    },
+    "facing=north,fur=sheep": {
+      "model": "evolutioncraft:block/hide_rug/sheep"
+    },
+    "facing=north,fur=wolf": {
+      "model": "evolutioncraft:block/hide_rug/wolf"
+    },
+    "facing=east,fur=plain": {
+      "model": "evolutioncraft:block/hide_rug",
+      "y": 90
+    },
+    "facing=east,fur=camel": {
+      "model": "evolutioncraft:block/hide_rug/camel",
+      "y": 90
+    },
+    "facing=east,fur=cow": {
+      "model": "evolutioncraft:block/hide_rug/cow",
+      "y": 90
+    },
+    "facing=east,fur=donkey": {
+      "model": "evolutioncraft:block/hide_rug/donkey",
+      "y": 90
+    },
+    "facing=east,fur=fox": {
+      "model": "evolutioncraft:block/hide_rug/fox",
+      "y": 90
+    },
+    "facing=east,fur=goat": {
+      "model": "evolutioncraft:block/hide_rug/goat",
+      "y": 90
+    },
+    "facing=east,fur=horse": {
+      "model": "evolutioncraft:block/hide_rug/horse",
+      "y": 90
+    },
+    "facing=east,fur=llama": {
+      "model": "evolutioncraft:block/hide_rug/llama",
+      "y": 90
+    },
+    "facing=east,fur=mammoth": {
+      "model": "evolutioncraft:block/hide_rug/mammoth",
+      "y": 90
+    },
+    "facing=east,fur=mooshroom": {
+      "model": "evolutioncraft:block/hide_rug/mooshroom",
+      "y": 90
+    },
+    "facing=east,fur=mule": {
+      "model": "evolutioncraft:block/hide_rug/mule",
+      "y": 90
+    },
+    "facing=east,fur=pig": {
+      "model": "evolutioncraft:block/hide_rug/pig",
+      "y": 90
+    },
+    "facing=east,fur=polar_bear": {
+      "model": "evolutioncraft:block/hide_rug/polar_bear",
+      "y": 90
+    },
+    "facing=east,fur=sheep": {
+      "model": "evolutioncraft:block/hide_rug/sheep",
+      "y": 90
+    },
+    "facing=east,fur=wolf": {
+      "model": "evolutioncraft:block/hide_rug/wolf",
+      "y": 90
+    },
+    "facing=south,fur=plain": {
+      "model": "evolutioncraft:block/hide_rug",
+      "y": 180
+    },
+    "facing=south,fur=camel": {
+      "model": "evolutioncraft:block/hide_rug/camel",
+      "y": 180
+    },
+    "facing=south,fur=cow": {
+      "model": "evolutioncraft:block/hide_rug/cow",
+      "y": 180
+    },
+    "facing=south,fur=donkey": {
+      "model": "evolutioncraft:block/hide_rug/donkey",
+      "y": 180
+    },
+    "facing=south,fur=fox": {
+      "model": "evolutioncraft:block/hide_rug/fox",
+      "y": 180
+    },
+    "facing=south,fur=goat": {
+      "model": "evolutioncraft:block/hide_rug/goat",
+      "y": 180
+    },
+    "facing=south,fur=horse": {
+      "model": "evolutioncraft:block/hide_rug/horse",
+      "y": 180
+    },
+    "facing=south,fur=llama": {
+      "model": "evolutioncraft:block/hide_rug/llama",
+      "y": 180
+    },
+    "facing=south,fur=mammoth": {
+      "model": "evolutioncraft:block/hide_rug/mammoth",
+      "y": 180
+    },
+    "facing=south,fur=mooshroom": {
+      "model": "evolutioncraft:block/hide_rug/mooshroom",
+      "y": 180
+    },
+    "facing=south,fur=mule": {
+      "model": "evolutioncraft:block/hide_rug/mule",
+      "y": 180
+    },
+    "facing=south,fur=pig": {
+      "model": "evolutioncraft:block/hide_rug/pig",
+      "y": 180
+    },
+    "facing=south,fur=polar_bear": {
+      "model": "evolutioncraft:block/hide_rug/polar_bear",
+      "y": 180
+    },
+    "facing=south,fur=sheep": {
+      "model": "evolutioncraft:block/hide_rug/sheep",
+      "y": 180
+    },
+    "facing=south,fur=wolf": {
+      "model": "evolutioncraft:block/hide_rug/wolf",
+      "y": 180
+    },
+    "facing=west,fur=plain": {
+      "model": "evolutioncraft:block/hide_rug",
+      "y": 270
+    },
+    "facing=west,fur=camel": {
+      "model": "evolutioncraft:block/hide_rug/camel",
+      "y": 270
+    },
+    "facing=west,fur=cow": {
+      "model": "evolutioncraft:block/hide_rug/cow",
+      "y": 270
+    },
+    "facing=west,fur=donkey": {
+      "model": "evolutioncraft:block/hide_rug/donkey",
+      "y": 270
+    },
+    "facing=west,fur=fox": {
+      "model": "evolutioncraft:block/hide_rug/fox",
+      "y": 270
+    },
+    "facing=west,fur=goat": {
+      "model": "evolutioncraft:block/hide_rug/goat",
+      "y": 270
+    },
+    "facing=west,fur=horse": {
+      "model": "evolutioncraft:block/hide_rug/horse",
+      "y": 270
+    },
+    "facing=west,fur=llama": {
+      "model": "evolutioncraft:block/hide_rug/llama",
+      "y": 270
+    },
+    "facing=west,fur=mammoth": {
+      "model": "evolutioncraft:block/hide_rug/mammoth",
+      "y": 270
+    },
+    "facing=west,fur=mooshroom": {
+      "model": "evolutioncraft:block/hide_rug/mooshroom",
+      "y": 270
+    },
+    "facing=west,fur=mule": {
+      "model": "evolutioncraft:block/hide_rug/mule",
+      "y": 270
+    },
+    "facing=west,fur=pig": {
+      "model": "evolutioncraft:block/hide_rug/pig",
+      "y": 270
+    },
+    "facing=west,fur=polar_bear": {
+      "model": "evolutioncraft:block/hide_rug/polar_bear",
+      "y": 270
+    },
+    "facing=west,fur=sheep": {
+      "model": "evolutioncraft:block/hide_rug/sheep",
+      "y": 270
+    },
+    "facing=west,fur=wolf": {
+      "model": "evolutioncraft:block/hide_rug/wolf",
+      "y": 270
+    }
+  }
+}

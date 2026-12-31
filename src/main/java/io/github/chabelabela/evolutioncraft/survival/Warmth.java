@@ -32,15 +32,17 @@ public record Warmth(float left, float cold, int wetFor, int frozenFor) {
      *
      * @param land the temperature of the biome
      * @param rain whether rain or snow falls on them
+     * @param rug whether there's a hide on the ground under them
      * @param clothes how many pieces of warm clothing they wear
      */
-    record Around(float land, boolean night, boolean rain, boolean inWater, boolean roof, int clothes, Fireside fire) {
+    record Around(float land, boolean night, boolean rain, boolean inWater, boolean roof, boolean rug, int clothes, Fireside fire) {
         private float cold(boolean wet) {
             return Math.clamp((0.8F - this.land) * 8, 0, 8)
                     + (this.night ? 3 : 0)
                     + (this.rain ? 2 : 0)
                     + (wet ? 4 : 0)
                     - (this.roof ? 1 : 0)
+                    - (this.rug ? 1 : 0)
                     - 1.5F * this.clothes
                     + this.fire.cold;
         }

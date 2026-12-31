@@ -45,6 +45,7 @@ final class GameTests {
             FlintCoreTest.class,
             FoodTest.class,
             GroundTest.class,
+            HideRugTest.class,
             HidesTest.class,
             KnowledgeTest.class,
             LocatorBarTest.class,

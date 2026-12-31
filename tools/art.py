@@ -755,6 +755,13 @@ def has_second_colour(kind, x, y, across, along):
     return across < 0.17 if kind == "back" else across > 0.7 or along > 0.93
 
 
+def side_by_side(image, drawn, colours, left, top):
+    """The same drawing twice, the second one as its mirror image on the other side."""
+    sprite = picture(colours, drawn)
+    image.alpha_composite(sprite, (left, top))
+    image.alpha_composite(sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (image.width - left - sprite.width, top))
+
+
 def furry(name, plain, rows, inside="", ears=False):
     """An item with one picture for each kind of fur. The letters o, d, m, l and h become fur, except those inside, and g, f and w its second colour."""
     save_texture(f"item/{name}", picture(plain, rows))
@@ -769,9 +776,7 @@ def furry(name, plain, rows, inside="", ears=False):
         if ears:
             sprites = [(EARS[ear], first | {"i": "#b5675a"})] + ([(HORN, {"o": first["o"], "H": horn})] if horn else [])
             for (x, y, drawn), colours in sprites:
-                sprite = picture(colours, drawn)
-                image.alpha_composite(sprite, (x, y))
-                image.alpha_composite(sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT), (16 - x - sprite.width, y))
+                side_by_side(image, drawn, colours, x, y)
         save_texture(f"item/{name}/{fur}", image)
         save_json(f"models/item/{name}/{fur}", {"parent": "minecraft:item/generated", "textures": {"layer0": f"evolutioncraft:item/{name}/{fur}"}})
         cases.append({"when": fur, "model": {"type": "minecraft:model", "model": f"evolutioncraft:item/{name}/{fur}"}})
@@ -801,6 +806,61 @@ PELT = """
 furry("raw_hide", {"o": "#2a1a12", "d": "#5a3d28", "m": "#7d5a3c", "l": "#b5675a", "h": "#cf8a7c"}, PELT, inside="lh")
 furry("scraped_hide", {"o": "#6b553c", "d": "#a98f6c", "m": "#cbb48e", "l": "#dfcdab", "h": "#efe3c8"}, PELT, inside="lh")
 furry("smoked_hide", {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440"}, PELT)
+
+# The same hide on the ground, twice as large, with a head
+
+HEAD = """
+...oooooo...
+..ommllmmo..
+.ommllllmmo.
+.ombmllmbmo.
+.oomllllmoo.
+..omllllmo..
+..oolllloo..
+...onllno...
+....oooo....
+"""
+
+
+def rug(name, fur=None):
+    first = dict(zip("odmlh", shades(FURS[fur][0]))) if fur else {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440"}
+    if fur:
+        first["o"] = shades(shades(FURS[fur][0])[1])[2]  # on the ground, a dark outline would look like a stone
+    other, kind = (dict(zip("odmlh", shades(FURS[fur][1]))), FURS[fur][2]) if fur else (None, None)
+    dice = random.Random(5)
+    rows = PELT.split()
+    image = Image.new("RGBA", (32, 32))
+    for y in range(32):
+        for x in range(32):
+            letter = rows[y // 2][x // 2]
+            if letter == ".":
+                continue
+            place = (x, y) if kind == "patches" else (x // 2, y // 2)
+            colours = other if kind and letter != "o" and has_second_colour(kind, *place, abs(x - 15.5) / 14, y / 31) else first
+            # Single hairs, so that it isn't only a small picture made large
+            tone = "odmlh".index(letter) + (dice.choice((-1, 0, 0, 0, 1)) if letter != "o" else 0)
+            image.putpixel((x, y), rgba(colours["odmlh"[max(0, min(4, tone))]]))
+    head = Image.new("RGBA", (32, 9))
+    head.alpha_composite(picture(first | {"b": "#0e0b0a", "n": "#1a1110"}, HEAD), (10, 0))
+    if fur:
+        ear, horn = FURS[fur][3:]
+        side_by_side(head, EARS[ear][2], first | {"i": "#b5675a"}, {"side": 7, "round": 9}.get(ear, 10), 3 if ear == "side" else 0)
+        if horn:
+            side_by_side(head, HORN[2], {"o": first["o"], "H": horn}, 12, 0)
+    # Seen from above, its nose points away from the body
+    image.alpha_composite(head.transpose(Image.Transpose.FLIP_TOP_BOTTOM), (0, 0))
+    save_texture(f"block/{name}", image)
+    flat = {"uv": [0, 0, 16, 16], "texture": "#rug"}
+    model(name, {"rug": name}, [{"from": [-8, 0.5, -8], "to": [24, 0.5, 24], "faces": {"up": flat, "down": {"uv": [0, 16, 16, 0], "texture": "#rug"}}}])
+
+
+rug("hide_rug")
+for fur in FURS:
+    rug(f"hide_rug/{fur}", fur)
+save_json("blockstates/hide_rug", {"variants": {
+    f"facing={facing},fur={fur}": {"model": "evolutioncraft:block/hide_rug" + ("" if fur == "plain" else f"/{fur}")} | ({"y": turn} if turn else {})
+    for facing, turn in (("north", 0), ("east", 90), ("south", 180), ("west", 270)) for fur in ["plain", *FURS]
+}})
 CLOTHES = {"o": "#24150b", "d": "#4f331c", "m": "#654326", "l": "#7b5230", "h": "#8f6440",
            "g": "#8d7757", "f": "#c9b48f", "w": "#e0cfae", "k": "#8f783a", "c": "#d6c38a", "b": "#170d07"}
 furry("hide_hood", CLOTHES, """

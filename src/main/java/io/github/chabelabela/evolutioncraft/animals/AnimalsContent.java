@@ -15,6 +15,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
@@ -89,7 +90,14 @@ public final class AnimalsContent {
             .networkSynchronized(Fur.STREAM_CODEC));
     public static final DeferredItem<Item> RAW_HIDE = ITEMS.registerSimpleItem("raw_hide");
     public static final DeferredItem<Item> SCRAPED_HIDE = ITEMS.registerSimpleItem("scraped_hide");
-    public static final DeferredItem<Item> SMOKED_HIDE = ITEMS.registerSimpleItem("smoked_hide");
+    public static final DeferredBlock<HideRug> HIDE_RUG = BLOCKS.registerBlock("hide_rug", HideRug::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_BROWN)
+            .sound(BlockSoundSets.WOOL)
+            .noCollision()
+            .instabreak()
+            .noLootTable()
+            .pushReaction(PushReaction.POPPED));
+    public static final DeferredItem<BlockItem> SMOKED_HIDE = ITEMS.registerItem("smoked_hide", properties -> new BlockItem(HIDE_RUG.get(), properties.useItemDescriptionPrefix()));
 
     // What's inside. The meat is as good as beef
     public static final DeferredItem<Item> RAW_MEAT = ITEMS.registerSimpleItem("raw_meat", () -> new Item.Properties().food(food(3, 0.3F), illness(0.5F)));
@@ -114,8 +122,8 @@ public final class AnimalsContent {
         return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
     }
 
-    /** 30 seconds of hunger, this often. */
-    private static Consumable illness(float probability) {
+    /** Food that makes you hungry for 30 seconds, this often. */
+    public static Consumable illness(float probability) {
         return Consumables.defaultFood()
                 .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600), probability))
                 .build();

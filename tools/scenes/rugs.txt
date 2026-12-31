@@ -1,0 +1,55 @@
+# Hides that still look like their animal: on the ground, and as clothes (spec, section 6)
+world 1 survival
+wait 3
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/gamerule advance_time false
+/gamerule advance_weather false
+/time set 5000
+/weather clear
+/kill @e[type=!player]
+/kill @e[type=!player]
+/fill ~-8 ~-1 ~-8 ~8 ~-1 ~12 oak_planks
+/fill ~-8 ~ ~-8 ~8 ~7 ~12 air
+/kill @e[type=item]
+press j
+wait 1
+press escape
+/setblock ~-5 ~ ~3 evolutioncraft:hide_rug[fur=cow,facing=south]
+/setblock ~-2 ~ ~3 evolutioncraft:hide_rug[fur=fox,facing=south]
+/setblock ~1 ~ ~3 evolutioncraft:hide_rug[fur=polar_bear,facing=south]
+/setblock ~4 ~ ~3 evolutioncraft:hide_rug[fur=mammoth,facing=south]
+/setblock ~-5 ~ ~6 evolutioncraft:hide_rug[fur=goat,facing=south]
+/setblock ~-2 ~ ~6 evolutioncraft:hide_rug[fur=sheep,facing=south]
+/setblock ~1 ~ ~6 evolutioncraft:hide_rug[fur=wolf,facing=south]
+/setblock ~4 ~ ~6 evolutioncraft:hide_rug[fur=horse,facing=south]
+look 0 35
+wait 1
+shot rugs-1-on-the-ground
+/fill ~-8 ~ ~ ~8 ~ ~12 air
+/item replace entity @s weapon.mainhand with evolutioncraft:smoked_hide[evolutioncraft:fur=llama]
+look 0 60
+wait 0.5
+hold use 0.1
+wait 1
+shot rugs-2-laid-down
+hold use 0.1
+wait 0.5
+press e
+wait 1
+mouse 496 494
+wait 0.5
+shot rugs-3-picked-up
+press escape
+/clear @s
+/summon armor_stand ~-4 ~ ~5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"evolutioncraft:hide_hood",components:{"evolutioncraft:fur":"cow","minecraft:equippable":{slot:"head",asset_id:"evolutioncraft:hide/cow"}}},chest:{id:"evolutioncraft:hide_cloak",components:{"minecraft:equippable":{slot:"chest",asset_id:"evolutioncraft:hide/cow"}}},legs:{id:"evolutioncraft:hide_leggings",components:{"minecraft:equippable":{slot:"legs",asset_id:"evolutioncraft:hide/cow"}}},feet:{id:"evolutioncraft:foot_wraps",components:{"minecraft:equippable":{slot:"feet",asset_id:"evolutioncraft:hide/cow"}}}}}
+/summon armor_stand ~-2 ~ ~5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"evolutioncraft:hide_hood",components:{"minecraft:equippable":{slot:"head",asset_id:"evolutioncraft:hide/fox"}}},chest:{id:"evolutioncraft:hide_cloak",components:{"minecraft:equippable":{slot:"chest",asset_id:"evolutioncraft:hide/fox"}}},legs:{id:"evolutioncraft:hide_leggings",components:{"minecraft:equippable":{slot:"legs",asset_id:"evolutioncraft:hide/fox"}}},feet:{id:"evolutioncraft:foot_wraps",components:{"minecraft:equippable":{slot:"feet",asset_id:"evolutioncraft:hide/fox"}}}}}
+/summon armor_stand ~ ~ ~5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:"evolutioncraft:hide_hood",components:{"minecraft:equippable":{slot:"head",asset_id:"evolutioncraft:hide/wolf"}}},chest:{id:"evolutioncraft:hide_cloak",components:{"minecraft:equippable":{slot:"chest",asset_id:"evolutioncraft:hide/wolf"}}},legs:{id:"evolutioncraft:hide_leggings",components:{"minecraft:equippable":{slot:"legs",asset_id:"evolutioncraft:hide/wolf"}}},feet:{id:"evolutioncraft:foot_wraps",components:{"minecraft:equippable":{slot:"feet",asset_id:"evolutioncraft:hide/wolf"}}}}}
+/summon armor_stand ~2 ~ ~5 {ShowArms:1b,Rotation:[200f,0f],equipment:{head:{id:"evolutioncraft:hide_hood",components:{"minecraft:equippable":{slot:"head",asset_id:"evolutioncraft:hide/goat"}}},chest:{id:"evolutioncraft:hide_cloak",components:{"minecraft:equippable":{slot:"chest",asset_id:"evolutioncraft:hide/goat"}}},legs:{id:"evolutioncraft:hide_leggings",components:{"minecraft:equippable":{slot:"legs",asset_id:"evolutioncraft:hide/goat"}}},feet:{id:"evolutioncraft:foot_wraps",components:{"minecraft:equippable":{slot:"feet",asset_id:"evolutioncraft:hide/goat"}}}}}
+/summon armor_stand ~4 ~ ~5 {ShowArms:1b,Rotation:[20f,0f],equipment:{head:{id:"evolutioncraft:hide_hood",components:{"minecraft:equippable":{slot:"head",asset_id:"evolutioncraft:hide/mammoth"}}},chest:{id:"evolutioncraft:hide_cloak",components:{"minecraft:equippable":{slot:"chest",asset_id:"evolutioncraft:hide/mammoth"}}},legs:{id:"evolutioncraft:hide_leggings",components:{"minecraft:equippable":{slot:"legs",asset_id:"evolutioncraft:hide/mammoth"}}},feet:{id:"evolutioncraft:foot_wraps",components:{"minecraft:equippable":{slot:"feet",asset_id:"evolutioncraft:hide/mammoth"}}}}}
+look 0 12
+wait 2
+shot rugs-4-as-clothes
+/tp @s ~-3 ~ ~2.6
+wait 1
+shot rugs-5-close

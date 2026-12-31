@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.survival;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.Settings;
+import io.github.chabelabela.evolutioncraft.animals.HideRug;
 import io.github.chabelabela.evolutioncraft.fire.FirePits;
 import io.github.chabelabela.evolutioncraft.knowledge.Discovery;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
@@ -72,6 +73,7 @@ public final class Cold {
                 level.precipitationAt(head) != Biome.Precipitation.NONE,
                 player.isInWater(),
                 hasRoof(player, head),
+                HideRug.isUnder(player),
                 (int) Stream.of(EquipmentSlot.values()).filter(slot -> player.getItemBySlot(slot).is(SurvivalContent.WARM_CLOTHES) && slot.isArmor()).count(),
                 switch (FirePits.best(level, player.blockPosition(), FIRE_REACHES)) {
                     case COLD -> Fireside.NONE;
