@@ -49,7 +49,7 @@ public final class AnimalBody extends Entity implements Leashable, IEntityWithCo
     private static final EntityDataAccessor<Float> LEFT = SynchedEntityData.defineId(AnimalBody.class, EntityDataSerializers.FLOAT);
     /** What would only be in the way: a body has its own place, and is nobody that the game knows. */
     private static final List<String> NOT_KEPT = List.of("UUID", "Pos", "Motion", "Rotation", "Passengers", "leash", "Fire", "HasVisualFire",
-            "Health", "DeathTime", "HurtTime", "HurtByTimestamp", "Brain", "Items", "equipment", "drop_chances", "active_effects", "NeoForgeData");
+            "Health", "DeathTime", "HurtTime", "HurtByTimestamp", "Brain", "Items", "equipment", "drop_chances", "active_effects", "anger_end_time", "angry_at", "NeoForgeData");
 
     /** The animal as it's saved, so that the body can look exactly like it. */
     private CompoundTag animal = new CompoundTag();

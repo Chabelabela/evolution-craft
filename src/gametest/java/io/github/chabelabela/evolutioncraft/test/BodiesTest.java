@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.animal.equine.Donkey;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -52,6 +53,18 @@ final class BodiesTest {
         helper.assertValueEqual(Bodies.all(helper).size(), 0, "bodies of a calf");
         helper.assertValueEqual(Bodies.pickUpEverything(helper), List.of(), "things a calf leaves");
         helper.succeed();
+    }
+
+    static void aDeadWolfIsNotAngryAnyMore(GameTestHelper helper) {
+        Wolf wolf = helper.spawn(EntityTypes.WOLF, Bodies.PLACE);
+        ServerPlayer player = Players.join(helper);
+        wolf.setTarget(player);
+        wolf.updatePersistentAnger(helper.getLevel(), true);
+        helper.assertTrue(wolf.isAngry(), "It should be angry as long as it lives");
+        AnimalBody body = Bodies.of(helper, wolf);
+        Entity drawn = EntityType.loadEntityRecursive(body.animal().copy(), helper.getLevel(), new EntitySpawnRequest(EntitySpawnReason.LOAD, true), EntityProcessor.NOP);
+        helper.assertTrue(drawn instanceof Wolf dead && !dead.isAngry(), "Its eyes shouldn't be red");
+        Players.leaveAndSucceed(helper, player);
     }
 
     static void whatItCarriedFallsDown(GameTestHelper helper) {

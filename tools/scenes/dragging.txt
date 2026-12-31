@@ -39,7 +39,7 @@ wait 1
 shot dragging-5-from-behind
 press f5
 press f5
-look 180 40
+look 180 25
 wait 0.5
 hold use 0.1
 wait 1

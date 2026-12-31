@@ -25,11 +25,11 @@ shot mammoths-1-a-herd
 /kill @e[type=evolutioncraft:mammoth]
 /kill @e[type=!player]
 /summon evolutioncraft:mammoth ~ ~ ~12 {Rotation:[180f,0f]}
-wait 1
+wait 0.3
 /damage @n[type=evolutioncraft:mammoth] 1 player_attack by @s
-wait 1.2
+wait 0.7
 shot mammoths-2-it-warns
-wait 1
+wait 0.7
 shot mammoths-3-it-charges
 wait 1
 shot mammoths-4-hit
