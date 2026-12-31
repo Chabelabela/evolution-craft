@@ -20,11 +20,11 @@ Unlike the plans before it, this one doesn't hold all code twice. For each task 
 
 | The spec says | Built as |
 |---|---|
-| An animal with a hide doesn't fall apart into things | What the tag `cut_from_a_body` names goes into the body. A saddle or what a donkey carries still falls down at once |
+| An animal with a hide doesn't fall apart into things | What comes from its loot table goes into the body. A saddle or what a donkey carries still falls down at once |
 | Its body stays | It takes the animal's place in the moment of death and tips over by itself. An animal's body is as wide as the animal, and nobody bumps into it |
 | Hold the right button on it with a flake, a knife or a hand axe | Items in the tag `cuts_up_animals`. Looking away starts the piece again, as with the fire drill |
 | The hide comes off first, then innards and meat, and bones last | Wool comes off with the hide. Everything that isn't a hide, wool or food counts as bones |
-| Small and big animals when dragging | By volume, so that it works for every animal: up to 1.2 blocks is small (wolf, fox, pig, goat, sheep, cow), up to 10 is big (horse, llama, camel, bear), above that nobody can move it (mammoth) |
+| Small and big animals when dragging | By volume, so that it works for every animal: up to 1.1 blocks is small (wolf, fox, pig, goat, sheep), up to 10 is big (cow, horse, llama, camel, bear), above that nobody can move it (mammoth) |
 | Blood is gone after a day, or as soon as it has rained on it for 30 seconds | Both are looked at every 30 seconds |
 | Wolves come to blood and bodies within 48 blocks and eat a piece of meat every 10 seconds | They only care for bodies that still have meat or innards. Where there's only blood they sniff around and leave |
 | Left alone, a body is gone after a day. Its bones and tusks stay | They lie on the ground as items, as long as items lie |
@@ -68,46 +68,46 @@ New package `animals`: it uses `fire` (wolves) and `knowledge` (The Great Beast)
 
 ### Task 1: The flint knife
 
-- [ ] `crafting`: item `flint_knife` (`FlintFlakeItem`, 60 uses, 3 damage, 2 hits per second), recipe 1 flake + 1 cord, opened by Cord. The wooden spear takes a knife too. The loot modifier `fibre_from_grass` takes the tag `cuts_grass` (flake, knife).
-- [ ] Tests: `ToolsTest` cuts grass with it and wears it; `RecipesTest` makes it and a spear with it.
-- [ ] Picture and tooltip.
+- [x] `crafting`: item `flint_knife` (`FlintFlakeItem`, 60 uses, 3 damage, 2 hits per second), recipe 1 flake + 1 cord, opened by Cord. The wooden spear takes a knife too. The loot modifier `fibre_from_grass` takes the tag `cuts_grass` (flake, knife).
+- [x] Tests: `ToolsTest` cuts grass with it and wears it; `RecipesTest` makes it and a spear with it.
+- [x] Picture and tooltip.
 
 ### Task 2: Hides remember their animal
 
-- [ ] Hides move from `SurvivalContent` to `AnimalsContent`, with the same ids. Component `fur` (`Fur`, saved and synced). `Fur.of(EntityType)` finds it by name, or nothing for unknown animals, which leave a plain hide.
-- [ ] `LeavesABody` replaces `HideInsteadOfLeather`: takes leather out, adds a hide with fur, and rolls `evolutioncraft:inside_an_animal` (1 innards; bones by the tag `has_big_bones`; meat by the tag `gives_raw_meat`).
-- [ ] Recipes that keep the fur: `evolutioncraft:keeps_fur` for the grid and `evolutioncraft:smoking_keeps_fur` for the fire. Clothes also get the equipment asset of their fur.
-- [ ] `tools/art.py`: for each fur a raw, scraped and smoked hide, four clothes, and what they look like when worn.
-- [ ] Tests: each animal's hide has its fur; scraping, smoking and sewing keep it; the fur of most hides wins; every fur has all of its files.
+- [x] Hides move from `SurvivalContent` to `AnimalsContent`, with the same ids. Component `fur` (`Fur`, saved and synced). `Fur.of(EntityType)` finds it by name, or nothing for unknown animals, which leave a plain hide.
+- [x] `LeavesABody` replaces `HideInsteadOfLeather`: takes leather out, adds a hide with fur, and rolls `evolutioncraft:inside_an_animal` (1 innards; bones by the tag `has_big_bones`; meat by the tag `gives_raw_meat`).
+- [x] Recipes that keep the fur: `evolutioncraft:keeps_fur` for the grid and `evolutioncraft:smoking_keeps_fur` for the fire. Clothes also get the equipment asset of their fur.
+- [x] `tools/art.py`: for each fur a raw, scraped and smoked hide, four clothes, and what they look like when worn.
+- [x] Tests: each animal's hide has its fur; scraping, smoking and sewing keep it; the fur of most hides wins; every fur has all of its files.
 
 ### Task 3: Bodies
 
-- [ ] `AnimalBody`: spawn data (the animal's saved data without its id, position, leash and passengers), synced "without hide" and "how much is left". `leaveOne(LivingEntity, List<ItemStack>)`, `cutOff(Player)`, `eatPiece()`, `hasMeat()`. Falls, floats, slides to a stop. Nothing hurts it, only creative players can break it. One day in passing time, then bones fall out and it's gone.
-- [ ] `CuttingUp`: `EntityInteract` starts it, the use events count 20 ticks for a knife and 40 for the others.
-- [ ] `BodyRenderer`: makes the animal from its data once, and draws it lying on its side with its feet to one side; red without its hide; thinner with every piece.
-- [ ] Tests: every animal with a hide leaves one body and no things; the order of the pieces; how long each tool takes and what it wears; an empty hand does nothing; saddles fall down; young ones leave nothing; chickens as in Minecraft; gone after a day, also when everyone slept; saved and loaded again it's the same.
+- [x] `AnimalBody`: spawn data (the animal's saved data without its id, position, leash and passengers), synced "without hide" and "how much is left". `leaveOne(LivingEntity, List<ItemStack>)`, `cutOff(Player)`, `eatPiece()`, `hasMeat()`. Falls, floats, slides to a stop. Nothing hurts it, only creative players can break it. One day in passing time, then bones fall out and it's gone.
+- [x] `CuttingUp`: `EntityInteract` starts it, the use events count 20 ticks for a knife and 40 for the others.
+- [x] `BodyRenderer`: makes the animal from its data once, and draws it lying on its side with its feet to one side; red without its hide; thinner with every piece.
+- [x] Tests: every animal with a hide leaves one body and no things; the order of the pieces; how long each tool takes and what it wears; an empty hand does nothing; saddles fall down; young ones leave nothing; chickens as in Minecraft; gone after a day, also when everyone slept; saved and loaded again it's the same.
 
 ### Task 4: Dragging
 
-- [ ] Right-click with a cord ties it, right-click again unties it and gives the cord back. The rope is Minecraft's. 30% or 50% slower, no sprinting (`PlayerMixin`). Only one body for each player. The cord comes back when it's stretched too far (10 blocks), when the player dies or leaves, and when the world is loaded again.
-- [ ] Tests: it follows; speed and sprinting; the cord is never lost and never doubled, in all of these cases; a mammoth is too heavy.
+- [x] Right-click with a cord ties it, right-click again unties it and gives the cord back. The rope is Minecraft's. 30% or 50% slower, no sprinting (`PlayerMixin`). Only one body for each player. The cord comes back when it's stretched too far (10 blocks), when the player dies or leaves, and when the world is loaded again.
+- [x] Tests: it follows; speed and sprinting; the cord is never lost and never doubled, in all of these cases; a mammoth is too heavy.
 
 ### Task 5: Blood and wolves
 
-- [ ] `BloodBlock` lies flat on solid ground, gives way to everything, and drops nothing. A place that Minecraft can find, as with fires.
-- [ ] `HuntAtNight`, `SmellBlood`, and `add_spawns` for the new land. `AfraidOfFire` moves here.
-- [ ] Tests: blood when cutting, and not in the air or water; gone after a day and in rain; wolves hunt at night and not by day, not when tame, not on peaceful; they find a body 40 blocks away and eat from it; at a burning fire they don't; they live in plains.
+- [x] `BloodBlock` lies flat on solid ground, gives way to everything, and drops nothing. A place that Minecraft can find, as with fires.
+- [x] `HuntAtNight`, `SmellBlood`, and `add_spawns` for the new land. `AfraidOfFire` moves here.
+- [x] Tests: blood when cutting, and not in the air or water; gone after a day and in rain; wolves hunt at night and not by day, not when tame, not on peaceful; they find a body 40 blocks away and eat from it; at a burning fire they don't; they live in plains.
 
 ### Task 6: Mammoths
 
-- [ ] `Mammoth` (`Animal`, 2.6 wide, 3.4 high, 120 health, speed 0.22), herds of 2 to 4, `Charge`, `StayWithTheHerd`, loot table, spawn rule and places, egg, sounds, The Great Beast, Others Like Us.
-- [ ] Model and texture. The numbers of its boxes are in `MammothModel` and in `tools/art.py`.
-- [ ] Tests: leaves you alone; all within 16 blocks fight back; the charge does 10 damage and misses who steps aside; what's in the body; who gets the discovery and who doesn't; they live in snowy plains and not in plains.
+- [x] `Mammoth` (`Animal`, 2.6 wide, 3.4 high, 120 health, speed 0.22), herds of 2 to 4, `Charge`, `StayWithTheHerd`, loot table, spawn rule and places, egg, sounds, The Great Beast, Others Like Us.
+- [x] Model and texture. The numbers of its boxes are in `MammothModel` and in `tools/art.py`.
+- [x] Tests: leaves you alone; all within 16 blocks fight back; the charge does 10 damage and misses who steps aside; what's in the body; who gets the discovery and who doesn't; they live in snowy plains and not in plains.
 
 ### Task 7: The rug, and clothes with fur
 
-- [ ] `HideRug`: 14 furs and a plain one, four directions. It's what a smoked hide puts down. Under your feet: 1 point less cold.
-- [ ] Tests: put down, picked up, the fur stays; the cold.
+- [x] `HideRug`: 14 furs and a plain one, four directions. It's what a smoked hide puts down. Under your feet: 1 point less cold.
+- [x] Tests: put down, picked up, the fur stays; the cold.
 
 ### Task 8: See it in the game
 

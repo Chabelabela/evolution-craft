@@ -131,7 +131,7 @@ final class WolvesAtNightTest {
                     night.body = body(helper.getLevel(), helper, place);
                     night.pieces = meat(night.body);
                     night.wolf = wolf(helper.getLevel(), place.north(2));
-                    night.wolf.setTame(true, false);
+                    night.wolf.tame(player); // without an owner it would only sit there
                 })
                 .thenIdle(120)
                 .thenExecute(() -> {

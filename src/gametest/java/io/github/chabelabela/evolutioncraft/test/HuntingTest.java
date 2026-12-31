@@ -76,6 +76,25 @@ final class HuntingTest {
                 .forEach(pos -> wolf.level().setBlockAndUpdate(pos, Blocks.OAK_PLANKS.defaultBlockState())));
     }
 
+    static void whoeverHidesIsForgotten(GameTestHelper helper) {
+        ServerPlayer player = Players.join(helper);
+        FarAway.goThere(helper, player);
+        Sky.passUntil(helper, NIGHT);
+        Wolf wolf = wolfNear(player, 10);
+        helper.assertTrue(target(wolf) == player, "It should hunt first");
+        BlockPos wall = wolf.blockPosition().south(2);
+        BlockPos.betweenClosed(wall.offset(-2, 0, 0), wall.offset(2, 3, 0)).forEach(pos -> wolf.level().setBlockAndUpdate(pos, Blocks.OAK_PLANKS.defaultBlockState()));
+        for (int i = 0; i < 100; i++) {
+            wolf.getSensing().tick();
+            wolf.targetSelector.tick();
+        }
+        LivingEntity target = wolf.getTarget();
+        Sky.passUntil(helper, 1000);
+        wolf.discard();
+        helper.assertTrue(target == null, "It should have forgotten the player");
+        Players.leaveAndSucceed(helper, player);
+    }
+
     static void notInAPeacefulWorld(GameTestHelper helper) {
         var server = helper.getLevel().getServer();
         Difficulty before = helper.getLevel().getDifficulty();

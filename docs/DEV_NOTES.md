@@ -77,7 +77,7 @@ unzip -qo ~/.gradle/caches/modules-2/files-2.1/net.neoforged/neoforge/26.4.1.5-b
 
 ## How the project is laid out
 
-- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge`, `crafting`, `fire`, `survival` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
+- The Java packages are the parts in section 14 of the spec. So far there are `world`, `tribe`, `knowledge`, `crafting`, `fire`, `animals`, `survival` and `client`, and `mixin` for changes to Minecraft's own classes. Each part registers its own content, as `world/WorldContent` does, and its own commands. Minecraft puts everything that starts with `/evolutioncraft` together.
 - Rules that don't need Minecraft are plain Java, with plain tests in `src/test`. So far that's what a player and a tribe know (`PlayerKnowledge`, `TribeKnowledge`), what's needed to end the age (`StillNeeded`), what a strike breaks off a stone (`Cells`, `Strike`), what wood and rain do to a fire (`Fire`), and how cold somebody gets (`Warmth`). `WarmthTest` holds the table of section 5 of the spec, so change both together.
 - `src/gametest` holds the tests inside the game and the player for scenes. They belong to the mod during development but aren't in the finished `.jar`.
 - Names (`en_us.json`) and drops (`loot_table`) are written by hand. Textures, models and blockstates come from `tools/art.py`. `ContentTest` fails when a block or item has no name, model or drop.
@@ -130,6 +130,16 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - The strength of the cold is in `Settings`: `config/evolutioncraft-synced.toml`, on a server the server's. A change works at once. A copy in the folder `syncedconfig` of a world counts for that world only.
 - By the formula of the spec a forest is a little cold even on a dry day (0.8 points). That costs about half the warmth in a whole day without fire.
 
+## Animals
+
+- **What's inside an animal** is its own loot table, plus `inside_an_animal` for all of them. `LeavesABody` puts both together, and a moment later, when the animal drops exactly these stacks, `AnimalBody` takes them and the animal's place. Everything else it drops (a saddle, a chest) falls down. The entity type tag `leaves_a_body` says which animals do this, `has_a_hide` which have one hide, `has_big_bones` and `gives_raw_meat` what else is in them.
+- **To add a kind of fur:** a line in `Fur` and one in `FURS` in `tools/art.py`, which paints everything: three hides, four pieces of clothing, what they look like when worn, and the rug. `everyFurHasItsPictures` in `ContentTest` fails if something is missing. The name is the animal's own.
+- **To keep the fur in a recipe:** the types `evolutioncraft:keeps_fur` (like `minecraft:crafting_shapeless`) and `evolutioncraft:smoking_keeps_fur` (like `minecraft:campfire_cooking`).
+- **Something that cuts up animals:** the item tag `cuts_up_animals`. How long it takes is in `CuttingUp`.
+- `BodyRenderer` makes the animal once more from its saved data and draws that, lying on its side. So every animal looks as it did when it was alive, also those of other mods.
+- What wild wolves do is in `WildWolves`. Blood is on Minecraft's list of points of interest, as fires are, so they find it quickly.
+- `MammothModel` and the end of `tools/art.py` have the same boxes and the same places on the sheet. Change both together.
+
 ## Tests inside the game
 
 - A test is a static method with only a `GameTestHelper`, in a class that `GameTests` lists. `everythingHasAName` in `ContentTest` becomes `evolutioncraft:content/everything_has_a_name`. Private methods aren't tests.
@@ -141,11 +151,13 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - The test server's own world is a flat desert. `Wild.level(helper)` is a second dimension with normal land and always the same seed. It only exists in tests, because `src/gametest/resources` replaces the world type that the test server uses (`flat_all_dimensions`).
 - Each test has an empty area of 5 by 5 by 5 blocks (`evolutioncraft:empty`). Only that area is sure to be awake. Creatures next to it may stand still, depending on where the test happens to run.
 - Nothing bigger than that area grows in it, trees and giant mushrooms for example. A test that they don't grow would always pass there, so it belongs in `Wild`.
-- **There are three lists in `GameTests`:** tests that begin in the morning and may take a while, tests that turn the clock and make rain (`Sky`), and tests of the evening. All tests of a list run at the same time in one world, so whatever `Sky` changes has to be over within the same tick. What needs room or a forest goes far away with `FarAway`.
+- **There are four lists in `GameTests`:** tests that begin in the morning and may take a while, tests that turn the clock and make rain (`Sky`), tests of the evening, and tests of the night. All tests of a list run at the same time in one world, so whatever `Sky` changes has to be over within the same tick. What needs room or a forest goes far away with `FarAway`.
 - The clock can't be set when the lists are made, because the game has none yet. A `.mcfunction` in `src/gametest/resources` does it when a list starts.
 - Creatures more than a few blocks from their test only move with `level.getChunkSource().addTicketWithRadius(TicketType.PORTAL, ChunkPos.containing(pos), 5)`, which lasts 300 ticks. `WolvesTest` has an example.
 - Nothing can hurt a player whose computer hasn't said yet that it has loaded the world. `Players.join` says it for them.
 - `player.doTick()` can be called many times within one tick. It doesn't raise `tickCount`, and new items are only noticed after `player.inventoryMenu.broadcastChanges()`.
+- `Bodies` makes dead animals, puts a player in front of them and holds the button. To let animals think without waiting, call `targetSelector.tick()` yourself, as `HuntingTest` does.
+- An animal doesn't notice who hurts it in the very tick in which it appears. `thenIdle(3)` first.
 - `runAtTickTime` and `onEachTick` inside another `onEachTick` crash the server. Use `helper.startSequence()`.
 - Relative height 0 is the first free layer, so what needs ground there needs a block below it first.
 - `assertEntityNotPresent` without a position only looks inside that area, so it passes when the creature is next to it. `assertEntitiesPresent(type, pos, 0, distance)` looks around a place.
@@ -212,8 +224,12 @@ All of these are in the source of this version. Many guides still show older nam
 - **A record that holds a lambda or a method reference** is never equal to another one. `PlayerKnowledge` is such a record, and because of it the Chronicle once rebuilt itself 20 times a second. Compare something simpler, as it does now.
 - **Screens have to fit into 320 by 180.** Usually Minecraft allows no less than 320 by 240. But with the option "Force Unicode Font" it rounds an odd scale up, and a window of 1280 by 720 then gives only 320 by 180. To see that, put `guiScale:3` and `forceUnicodeFont:true` into the options that `tools/play.sh` writes. Otherwise Minecraft's default window gives 427 by 240, full HD 480 by 270, and our scenes 640 by 360.
 - **In a scene, put `wait 1` after every `press` that opens a screen.** Opening one moves the mouse to the middle, and a click before that is lost. Between `look` and `shot` it's needed too, otherwise the picture still shows the old view.
-- **Animals push the player,** and then every look in a scene misses. Begin with `/gamerule spawn_mobs false` and `/kill @e[type=!player]`, and put the player in the middle of a block. Build trees by command: leaves of a grown one can be at head height, and then the player crawls. Drops fly in random directions, so cut grass at the player's own feet.
-- **`/tick sprint 600t` and then `wait 2`** lets half a minute of the game pass at once in a scene. `wait` only takes whole seconds.
+- **Animals push the player,** and then every look in a scene misses. Begin with `/gamerule spawn_mobs false` and `/kill @e[type=!player]` twice, because the first one leaves bodies, and put the player in the middle of a block. Build trees by command: leaves of a grown one can be at head height, and then the player crawls. Drops fly in random directions, so cut grass at the player's own feet.
+- **`/tick sprint 600t` and then `wait 2`** lets half a minute of the game pass at once in a scene.
+- **An entity that isn't in the world has no number,** and Minecraft doesn't draw anything without one. `setId(-1)`, as for the animal in a spawner.
+- **A `Leashable` that's saved or torn off gives a lead,** whatever it was tied with. `AnimalBody` overrides `dropLeash` and doesn't save the leash at all, only that there was a cord.
+- **Which animals live in a biome** isn't under `spawners` any more, but under `attributes`, `minecraft:gameplay/natural_mob_spawns`. NeoForge's `add_spawns` still works, only with `count` instead of `minCount` and `maxCount`.
+- **Twice the speed makes an animal four times as fast,** because Minecraft multiplies its speed by itself. For players it doesn't.
 - **`MOTION_BLOCKING_NO_LEAVES` counts water too,** so a player under water seems to have a roof. `Cold.hasRoof` asks for both.
 - **A new world doesn't always start at the same place,** even with the same seed. How far a loose stone or flint lies to one side depends on the place, so a scene that clicks on one has to go to a fixed place first, as `first-hour.txt` does.
 - **What a right-click asks, in this order:** the event `RightClickBlock`, the item's `onItemUseFirst`, the block's `useItemOn` and `useWithoutItem` (neither while sneaking with something in a hand), then the item's `useOn`. `useWithoutItem` also comes when there's something in the hand that does nothing here. The other hand is only asked when the main hand did nothing.
@@ -236,4 +252,4 @@ On 2026-12-25, for NeoForge 26.4.1:
 ## Not tried yet
 
 - The mod in the normal launcher.
-- Our own entities, and plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).
+- Plain tests that use Minecraft's classes (`unitTest { enable() }` in ModDevGradle).

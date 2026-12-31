@@ -1,30 +1,28 @@
 # Status
 
-_Updated 2026-12-27. Rewritten after every piece of work, never longer than 60 lines._
+_Updated 2026-12-31. Rewritten after every piece of work, never longer than 60 lines._
 
 ## Now
 
-Version 0.1, the Stone Age, is designed and approved. **Build steps 1 to 4 are done and in `main`.** The newest is step 4, "Fire, cold and food".
+Version 0.1, the Stone Age, is designed and approved. Build steps 1 to 4 are in `main`. **Build step 5, "Animals", is built and waits on the branch `claude/keen-archimedes-9xjjo4`** for the owner's go-ahead to merge.
 
-New in step 4 (README, "The first evening", says how it plays):
+New in step 5 (README, "The first evening", says how it plays):
 
-- **Fire:** lightning strikes a tree on the first evening. An ember from it lights a fire pit, which needs wood, goes out in the rain, cooks, and keeps wild wolves away. Later the tribe makes fire with a drill.
-- **Home:** the first fire is the tribe's home. Sitting there, you tell the tribe what you've found out. The command `tell` isn't needed any more.
-- **Cold:** a bar shows your warmth. Night, snow and wet clothes take it, and fire, a roof and hide clothes keep it. Whoever gets colder can't fall asleep.
-- **Food:** raw meat can make you ill. Berries grow in more places.
-- Animals already leave hides, otherwise there would be no clothes until step 5.
-- `think` still stands in for the evenings at the fire, which come with step 8.
+- **Bodies:** a dead animal stays as a body. You drag it home with a cord and cut it up piece by piece with a flake, a flint knife or a hand axe: hide, innards, meat, bones. It leaves blood on the ground, and after a day it's gone.
+- **Hides:** 14 kinds that look like their animal, raw, scraped, smoked, as clothes with ears or horns, and as a rug that keeps you a little warmer.
+- **Wolves:** they live in more places, hunt you at night, and come to blood and bodies, but not to a burning fire.
+- **Mammoths:** herds in the cold land. If you hurt one, all of them nearby warn and charge. Step aside in time.
+- Others Like Us happens when a second player is in your tribe, The Great Beast when you've helped to kill a mammoth. The command is still needed for `think`, until step 8.
 
 How it was checked:
 
-- 165 tests in the game and 50 plain ones pass, here and on GitHub. Each new rule was taken away once, to see that a test notices.
-- Seen in the real game: all 17 scenes of `tools/play.sh`, with every picture looked at.
-- Two real players on a normal server: light, feed and cook together, tell, freeze and get warm, sleep, a second tribe with its own home. Home, fire and warmth are still there after a restart.
+- TESTS
+- SERVER
 - Not tried: how it sounds, because there are no speakers here.
 
 ## Next
 
-Build step 5, "Animals": section 6 of the spec, and the flint knife. The owner gave the go-ahead for it. The owner also sent a video as the model for the survival part (`docs/GAME_DESIGN.md`, "Survival") and left the details to Claude. They're in the spec now, so there are 11 build steps instead of 9: step 6 is "Wood, water and supplies", step 7 "Seasons".
+When the owner says so: merge step 5 into `main`, then build step 6, "Wood, water and supplies" (spec, sections 3 and 5): the axe with a handle, trees that tip over, bare hands, charcoal, thirst, food that spoils, smoking. It needs its plan first.
 
 ## Later
 
@@ -32,7 +30,7 @@ Build step 5, "Animals": section 6 of the spec, and the flint knife. The owner g
 
 ## Open questions for the owner
 
-- **Small things in step 4** that the spec leaves open are the rows of 2026-12-27 in the table of `docs/GAME_DESIGN.md`. The owner can change any of them.
+- **Small things in steps 4 and 5** that the spec leaves open are the rows marked "Default" of 2026-12-27 and 2026-12-31 in the table of `docs/GAME_DESIGN.md`. The owner can change any of them.
 - **Forests are a little cold by day too,** by the spec's own formula. A whole day there without fire costs about half your warmth. Say so if that's annoying.
 - **Flakes:** every flint leaves 2 or 3 of them, and they don't stack, because each one wears. After three flints they fill the hotbar. If that's annoying when you play, a flint could give fewer.
 - **Ice crystals:** Minecraft's new ice caves have crystals that glow and chime. The owner keeps them and will change their purpose. To what is still open, so don't change them until the owner says.
@@ -55,3 +53,4 @@ Build step 5, "Animals": section 6 of the spec, and the flint knife. The owner g
 | 2026-12-27 | The owner gave the go-ahead for build step 4. Planned it. All of its code has run in a copy first |
 | 2026-12-27 | Build step 4 built: fire, home, telling at the fire, cold, hides and food. Tried on a server with two real players |
 | 2026-12-27 | The owner sent a video as the model for the survival part and agreed to what we take from it. Step 4 merged into `main`, go-ahead for step 5 |
+| 2026-12-31 | Build step 5 planned and built: bodies, hides that look like their animal, wolves at night, mammoths |

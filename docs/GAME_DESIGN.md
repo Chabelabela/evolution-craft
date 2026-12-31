@@ -49,20 +49,20 @@ Step 3 is the part that plays like a research tree. It grows with the ages: the 
 
 The owner's model for the survival part is a video of 68 seconds: ["I added Extreme realism to Minecraft!"](https://www.instagram.com/reel/DhdkbKQSauO/) by mynekraft01. In the owner's words: "it is what I want for the survival part, but ours will be better because we have lore and more features."
 
-What the video shows, in its order, and what we have after build step 4. The owner agreed to the last column on 2026-12-27.
+What the video shows, in its order, and what we have after build step 5. The owner agreed to the last column on 2026-12-27.
 
-| The video | Ours after step 4 | Decided |
+| The video | Ours after step 5 | Decided |
 |---|---|---|
 | Punching a tree costs health, and the tree doesn't notice | Bare hands do nothing to a tree | 0.1: it hurts too |
 | Gravel hides flint. One hit on a rock splits it into two blades | Flint lies on the ground, and gravel gives it as in Minecraft. You shape it strike by strike | Keep ours |
-| A blade on a stick is a knife. It cuts grass, and three strands make a rope | A bare flake cuts grass, and three fibres make a cord | 0.1: a flint knife that lasts longer than a flake |
+| A blade on a stick is a knife. It cuts grass, and three strands make a rope | Built: a flake cuts grass, three fibres make a cord, and both together a flint knife that lasts longer | Keep ours |
 | The rope ties the other blade to a stick, and that's the axe | A hand axe without a handle | 0.1: an axe with a handle, opened by Bound Stone |
 | The whole tree tips over to one side and lies there | The whole tree comes down, as items at its foot | 0.1: it tips over, away from you, lies there as logs, and hurts whoever stands in its way |
 | A stack of logs burns into charcoal | Nothing | 0.1: wood that burns under earth |
 | Thirst has its own bar. River water is poison until it has gone through sand, gravel and charcoal | Nothing | 0.1: thirst, water that can make you ill, a filter in a basket, a water skin made of hide |
 | Iron comes out of the rock in crumbs, nine make a lump, two ingots make a cleaver | Nothing | 0.3 and 0.4, the ages of metal |
-| A dead cow stays a cow. You haul it home, hang it up and cut it open: heart, lungs, kidneys. Without a grate the floor turns red | Meat and a hide drop at once | 0.1, build step 5: the body stays, you drag it with a cord and cut it up. Blood on the ground draws wolves. The grate comes with metal |
-| A goat becomes a rug, and the rug becomes a coat | Hide clothes that look the same for every animal | 0.1, build step 5: a hide can lie on the floor or be worn, and looks like its animal |
+| A dead cow stays a cow. You haul it home, hang it up and cut it open: heart, lungs, kidneys. Without a grate the floor turns red | Built: the body stays, you drag it with a cord and cut it up. Blood on the ground draws wolves | 0.3: hang it up, a cleaver, and a grate |
+| A goat becomes a rug, and the rug becomes a coat | Built: a hide can lie on the floor or be worn, and looks like its animal | Keep ours |
 | It snows. Trees lose their leaves, and every crop has its season | Nothing | 0.1: seasons, with a winter that takes the berries. 0.2: crops by season |
 | Seeds only sprout under a roof in winter | Nothing | 0.2, with the first farms |
 | In winter you eat what was dried in the smoker | Food never spoils. Only hides are smoked | 0.1: raw food spoils, smoked food keeps |
@@ -70,7 +70,7 @@ What the video shows, in its order, and what we have after build step 4. The own
 | The flint axe snaps, and you start again | Tools wear out and break | Keep ours |
 | It works on the ender dragon too | No dragon, by rule 6 | Leave out |
 
-How each of these works in version 0.1 belongs into the Stone Age spec.
+How each of these works in version 0.1 is in the Stone Age spec.
 
 ### The Chronicle
 
@@ -179,3 +179,21 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-27 | Wild wolves turn round about 14 blocks from a burning fire, also when they hunt somebody. Tame wolves aren't afraid of it, and a fire that only glows keeps none away | Default | They're fast, so this keeps them 10 blocks away |
 | 2026-12-27 | Raw tropical fish is as risky as other raw fish, and it can't be cooked | Default | It can't in Minecraft either |
 | 2026-12-27 | The strength of the cold can be set from 0 to 10, for all worlds or for one. 0 switches it off | Default | The spec asks for the setting, but not how far it goes |
+| 2026-12-27 | How thirst, spoiling food, smoking, charcoal, the axe with a handle and the seasons work, with all their numbers | Default | The owner agreed to have them and left the details to Claude. They're in the Stone Age spec, sections 3 and 5 |
+| 2026-12-31 | Animals that leave no meat in Minecraft, like horses, wolves and goats, give "Raw Meat". It's worth as much as beef and can be cooked. Raw innards always make you ill | Default | The spec says so. Only the name is new |
+| 2026-12-31 | Innards are one thing in the inventory, not a heart, a liver and kidneys | Default | One portion from each animal, as in the spec |
+| 2026-12-31 | One look for each kind of animal: every horse gives the same brown hide, and every sheep a white one | Default | Otherwise there would be hundreds of pictures |
+| 2026-12-31 | If clothes are made from as many hides of one animal as of another, the first one in the grid decides | Default | The spec says what most hides are |
+| 2026-12-31 | The hood shows the face of its animal, with ears and horns, for everyone who sees you | Default | The spec says painted on |
+| 2026-12-31 | Cows count as big when you drag them, goats, sheep, pigs, wolves and foxes as small | Default | The spec only says small and big |
+| 2026-12-31 | You can only drag one animal at a time. The cord comes off when you're more than 10 blocks away, die or leave, and then it lies next to the animal | Default | Nobody should lose a cord |
+| 2026-12-31 | What an animal carried, like a saddle or a chest, falls down at once | Default | It isn't part of its body |
+| 2026-12-31 | Wolves leave the hide and the bones. However many there are, a piece of meat is enough for them for 10 seconds | Default | The spec says a piece every 10 seconds |
+| 2026-12-31 | Where there's only blood, wolves sniff at it and leave again. They don't care about bodies near a burning fire | Default | The spec only says that they come |
+| 2026-12-31 | Wolves have to see you to hunt you, so a hut hides you. Pups don't hunt. When it gets light, they let go | Default | The spec only says at night and within 24 blocks |
+| 2026-12-31 | Before a charge, a mammoth turns to you and trumpets for 1.5 seconds. It runs in a straight line, so you can step aside. Then it rests for 2 seconds | Default | The spec only says how much damage it does. This way you can win with your feet |
+| 2026-12-31 | Whoever hurt a mammoth has helped to kill it, also somebody from another tribe | Default | The spec only speaks of your own tribe |
+| 2026-12-31 | There are no young mammoths | Default | Nobody asked for them yet |
+| 2026-12-31 | Two players in one tribe discover Others Like Us as soon as the tribe has understood fire, even if they met before that | Default | Otherwise friends who start together could never find it |
+| 2026-12-31 | A rug lies on one block and reaches half a block farther with its head and its tail. A click picks it up. It warms you wherever it's under you | Default | The spec only says on the ground under you |
+| 2026-12-31 | Sounds of animals and mammoths are Minecraft's own, some of them deeper, with their own subtitles | Default | The spec says no own sounds in this age |

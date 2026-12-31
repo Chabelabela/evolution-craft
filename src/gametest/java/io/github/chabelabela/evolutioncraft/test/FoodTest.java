@@ -8,6 +8,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 final class FoodTest {
     private static final int BITES = 200;
@@ -49,6 +51,13 @@ final class FoodTest {
     static void meatAndInnardsCanBeCooked(GameTestHelper helper) {
         assertCooks(helper, AnimalsContent.RAW_MEAT.get(), AnimalsContent.COOKED_MEAT.get());
         assertCooks(helper, AnimalsContent.RAW_INNARDS.get(), AnimalsContent.COOKED_INNARDS.get());
+        helper.succeed();
+    }
+
+    static void tameWolvesEatThemToo(GameTestHelper helper) {
+        for (DeferredItem<Item> food : List.of(AnimalsContent.RAW_MEAT, AnimalsContent.COOKED_MEAT, AnimalsContent.RAW_INNARDS, AnimalsContent.COOKED_INNARDS)) {
+            helper.assertTrue(food.toStack().is(ItemTags.WOLF_FOOD), "Wolves should eat " + food.getRegisteredName());
+        }
         helper.succeed();
     }
 
