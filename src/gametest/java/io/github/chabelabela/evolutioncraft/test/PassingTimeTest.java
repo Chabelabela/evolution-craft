@@ -25,6 +25,20 @@ final class PassingTimeTest {
         helper.succeed();
     }
 
+    /** A clock that was put back far enough, or stopped long enough, is behind the game time. */
+    static void goesOnWhenAWorldWithASlowClockIsOpenedAgain(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        int back = (int) level.getDefaultClockTime();
+        Sky.pass(helper, -back);
+        helper.assertTrue(level.getDefaultClockTime() < level.getGameTime(), "The clock should be behind");
+        long before = PassingTime.now(level);
+        PassingTime opened = Players.savedAndLoaded(helper, PassingTime.TYPE);
+        long after = opened.look(level);
+        Sky.pass(helper, back);
+        helper.assertValueEqual(after - before, 0L, "ticks that passed while the world was closed");
+        helper.succeed();
+    }
+
     static void knowsTheTimeOfDay(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         Sky.passUntil(helper, DayTime.SUNSET);

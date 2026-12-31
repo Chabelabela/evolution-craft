@@ -112,7 +112,7 @@ final class HowTo {
         if (body.getLeashHolder() == player) {
             return line("let_go", USE);
         }
-        return player.getMainHandItem().is(CraftingContent.CORD) ? line("drag", USE) : line("cut_up", USE);
+        return player.getMainHandItem().is(CraftingContent.CORD) && !body.isLeashed() ? line("drag", USE) : line("cut_up", USE);
     }
 
     private static @Nullable Component aboutTheFire(FirePitBlock.Stage fire, LocalPlayer player, PlayerKnowledge<ResourceKey<Discovery>> knowledge) {

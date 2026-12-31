@@ -16,8 +16,10 @@ New in step 5 (README, "The first evening", says how it plays):
 
 How it was checked:
 
-- TESTS
-- SERVER
+- 235 tests in the game and 51 plain ones pass, here and on GitHub. Each new rule was taken away once, to see that a test notices.
+- Seen in the real game: all 23 scenes of `tools/play.sh`, with every picture looked at.
+- Two real players on a normal server: hunt a mammoth together, cut up the same body, drag, leave while dragging, and start the server again. In 1000 chunks of cold land there were 4 herds of mammoths and packs of wolves.
+- That showed a mistake from step 4, which is still in `main` until step 5 is merged: when a world was opened again whose clock had been changed by a command, every fire was out. Fixed.
 - Not tried: how it sounds, because there are no speakers here.
 
 ## Next

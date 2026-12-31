@@ -1,6 +1,6 @@
 # Step 5: Animals Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** A dead animal stays as a body. You cut it up on the spot, or tie a cord to it and drag it home before the wolves smell the blood. Its hide keeps the look of the animal, as a rug and as clothes. Wolves hunt at night, and mammoths walk through the snow.
 
@@ -111,7 +111,7 @@ New package `animals`: it uses `fire` (wolves) and `knowledge` (The Great Beast)
 
 ### Task 8: See it in the game
 
-- [ ] Lines above the hotbar (cut it up, tie it, too heavy) and tooltips.
-- [ ] Scenes: `bodies.txt`, `dragging.txt`, `wolves.txt`, `mammoths.txt`, `rugs.txt`, and `hides.txt` as it is now. Look at every picture.
-- [ ] Two players on a normal server: hunt a mammoth together, drag, cut up the same body, leave while dragging, start the server again.
-- [ ] README, STATUS, GAME_DESIGN, spec and DEV_NOTES.
+- [x] Lines above the hotbar (cut it up, tie it, too heavy) and tooltips.
+- [x] Scenes: `bodies.txt`, `dragging.txt`, `wolves.txt`, `mammoths.txt`, `rugs.txt`, and `hides.txt` as it is now. Look at every picture.
+- [x] Two players on a normal server: hunt a mammoth together, drag, cut up the same body, leave while dragging, start the server again.
+- [x] README, STATUS, GAME_DESIGN, spec and DEV_NOTES.

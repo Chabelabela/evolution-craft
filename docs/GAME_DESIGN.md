@@ -193,6 +193,7 @@ Settled unless the owner reopens them. "Owner" means the owner chose it; "accept
 | 2026-12-31 | Wolves have to see you to hunt you, so a hut hides you. Pups don't hunt. When it gets light, they let go | Default | The spec only says at night and within 24 blocks |
 | 2026-12-31 | Before a charge, a mammoth turns to you and trumpets for 1.5 seconds. It runs in a straight line, so you can step aside. Then it rests for 2 seconds | Default | The spec only says how much damage it does. This way you can win with your feet |
 | 2026-12-31 | Whoever hurt a mammoth has helped to kill it, also somebody from another tribe | Default | The spec only speaks of your own tribe |
+| 2026-12-31 | In cold land there's about one herd of mammoths every 250 blocks | Default | The spec only says where they live. This way you find them, but they stay special |
 | 2026-12-31 | There are no young mammoths | Default | Nobody asked for them yet |
 | 2026-12-31 | Two players in one tribe discover Others Like Us as soon as the tribe has understood fire, even if they met before that | Default | Otherwise friends who start together could never find it |
 | 2026-12-31 | A rug lies on one block and reaches half a block farther with its head and its tail. A click picks it up. It warms you wherever it's under you | Default | The spec only says on the ground under you |

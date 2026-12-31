@@ -124,7 +124,7 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 ## Fire, cold and food
 
 - **To add fuel:** `data_maps/item/fuel.json`, in minutes. **Something to cook:** a recipe of the type `minecraft:campfire_cooking`, opened by a discovery like any other recipe. **Warm clothes:** the item tag `warm_clothes`. **An animal with a hide:** the entity type tag `has_a_hide`. **Something that gives embers:** the block tag `burning_wood`.
-- **Everything that burns, cooks or spoils asks `PassingTime.now(level)`** and works out how much has gone by since it last looked. Minecraft's own clocks don't fit: the game time doesn't count the hours that everyone sleeps through, and the time of day can be stopped and put back by commands.
+- **Everything that burns, cooks or spoils asks `PassingTime.now(level)`** and works out how much has gone by since it last looked. Try such things also in a world whose clock is behind the game time (`/time set 0`), and open it again: that once made everything there billions of ticks old. Minecraft's own clocks don't fit: the game time doesn't count the hours that everyone sleeps through, and the time of day can be stopped and put back by commands.
 - `Home` says where a tribe lives, and `TribeFires` which fires its players have lit. `FirePits` finds fires around a place. It's quick, because burning and glowing pits are on Minecraft's list of points of interest, the one that villagers find beds with. Both only know land that has been loaded once.
 - The fire screen is a menu without slots (`FireMenu`). So Minecraft checks by itself that the player is still there, and two numbers go to the screen. What the player knows is on their own computer already.
 - The strength of the cold is in `Settings`: `config/evolutioncraft-synced.toml`, on a server the server's. A change works at once. A copy in the folder `syncedconfig` of a world counts for that world only.
@@ -138,6 +138,7 @@ Most are data files under `src/main/resources/data`, and the rest is in `world`.
 - **Something that cuts up animals:** the item tag `cuts_up_animals`. How long it takes is in `CuttingUp`.
 - `BodyRenderer` makes the animal once more from its saved data and draws that, lying on its side. So every animal looks as it did when it was alive, also those of other mods.
 - What wild wolves do is in `WildWolves`. Blood is on Minecraft's list of points of interest, as fires are, so they find it quickly.
+- **Big animals are rarer than their weight says,** because most places between trees are too narrow for them. In taigas mammoths have a weight of 12, and there are about 4 herds in 1000 chunks. To count, load land with `/forceload add` on a server and ask `/execute if entity @e[type=…]`.
 - `MammothModel` and the end of `tools/art.py` have the same boxes and the same places on the sheet. Change both together.
 
 ## Tests inside the game

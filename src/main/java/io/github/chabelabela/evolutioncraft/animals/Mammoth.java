@@ -110,7 +110,7 @@ public final class Mammoth extends Animal {
     @Override
     public void die(DamageSource source) {
         if (this.level() instanceof ServerLevel level && !this.dead) {
-            this.hunters.stream().map(level.getServer().getPlayerList()::getPlayer).filter(player -> player != null)
+            this.hunters.stream().map(level.getServer().getPlayerList()::getPlayer).filter(player -> player != null && player.isAlive())
                     .forEach(player -> Knowledge.discover(player, Discovery.GREAT_BEAST));
         }
         super.die(source);

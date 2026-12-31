@@ -154,12 +154,15 @@ final class MammothTest {
         ServerPlayer hunter = Players.join(helper);
         ServerPlayer helped = Players.join(helper);
         ServerPlayer watched = Players.join(helper);
-        for (ServerPlayer player : List.of(hunter, helped, watched)) {
+        ServerPlayer dead = Players.join(helper);
+        for (ServerPlayer player : List.of(hunter, helped, watched, dead)) {
             Players.learn(player, "others_like_us", "bound_stone");
         }
         Mammoth mammoth = helper.spawn(AnimalsContent.MAMMOTH.get(), Bodies.PLACE);
         mammoth.setNoAi(true);
         hurt(helper, mammoth, helped);
+        hurt(helper, mammoth, dead);
+        dead.kill(helper.getLevel());
         // It's still the same mammoth when the world was closed in between
         TagValueOutput saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, helper.getLevel().registryAccess());
         mammoth.save(saved);
@@ -170,7 +173,8 @@ final class MammothTest {
         Players.assertState(helper, hunter, "great_beast", DiscoveryState.YOURS);
         Players.assertState(helper, helped, "great_beast", DiscoveryState.YOURS);
         helper.assertFalse(Knowledge.untold(watched).contains(Players.discovery("great_beast")), "Watching isn't helping");
-        Players.leaveAndSucceed(helper, hunter, helped, watched);
+        helper.assertFalse(Knowledge.untold(dead).contains(Players.discovery("great_beast")), "Whoever didn't live to see it can't tell it");
+        Players.leaveAndSucceed(helper, hunter, helped, watched, dead);
     }
 
     static void herdsLiveInTheCold(GameTestHelper helper) {
