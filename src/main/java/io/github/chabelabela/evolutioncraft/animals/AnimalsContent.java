@@ -5,8 +5,11 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
@@ -15,6 +18,7 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -23,8 +27,18 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class AnimalsContent {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(EvolutionCraft.ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, EvolutionCraft.ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPES = DeferredRegister.create(Registries.RECIPE_SERIALIZER, EvolutionCraft.ID);
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, EvolutionCraft.ID);
+
+    // Bodies
+    public static final DeferredHolder<EntityType<?>, EntityType<AnimalBody>> ANIMAL_BODY = ENTITIES.registerEntityType("animal_body", AnimalBody::new, MobCategory.MISC,
+            (factory, category) -> EntityType.Builder.of(factory, category).noLootTable().fireImmune().sized(0.9F, 0.7F).clientTrackingRange(10).updateInterval(2));
+    static final Supplier<SoundEvent> CUTTING = sound("cutting");
+    static final Supplier<SoundEvent> SKINNED = sound("skinned");
+    static final Supplier<SoundEvent> CUT = sound("cut");
+    static final Supplier<SoundEvent> BROKEN = sound("broken");
 
     // Hides
     public static final Supplier<DataComponentType<Fur>> FUR = COMPONENTS.registerComponentType("fur", builder -> builder
@@ -49,6 +63,10 @@ public final class AnimalsContent {
     private AnimalsContent() {
     }
 
+    private static Supplier<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(EvolutionCraft.id(name)));
+    }
+
     private static FoodProperties food(int nutrition, float saturation) {
         return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
     }
@@ -62,6 +80,8 @@ public final class AnimalsContent {
 
     public static void register(IEventBus modBus) {
         ITEMS.register(modBus);
+        ENTITIES.register(modBus);
+        SOUNDS.register(modBus);
         COMPONENTS.register(modBus);
         RECIPES.register(modBus);
         LOOT_MODIFIERS.register(modBus);

@@ -4,12 +4,19 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemUseAnimation;
 import org.jspecify.annotations.Nullable;
 
 /** A tool that can be put into the crafting grid too. There it loses one use instead of being used up. */
 public class StoneTool extends Item {
     public StoneTool(Properties properties) {
         super(properties);
+    }
+
+    /** How it's held while it cuts up an animal. */
+    @Override
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BRUSH;
     }
 
     @Override

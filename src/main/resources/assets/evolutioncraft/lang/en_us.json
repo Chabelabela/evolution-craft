@@ -1,4 +1,5 @@
 {
+  "entity.evolutioncraft.animal_body": "Dead Animal",
   "itemGroup.evolutioncraft": "Evolution Craft",
   "block.evolutioncraft.basket": "Basket",
   "block.evolutioncraft.dark_earth": "Dark Earth",
@@ -157,6 +158,10 @@
   "screen.evolutioncraft.fire.state.yours": "Only I know it",
   "screen.evolutioncraft.fire.tell": "Tell the tribe",
   "screen.evolutioncraft.fire.too_low": "The fire is too low. It needs wood.",
+  "subtitles.evolutioncraft.broken": "Bone breaks",
+  "subtitles.evolutioncraft.cut": "Meat comes off",
+  "subtitles.evolutioncraft.cutting": "Animal is cut up",
+  "subtitles.evolutioncraft.skinned": "Hide comes off",
   "tooltip.evolutioncraft.cuts_grass": "%s on grass: cut fibre",
   "tooltip.evolutioncraft.ember": "%s on a fire pit: light it",
   "tooltip.evolutioncraft.fire_drill": "Hold %s on a cold fire pit: light it",

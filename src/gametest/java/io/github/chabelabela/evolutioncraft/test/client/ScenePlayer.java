@@ -134,7 +134,7 @@ final class ScenePlayer {
                         WorldPresets::createNormalWorldDimensions, new TitleScreen());
             }
             case "wait" -> {
-                pause = Integer.parseInt(words[1]) * 20;
+                pause = (int) (Float.parseFloat(words[1]) * 20);
                 finishedFrames = 0;
                 done = () -> showsEverything(minecraft);
             }

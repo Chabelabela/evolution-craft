@@ -1,0 +1,40 @@
+{
+  "cutting": {
+    "subtitle": "subtitles.evolutioncraft.cutting",
+    "sounds": [
+      {
+        "name": "minecraft:item.axe.strip",
+        "type": "event",
+        "volume": 0.6
+      }
+    ]
+  },
+  "skinned": {
+    "subtitle": "subtitles.evolutioncraft.skinned",
+    "sounds": [
+      {
+        "name": "minecraft:entity.sheep.shear",
+        "type": "event",
+        "pitch": 0.7
+      }
+    ]
+  },
+  "cut": {
+    "subtitle": "subtitles.evolutioncraft.cut",
+    "sounds": [
+      {
+        "name": "minecraft:block.honey_block.break",
+        "type": "event"
+      }
+    ]
+  },
+  "broken": {
+    "subtitle": "subtitles.evolutioncraft.broken",
+    "sounds": [
+      {
+        "name": "minecraft:block.bone_block.break",
+        "type": "event"
+      }
+    ]
+  }
+}
