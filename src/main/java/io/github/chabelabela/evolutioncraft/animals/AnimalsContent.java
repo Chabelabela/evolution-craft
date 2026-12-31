@@ -5,15 +5,18 @@ import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
@@ -21,10 +24,13 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -64,6 +70,18 @@ public final class AnimalsContent {
     /** So that Minecraft notes where it is, and wolves can find it. */
     static final DeferredHolder<PoiType, PoiType> BLOODY_GROUND = PLACES_TO_FIND.register("blood",
             () -> new PoiType(Set.copyOf(BLOOD.get().getStateDefinition().getPossibleStates()), 0, 1));
+
+    // Mammoths
+    public static final DeferredHolder<EntityType<?>, EntityType<Mammoth>> MAMMOTH = ENTITIES.registerEntityType("mammoth", Mammoth::new, MobCategory.CREATURE,
+            (factory, category) -> EntityType.Builder.of(factory, category).sized(2.6F, 3.4F).eyeHeight(2.9F).clientTrackingRange(10));
+    public static final DeferredItem<SpawnEggItem> MAMMOTH_SPAWN_EGG = ITEMS.registerItem("mammoth_spawn_egg", SpawnEggItem::new,
+            () -> new Item.Properties().spawns(MAMMOTH.get()).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+    public static final DeferredItem<Item> MAMMOTH_TUSK = ITEMS.registerSimpleItem("mammoth_tusk");
+    static final Supplier<SoundEvent> MAMMOTH_AMBIENT = sound("mammoth.ambient");
+    static final Supplier<SoundEvent> MAMMOTH_WARNING = sound("mammoth.warning");
+    static final Supplier<SoundEvent> MAMMOTH_HURT = sound("mammoth.hurt");
+    static final Supplier<SoundEvent> MAMMOTH_DEATH = sound("mammoth.death");
+    static final Supplier<SoundEvent> MAMMOTH_STEP = sound("mammoth.step");
 
     // Hides
     public static final Supplier<DataComponentType<Fur>> FUR = COMPONENTS.registerComponentType("fur", builder -> builder
@@ -113,5 +131,8 @@ public final class AnimalsContent {
         COMPONENTS.register(modBus);
         RECIPES.register(modBus);
         LOOT_MODIFIERS.register(modBus);
+        modBus.addListener(EntityAttributeCreationEvent.class, event -> event.put(MAMMOTH.get(), Mammoth.createAttributes().build()));
+        modBus.addListener(RegisterSpawnPlacementsEvent.class, event -> event.register(MAMMOTH.get(), SpawnPlacementTypes.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mammoth::canLiveHere, RegisterSpawnPlacementsEvent.Operation.REPLACE));
     }
 }

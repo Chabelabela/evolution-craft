@@ -92,6 +92,14 @@ public final class Knowledge {
         Tribe tribe = Tribes.of(player);
         tribe.setData(KnowledgeContent.TRIBE, knowledge);
         show(player.level().getServer(), tribe);
+        meetTheOthers(player.level().getServer(), tribe);
+    }
+
+    /** Whoever isn't alone in their tribe finds that out as soon as they can: when somebody joins, or when they've understood fire. */
+    private static void meetTheOthers(MinecraftServer server, Tribe tribe) {
+        if (tribe.players().size() > 1) {
+            tribe.playersOnline(server).forEach(player -> discover(player, Discovery.OTHERS_LIKE_US));
+        }
     }
 
     private static Registry<Discovery> discoveries(Player player) {
@@ -132,5 +140,6 @@ public final class Knowledge {
         event.tribe().setData(KnowledgeContent.TRIBE, of(event.tribe()).pool(of(event.before())));
         show(server, event.tribe());
         show(server, event.before());
+        meetTheOthers(server, event.tribe());
     }
 }

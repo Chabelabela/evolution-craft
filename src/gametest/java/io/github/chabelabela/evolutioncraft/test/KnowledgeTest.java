@@ -1,15 +1,8 @@
 package io.github.chabelabela.evolutioncraft.test;
 
-import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HIDDEN;
-import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HINTED;
-import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.KNOWN;
-import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.TOLD;
-import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.YOURS;
-import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
-import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
-
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
+import io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState;
 import io.github.chabelabela.evolutioncraft.knowledge.Knowledge;
 import io.github.chabelabela.evolutioncraft.knowledge.StillNeeded;
 import io.github.chabelabela.evolutioncraft.tribe.Tribes;
@@ -25,8 +18,42 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HIDDEN;
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.HINTED;
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.KNOWN;
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.TOLD;
+import static io.github.chabelabela.evolutioncraft.knowledge.DiscoveryState.YOURS;
+import static io.github.chabelabela.evolutioncraft.test.Players.assertState;
+import static io.github.chabelabela.evolutioncraft.test.Players.discovery;
 
 final class KnowledgeTest {
+    static void whoeverJoinsIsLikeUs(GameTestHelper helper) {
+        ServerPlayer one = Players.join(helper);
+        ServerPlayer other = Players.join(helper);
+        ServerPlayer alone = Players.join(helper);
+        for (ServerPlayer player : List.of(one, other, alone)) {
+            Players.learn(player, "sharp_edge", "carried_fire");
+        }
+        Players.assertState(helper, one, "others_like_us", DiscoveryState.HINTED);
+        Tribes.join(other, Tribes.of(one));
+        Players.assertState(helper, one, "others_like_us", DiscoveryState.YOURS);
+        Players.assertState(helper, other, "others_like_us", DiscoveryState.YOURS);
+        Players.assertState(helper, alone, "others_like_us", DiscoveryState.HINTED);
+        Players.leaveAndSucceed(helper, one, other, alone);
+    }
+
+    static void whoeverIsTogetherFromTheStartFindsOutWithTheFire(GameTestHelper helper) {
+        ServerPlayer one = Players.join(helper);
+        ServerPlayer other = Players.join(helper);
+        Tribes.join(other, Tribes.of(one));
+        Players.learn(one, "sharp_edge");
+        helper.assertFalse(Knowledge.untold(one).contains(Players.discovery("others_like_us")), "Not before they've understood fire");
+        Players.learn(one, "carried_fire");
+        Players.assertState(helper, one, "others_like_us", DiscoveryState.YOURS);
+        Players.assertState(helper, other, "others_like_us", DiscoveryState.YOURS);
+        Players.leaveAndSucceed(helper, one, other);
+    }
+
     static void aNewPlayerHasOneHintAndTheFirstPage(GameTestHelper helper) {
         ServerPlayer player = Players.join(helper);
         assertState(helper, player, "awake", KNOWN);

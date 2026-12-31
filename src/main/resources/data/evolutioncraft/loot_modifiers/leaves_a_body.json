@@ -4,7 +4,7 @@
     "type": "minecraft:entity_properties",
     "entity": "this",
     "predicate": {
-      "minecraft:entity_type": "#evolutioncraft:has_a_hide"
+      "minecraft:entity_type": "#evolutioncraft:leaves_a_body"
     }
   }
 }

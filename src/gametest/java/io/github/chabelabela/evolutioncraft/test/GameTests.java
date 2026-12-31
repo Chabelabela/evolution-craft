@@ -49,6 +49,7 @@ final class GameTests {
             KnowledgeTest.class,
             LocatorBarTest.class,
             LyingBlockTest.class,
+            MammothTest.class,
             MadeInTheHandsTest.class,
             NeedsToolTest.class,
             NoExperienceTest.class,

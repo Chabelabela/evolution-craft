@@ -712,7 +712,7 @@ FURS = {
     "goat": ("#d9d3c5", "#a88f7a", "back", "side", "#8d8272"),
     "horse": ("#6b3c1e", "#2c1a10", "back", "pointed", None),
     "llama": ("#dfca98", "#a87a42", "belly", "long", None),
-    "mammoth": ("#6e4326", "#3f2615", "streaks", "side", "#ddd2b6"),
+    "mammoth": ("#7f4f2c", "#573620", "streaks", "side", "#ddd2b6"),
     "mooshroom": ("#a31a18", "#c4c0b8", "patches", "side", "#d8d0bc"),
     "mule": ("#4a2a17", "#1f130c", "back", "long", None),
     "pig": ("#dd8a86", "#c2676a", "belly", "side", None),
@@ -981,3 +981,121 @@ olllllllmmmokko.
 """
 drawing("raw_innards", {"o": "#2a0d10", "l": "#7a2a28", "h": "#b5524a", "m": "#5c1d1f", "r": "#c23a36", "d": "#8f2424", "k": "#a8483f"}, INNARDS)
 drawing("cooked_innards", {"o": "#21110a", "l": "#6b4028", "h": "#a87448", "m": "#4f2d1b", "r": "#8f5330", "d": "#5f3520", "k": "#7f4a2b"}, INNARDS)
+drawing("mammoth_tusk", {"o": "#4a4030", "d": "#a89a78", "m": "#cbbf9f", "l": "#e4dbc0", "h": "#f6f0dc", "r": "#6e4a34"}, """
+................
+.............oo.
+............oho.
+...........oho..
+...........olo..
+..........ohmo..
+..........olmo..
+.........ohldo..
+........ohlmo...
+.......ohlmdo...
+......ohlmdo....
+...ooohllmdo....
+..orhllmmdo.....
+..ordmmddo......
+...oroooo.......
+....o...........
+""")
+drawing("mammoth_spawn_egg", {"o": "#24130a", "d": "#573620", "m": "#7f4f2c", "l": "#935f38", "h": "#a87249", "t": "#f0e8d0", "b": "#0e0b0a"}, """
+................
+.....oooooo.....
+....olhhhllo....
+...olhhhlllmo...
+...ollhlllmmo...
+..ollllllmmmmo..
+..olblllmmbmmo..
+..ollmmmmmmmdo..
+..otlmdmmdmmto..
+..ottmdmmdmtto..
+..ottmdmmdmtto..
+...ottdmmdtto...
+...ommdmmdmdo...
+....odddmddo....
+.....oooooo.....
+................
+""")
+
+# The mammoth. client/MammothModel.java has the same boxes and the same places on the sheet
+
+def paint_box(sheet, at, size, paint):
+    """All six sides of a box, laid out as Minecraft expects them. Paint gets the side, a place on it from its upper left corner, and how big it is."""
+    (u, v), (width, height, depth) = at, size
+    sides = {
+        "top": (u + depth, v, width, depth), "bottom": (u + depth + width, v, width, depth),
+        "right": (u, v + depth, depth, height), "front": (u + depth, v + depth, width, height),
+        "left": (u + depth + width, v + depth, depth, height), "back": (u + 2 * depth + width, v + depth, width, height),
+    }
+    for side, (left, top, across, down) in sides.items():
+        for x in range(across):
+            for y in range(down):
+                colour = paint(side, x, y, across, down)
+                if colour:
+                    sheet.putpixel((left + x, top + y), rgba(colour))
+
+
+def shaggy(seed, light=0.0, ragged=0, colour=FURS["mammoth"][0]):
+    """Long hair that hangs down in strands, lighter on top and darker below. Ragged is by how many pixels its ends differ."""
+    dice = random.Random(seed)
+    strands = {}
+
+    def paint(side, x, y, across, down):
+        if (side, x // 2) not in strands:
+            strands[side, x // 2] = [dice.uniform(-0.1, 0.1), dice.randint(0, ragged)]
+        strand = strands[side, x // 2]
+        if side in ("top", "bottom") and ragged or y >= down - strand[1] - (x % 2 if ragged else 0):
+            return None
+        if dice.random() < 0.12:
+            strand[0] = dice.uniform(-0.12, 0.12)
+        shade = 1.05 + light + strand[0] + dice.uniform(-0.05, 0.05) - (0.05 if x % 2 else 0)
+        shade -= 0.35 if side == "bottom" else -0.08 if side == "top" else 0.22 * y / down
+        if dice.random() < 0.05:
+            shade -= 0.18
+        return "#" + "".join(f"{max(0, min(255, round(part * shade))):02x}" for part in rgba(colour)[:3])
+
+    return paint
+
+
+def with_marks(paint, marks):
+    """Marks are single pixels on a side."""
+    return lambda side, x, y, across, down: marks.get((side, x, y)) or paint(side, x, y, across, down)
+
+
+IVORY = ["#9c8f70", "#c9bd9b", "#ddd2b6", "#ece4cd", "#f6f1e0"]
+
+
+def ivory(seed):
+    dice = random.Random(seed)
+    return lambda side, x, y, across, down: IVORY[max(0, min(4, dice.choice((2, 3, 3)) + {"top": 1, "bottom": -1}.get(side, 0)))]
+
+
+mammoth = Image.new("RGBA", (256, 128))
+paint_box(mammoth, (0, 0), (28, 28, 42), shaggy(1))
+paint_box(mammoth, (140, 0), (22, 6, 14), shaggy(2, light=0.12))
+paint_box(mammoth, (0, 70), (28, 9, 42), shaggy(3, light=-0.2, ragged=5))
+eye = {(3, 8): "#0e0b0a", (4, 8): "#0e0b0a", (3, 9): "#0e0b0a", (4, 9): "#0e0b0a", (3, 7): "#2a160c", (4, 7): "#2a160c", (3, 10): "#a5744c", (4, 10): "#a5744c"}
+eyes = {("left", x, y): colour for (x, y), colour in eye.items()} | {("right", 15 - x, y): colour for (x, y), colour in eye.items()}
+eyes |= {("left", 3, 8): "#e8dcc8", ("right", 12, 8): "#e8dcc8"}
+paint_box(mammoth, (140, 20), (20, 20, 16), with_marks(shaggy(4), eyes))
+paint_box(mammoth, (140, 56), (14, 5, 12), shaggy(5, light=0.12))
+nails = {(side, x, y): IVORY[1] if y == 19 else IVORY[2] for side in ("front", "left", "right") for x in (1, 2, 4, 5, 7, 8) for y in (18, 19)}
+paint_box(mammoth, (140, 73), (10, 20, 10), with_marks(shaggy(6, light=-0.12), nails))
+
+
+def skin(seed):
+    """The trunk has short hair, and folds all around it."""
+    smooth, fold = (shaggy(seed, light=light, colour="#86654c") for light in (0, -0.22))
+    return lambda side, x, y, across, down: (fold if side not in ("top", "bottom") and y % 3 == 2 else smooth)(side, x, y, across, down)
+
+
+paint_box(mammoth, (180, 73), (8, 12, 8), skin(7))
+paint_box(mammoth, (212, 73), (6, 12, 6), skin(8))
+paint_box(mammoth, (236, 73), (5, 7, 5), skin(9))
+paint_box(mammoth, (140, 103), (4, 4, 12), ivory(10))
+paint_box(mammoth, (172, 103), (3, 3, 12), ivory(11))
+paint_box(mammoth, (202, 103), (2, 2, 9), ivory(12))
+paint_box(mammoth, (224, 90), (8, 10, 2), shaggy(13, colour="#75523a"))
+paint_box(mammoth, (224, 109), (3, 16, 3), shaggy(14))
+save_texture("entity/mammoth", mammoth)

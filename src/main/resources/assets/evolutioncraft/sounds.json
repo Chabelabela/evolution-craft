@@ -36,5 +36,55 @@
         "type": "event"
       }
     ]
+  },
+  "mammoth.ambient": {
+    "subtitle": "subtitles.evolutioncraft.mammoth.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "mammoth.warning": {
+    "subtitle": "subtitles.evolutioncraft.mammoth.warning",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 1.3
+      }
+    ]
+  },
+  "mammoth.hurt": {
+    "subtitle": "subtitles.evolutioncraft.mammoth.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.hurt",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "mammoth.death": {
+    "subtitle": "subtitles.evolutioncraft.mammoth.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.polar_bear.death",
+        "type": "event",
+        "pitch": 0.5
+      }
+    ]
+  },
+  "mammoth.step": {
+    "subtitle": "subtitles.evolutioncraft.mammoth.step",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.step",
+        "type": "event",
+        "pitch": 0.8
+      }
+    ]
   }
 }
