@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "evolutioncraft:block/blood",
+        "y": 0
+      },
+      {
+        "model": "evolutioncraft:block/blood",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/blood",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/blood",
+        "y": 270
+      },
+      {
+        "model": "evolutioncraft:block/blood_2",
+        "y": 0
+      },
+      {
+        "model": "evolutioncraft:block/blood_2",
+        "y": 90
+      },
+      {
+        "model": "evolutioncraft:block/blood_2",
+        "y": 180
+      },
+      {
+        "model": "evolutioncraft:block/blood_2",
+        "y": 270
+      }
+    ]
+  }
+}

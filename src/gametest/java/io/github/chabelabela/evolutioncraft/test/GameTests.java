@@ -61,23 +61,26 @@ final class GameTests {
             WorldOriginTest.class);
     /** Each of these turns the clock and makes rain only within a single tick, so that they don't get in each other's way. */
     private static final List<Class<?>> AT_ANY_TIME = List.of(
+            BloodTest.class,
             BodiesTest.class,
             ColdTest.class,
             EmberTest.class,
             FireDrillTest.class,
             FirePitTest.class,
             HomeTest.class,
+            HuntingTest.class,
             NextLightningTest.class,
             PassingTimeTest.class);
     /** These begin just before sunset. */
     private static final List<Class<?>> IN_THE_EVENING = List.of(LightningTest.class);
+    private static final List<Class<?>> AT_NIGHT = List.of(WolvesAtNightTest.class);
 
     private GameTests() {
     }
 
     @SubscribeEvent
     static void registerFunctions(RegisterEvent event) {
-        event.register(Registries.TEST_FUNCTION, registry -> Stream.of(CLASSES, AT_ANY_TIME, IN_THE_EVENING)
+        event.register(Registries.TEST_FUNCTION, registry -> Stream.of(CLASSES, AT_ANY_TIME, IN_THE_EVENING, AT_NIGHT)
                 .forEach(classes -> forEachTest(classes, (name, test) -> registry.register(name, test))));
     }
 
@@ -86,6 +89,7 @@ final class GameTests {
         register(event, CLASSES, at(event, "morning"), false);
         register(event, AT_ANY_TIME, event.registerEnvironment(EvolutionCraft.id("any_time")), true);
         register(event, IN_THE_EVENING, at(event, "evening"), true);
+        register(event, AT_NIGHT, at(event, "night"), true);
     }
 
     /** There's a function with this name that sets the clock. */

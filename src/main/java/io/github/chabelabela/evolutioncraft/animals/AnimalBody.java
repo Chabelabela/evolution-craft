@@ -13,6 +13,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ProblemReporter;
@@ -28,6 +29,7 @@ import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -42,6 +44,7 @@ import org.jspecify.annotations.Nullable;
 public final class AnimalBody extends Entity implements Leashable, IEntityWithComplexSpawn {
     /** This long it takes to tip over. */
     public static final int FALLING = 12;
+    private static final int TICKS_BETWEEN_BITES = 200;
     private static final EntityDataAccessor<Boolean> HAS_HIDE = SynchedEntityData.defineId(AnimalBody.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Float> LEFT = SynchedEntityData.defineId(AnimalBody.class, EntityDataSerializers.FLOAT);
     /** What would only be in the way: a body has its own place, and is nobody that the game knows. */
@@ -53,6 +56,7 @@ public final class AnimalBody extends Entity implements Leashable, IEntityWithCo
     private final List<ItemStack> pieces = new ArrayList<>();
     private int piecesAtFirst = 1;
     private long diedAt;
+    private int nextBite;
     /** Who drags it. Minecraft would save that and wait for them, and at last drop a lead that nobody had. We only save that there was a cord. */
     private Leashable.@Nullable LeashData leash;
     private boolean cordIsLeft;
@@ -129,17 +133,27 @@ public final class AnimalBody extends Entity implements Leashable, IEntityWithCo
     }
 
     /** The next piece falls down next to it. */
-    void cutOff(ServerLevel level) {
+    public void cutOff(ServerLevel level) {
         if (!this.pieces.isEmpty()) {
             ItemStack piece = this.pieces.getFirst();
             this.playSound((isSkin(piece) ? AnimalsContent.SKINNED : isFood(piece) ? AnimalsContent.CUT : AnimalsContent.BROKEN).get());
             this.spawnAtLocation(level, piece, this.getBbHeight() / 2);
+            // At first it's only below the body, and then there's more and more around it
+            boolean first = this.pieces.size() == this.piecesAtFirst;
+            Blood.spill(level, first ? this.blockPosition() : this.blockPosition().offset(this.random.nextInt(3) - 1, 0, this.random.nextInt(3) - 1));
             this.takeAway(piece);
         }
     }
 
-    void eatMeat() {
-        this.pieces.stream().filter(AnimalBody::isFood).findFirst().ifPresent(this::takeAway);
+    /** However many wolves there are, a piece of meat is enough for a while. */
+    void letEat(Wolf wolf) {
+        if (this.tickCount >= this.nextBite) {
+            this.nextBite = this.tickCount + TICKS_BETWEEN_BITES;
+            this.pieces.stream().filter(AnimalBody::isFood).findFirst().ifPresent(meat -> {
+                wolf.playSound(SoundEvents.GENERIC_EAT.value());
+                this.takeAway(meat);
+            });
+        }
     }
 
     private void takeAway(ItemStack piece) {

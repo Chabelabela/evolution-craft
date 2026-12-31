@@ -12,9 +12,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -56,5 +61,12 @@ final class Wild {
             return BlockPos.betweenClosedStream(chunk.getMinBlockX(), 0, chunk.getMinBlockZ(), chunk.getMaxBlockX(), 0, chunk.getMaxBlockZ())
                     .map(column -> wild.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column).immutable());
         });
+    }
+
+    /** How animals of this kind appear in a biome, by itself or by one of our files. */
+    static List<MobSpawnSettings.SpawnerData> herds(GameTestHelper helper, ResourceKey<Biome> biome, EntityType<?> animal) {
+        return helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biome).value().getAttributes()
+                .applyModifier(EnvironmentAttributes.NATURAL_MOB_SPAWNS, MobSpawnSettings.EMPTY).getMobsToSpawn(MobCategory.CREATURE).unwrap().stream()
+                .map(Weighted::value).filter(herd -> herd.type() == animal).toList();
     }
 }

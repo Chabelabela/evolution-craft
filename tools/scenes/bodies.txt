@@ -7,6 +7,7 @@ wait 3
 /time set 3000
 /weather clear
 /kill @e[type=!player]
+/kill @e[type=!player]
 /fill ~-8 ~-1 ~-2 ~8 ~-1 ~14 grass_block
 /fill ~-8 ~ ~-2 ~8 ~6 ~14 air
 /kill @e[type=item]

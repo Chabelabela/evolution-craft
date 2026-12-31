@@ -3,6 +3,7 @@ package io.github.chabelabela.evolutioncraft.test;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.animals.AnimalsContent;
 import io.github.chabelabela.evolutioncraft.animals.Fur;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import java.io.IOException;
@@ -59,6 +60,7 @@ final class ContentTest {
         List<Block> without = ours(BuiltInRegistries.BLOCK.listElements())
                 .map(Holder.Reference::value)
                 .filter(block -> block != FireContent.SMOULDERING_LOG.get()) // there's nothing left of it but coal dust
+                .filter(block -> block != AnimalsContent.BLOOD.get())
                 .filter(block -> Block.getDrops(block.defaultBlockState(), helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, ItemStack.EMPTY).isEmpty())
                 .toList();
         helper.assertValueEqual(without, List.of(), "blocks that drop nothing");

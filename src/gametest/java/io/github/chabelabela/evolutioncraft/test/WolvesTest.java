@@ -3,13 +3,17 @@ package io.github.chabelabela.evolutioncraft.test;
 import io.github.chabelabela.evolutioncraft.fire.FireContent;
 import io.github.chabelabela.evolutioncraft.fire.FirePitBlock;
 import io.github.chabelabela.evolutioncraft.fire.FirePitBlock.Stage;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -63,6 +67,17 @@ final class WolvesTest {
                     helper.assertTrue(wolves.farthest < 13, "The tame one ran as far as " + wolves.farthest);
                     Players.leaveAndSucceed(helper, player);
                 });
+    }
+
+    static void packsLiveInMorePlacesThanInMinecraft(GameTestHelper helper) {
+        for (ResourceKey<Biome> place : List.of(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SNOWY_PLAINS, Biomes.MEADOW, Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST,
+                Biomes.DARK_FOREST, Biomes.WINDSWEPT_HILLS, Biomes.WINDSWEPT_GRAVELLY_HILLS, Biomes.WINDSWEPT_FOREST, Biomes.FOREST, Biomes.TAIGA)) {
+            var herds = Wild.herds(helper, place, EntityTypes.WOLF);
+            helper.assertValueEqual(herds.size(), 1, "kinds of packs in " + place.identifier());
+            helper.assertTrue(herds.getFirst().count().minInclusive() >= 3 && herds.getFirst().count().maxInclusive() == 4, "They're " + herds + " in " + place.identifier());
+        }
+        helper.assertValueEqual(Wild.herds(helper, Biomes.DESERT, EntityTypes.WOLF).size(), 0, "kinds of packs in the desert");
+        helper.succeed();
     }
 
     /** Far away from everything else. A fire that stands in the world like this never burns down. */

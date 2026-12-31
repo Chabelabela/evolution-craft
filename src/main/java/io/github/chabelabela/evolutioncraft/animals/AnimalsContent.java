@@ -2,6 +2,7 @@ package io.github.chabelabela.evolutioncraft.animals;
 
 import com.mojang.serialization.MapCodec;
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -10,14 +11,21 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -25,6 +33,9 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /** Everything the animals part registers. */
 public final class AnimalsContent {
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EvolutionCraft.ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EvolutionCraft.ID);
+    private static final DeferredRegister<PoiType> PLACES_TO_FIND = DeferredRegister.create(Registries.POINT_OF_INTEREST_TYPE, EvolutionCraft.ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EvolutionCraft.ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, EvolutionCraft.ID);
     private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(EvolutionCraft.ID);
@@ -39,6 +50,20 @@ public final class AnimalsContent {
     static final Supplier<SoundEvent> SKINNED = sound("skinned");
     static final Supplier<SoundEvent> CUT = sound("cut");
     static final Supplier<SoundEvent> BROKEN = sound("broken");
+
+    // Blood
+    public static final DeferredBlock<BloodBlock> BLOOD = BLOCKS.registerBlock("blood", BloodBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_RED)
+            .sound(BlockSoundSets.HONEY_BLOCK)
+            .replaceable()
+            .noCollision()
+            .instabreak()
+            .noLootTable()
+            .pushReaction(PushReaction.POPPED));
+    static final Supplier<BlockEntityType<Blood>> BLOOD_ENTITY = BLOCK_ENTITIES.register("blood", () -> new BlockEntityType<>(Blood::new, BLOOD.get()));
+    /** So that Minecraft notes where it is, and wolves can find it. */
+    static final DeferredHolder<PoiType, PoiType> BLOODY_GROUND = PLACES_TO_FIND.register("blood",
+            () -> new PoiType(Set.copyOf(BLOOD.get().getStateDefinition().getPossibleStates()), 0, 1));
 
     // Hides
     public static final Supplier<DataComponentType<Fur>> FUR = COMPONENTS.registerComponentType("fur", builder -> builder
@@ -79,6 +104,9 @@ public final class AnimalsContent {
     }
 
     public static void register(IEventBus modBus) {
+        BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        PLACES_TO_FIND.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
         SOUNDS.register(modBus);

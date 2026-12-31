@@ -673,6 +673,29 @@ obo.w.obo
 """))
 
 
+# Blood on the ground
+
+def puddle(name, seed):
+    """A big spot with an uneven rim, and some drops around it. It's darker where it's thin."""
+    dice = random.Random(seed)
+    spots = [(8, 8, 4.4)] + [(8 + dice.uniform(-4, 4), 8 + dice.uniform(-4, 4), dice.uniform(1, 2.6)) for _ in range(7)]
+    image = Image.new("RGBA", (16, 16))
+    for x in range(16):
+        for y in range(16):
+            depth = max(radius - ((x + 0.5 - mx) ** 2 + (y + 0.5 - my) ** 2) ** 0.5 for mx, my, radius in spots)
+            if depth > 0:
+                image.putpixel((x, y), rgba("#4a0d0b" if depth < 0.8 else dice.choice(["#6b1310", "#6b1310", "#741814"])))
+    for _ in range(5):
+        image.putpixel((dice.randrange(16), dice.randrange(16)), rgba("#5a100e"))
+    save_texture(f"block/{name}", image)
+    flat = {"from": [0, 0.25, 0], "to": [16, 0.25, 16], "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#blood"}}}
+    model(name, {"blood": name}, [flat])
+
+
+puddle("blood", seed=3)
+puddle("blood_2", seed=8)
+save_json("blockstates/blood", {"variants": {"": [{"model": f"evolutioncraft:block/{name}", "y": y} for name in ("blood", "blood_2") for y in (0, 90, 180, 270)]}})
+
 # Hides, and the clothes that are made of them. Each kind of fur has its own pictures
 
 def shades(colour):
