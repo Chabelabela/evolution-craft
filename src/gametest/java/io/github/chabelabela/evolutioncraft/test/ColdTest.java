@@ -201,7 +201,7 @@ final class ColdTest {
     }
 
     /** Only the player's own computer asks this, so it isn't public. */
-    private static boolean canSprint(ServerPlayer player) {
+    static boolean canSprint(ServerPlayer player) {
         try {
             var method = Player.class.getDeclaredMethod("hasEnoughFoodToDoExhaustiveManoeuvres");
             method.setAccessible(true);

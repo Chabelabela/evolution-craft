@@ -1,5 +1,6 @@
 package io.github.chabelabela.evolutioncraft.animals;
 
+import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.world.DayTime;
 import io.github.chabelabela.evolutioncraft.world.PassingTime;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.Leashable;
 import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
@@ -34,9 +36,10 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
+import org.jspecify.annotations.Nullable;
 
 /** A dead animal. It stays where it fell until somebody has cut everything off, wolves have eaten it, or a day has passed. */
-public final class AnimalBody extends Entity implements IEntityWithComplexSpawn {
+public final class AnimalBody extends Entity implements Leashable, IEntityWithComplexSpawn {
     /** This long it takes to tip over. */
     public static final int FALLING = 12;
     private static final EntityDataAccessor<Boolean> HAS_HIDE = SynchedEntityData.defineId(AnimalBody.class, EntityDataSerializers.BOOLEAN);
@@ -50,6 +53,9 @@ public final class AnimalBody extends Entity implements IEntityWithComplexSpawn 
     private final List<ItemStack> pieces = new ArrayList<>();
     private int piecesAtFirst = 1;
     private long diedAt;
+    /** Who drags it. Minecraft would save that and wait for them, and at last drop a lead that nobody had. We only save that there was a cord. */
+    private Leashable.@Nullable LeashData leash;
+    private boolean cordIsLeft;
 
     AnimalBody(EntityType<? extends AnimalBody> type, Level level) {
         super(type, level);
@@ -154,6 +160,13 @@ public final class AnimalBody extends Entity implements IEntityWithComplexSpawn 
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel level) {
+            if (this.cordIsLeft) {
+                this.cordIsLeft = false;
+                this.spawnAtLocation(level, CraftingContent.CORD);
+            }
+            if (this.leash != null && this.leash.leashHolder != null && this.leash.leashHolder.level() != level) {
+                this.dropLeash();
+            }
             this.fallAndFloat();
             if (this.tickCount % 20 == 0 && PassingTime.now(level) - this.diedAt >= DayTime.DAY) {
                 this.pieces.stream().filter(piece -> turn(piece) == 3).forEach(bone -> this.spawnAtLocation(level, bone));
@@ -182,7 +195,52 @@ public final class AnimalBody extends Entity implements IEntityWithComplexSpawn 
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
-        return CuttingUp.begin(player, hand);
+        InteractionResult cut = CuttingUp.begin(player, hand);
+        return cut.consumesAction() ? cut : Dragging.tieOrUntie(this, player, hand);
+    }
+
+    @Override
+    public Leashable.@Nullable LeashData getLeashData() {
+        return this.leash;
+    }
+
+    @Override
+    public void setLeashData(Leashable.@Nullable LeashData leash) {
+        this.leash = leash;
+    }
+
+    /** With Minecraft's lead. */
+    @Override
+    public boolean canBeLeashed() {
+        return false;
+    }
+
+    /** This is what the game does when the rope tears, or when who holds it dies or leaves. */
+    @Override
+    public void dropLeash() {
+        if (this.isLeashed() && this.level() instanceof ServerLevel level) {
+            this.spawnAtLocation(level, CraftingContent.CORD);
+        }
+        this.removeLeash();
+    }
+
+    @Override
+    public double leashElasticDistance() {
+        return 2.5;
+    }
+
+    @Override
+    public double leashSnapDistance() {
+        return 10;
+    }
+
+    /** When nothing is left of it, or when somebody clears it away. */
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason.shouldDestroy()) {
+            this.dropLeash();
+        }
+        super.remove(reason);
     }
 
     @Override
@@ -244,6 +302,7 @@ public final class AnimalBody extends Entity implements IEntityWithComplexSpawn 
         output.store("pieces", ItemStack.CODEC.listOf(), this.pieces);
         output.putInt("pieces_at_first", this.piecesAtFirst);
         output.putLong("died_at", this.diedAt);
+        output.putBoolean("tied", this.isLeashed() || this.cordIsLeft);
     }
 
     @Override
@@ -253,6 +312,7 @@ public final class AnimalBody extends Entity implements IEntityWithComplexSpawn 
         this.pieces.addAll(input.read("pieces", ItemStack.CODEC.listOf()).orElse(List.of()));
         this.piecesAtFirst = Math.max(1, input.getIntOr("pieces_at_first", this.pieces.size()));
         this.diedAt = input.getLongOr("died_at", 0);
+        this.cordIsLeft = input.getBooleanOr("tied", false);
         this.tickCount = FALLING; // it lies there already
         this.refreshDimensions();
         this.showWhatIsLeft();

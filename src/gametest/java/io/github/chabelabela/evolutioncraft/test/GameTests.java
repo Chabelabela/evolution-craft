@@ -39,6 +39,7 @@ final class GameTests {
             CommandsTest.class,
             ContentTest.class,
             DimensionsTest.class,
+            DraggingTest.class,
             FellingTest.class,
             FireMenuTest.class,
             FlintCoreTest.class,

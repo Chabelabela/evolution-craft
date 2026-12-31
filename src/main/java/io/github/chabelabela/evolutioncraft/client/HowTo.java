@@ -1,6 +1,8 @@
 package io.github.chabelabela.evolutioncraft.client;
 
 import io.github.chabelabela.evolutioncraft.EvolutionCraft;
+import io.github.chabelabela.evolutioncraft.animals.AnimalBody;
+import io.github.chabelabela.evolutioncraft.animals.CuttingUp;
 import io.github.chabelabela.evolutioncraft.animals.Fur;
 import io.github.chabelabela.evolutioncraft.crafting.CraftingContent;
 import io.github.chabelabela.evolutioncraft.crafting.FlintCore;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -51,6 +54,8 @@ final class HowTo {
             add(event, "cuts_grass", ATTACK);
         } else if (stack.is(CraftingContent.HAND_AXE)) {
             add(event, "hand_axe", ATTACK);
+        } else if (stack.is(CraftingContent.CORD)) {
+            add(event, "cord", USE);
         } else if (stack.is(ItemTags.SPEARS)) {
             add(event, "spear.charge", USE);
             add(event, "spear.jab", ATTACK);
@@ -61,6 +66,9 @@ final class HowTo {
             add(event, "ember", USE);
         } else if (stack.is(FireContent.FIRE_DRILL)) {
             add(event, "fire_drill", USE);
+        }
+        if (stack.is(CuttingUp.TOOLS)) {
+            add(event, "cuts_up", USE);
         }
         if (Fur.of(stack) != Fur.PLAIN) {
             event.getToolTip().add(1, Fur.of(stack).text().withStyle(ChatFormatting.GRAY));
@@ -74,10 +82,13 @@ final class HowTo {
 
     /** What matters right now and is new to this player. */
     static @Nullable Component line(Minecraft minecraft, LocalPlayer player) {
+        PlayerKnowledge<ResourceKey<Discovery>> knowledge = Knowledge.of(player);
+        if (minecraft.hitResult instanceof EntityHitResult target && target.getEntity() instanceof AnimalBody body) {
+            return knowledge.canUse(Discovery.SHARP_EDGE) && !knowledge.canUse(Discovery.HIDES) ? aboutTheBody(body, player) : null;
+        }
         if (!(minecraft.hitResult instanceof BlockHitResult target)) { // it's also one of these when nothing is within reach
             return null;
         }
-        PlayerKnowledge<ResourceKey<Discovery>> knowledge = Knowledge.of(player);
         if (player.level().getBlockEntity(target.getBlockPos()) instanceof FlintCore core) {
             return knowledge.canUse(Discovery.SHARP_EDGE) ? aboutTheStone(core, player) : line("strike", USE);
         }
@@ -92,6 +103,13 @@ final class HowTo {
             return line("ember", USE);
         }
         return state.is(FireContent.FIRE_PIT) ? aboutTheFire(state.getValue(FirePitBlock.FIRE), player, knowledge) : null;
+    }
+
+    private static @Nullable Component aboutTheBody(AnimalBody body, LocalPlayer player) {
+        if (body.getLeashHolder() == player) {
+            return line("let_go", USE);
+        }
+        return player.getMainHandItem().is(CraftingContent.CORD) ? line("drag", USE) : line("cut_up", USE);
     }
 
     private static @Nullable Component aboutTheFire(FirePitBlock.Stage fire, LocalPlayer player, PlayerKnowledge<ResourceKey<Discovery>> knowledge) {

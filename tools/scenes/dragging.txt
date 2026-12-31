@@ -1,0 +1,45 @@
+# A dead animal is tied to you with a cord and comes along (spec, section 6)
+world 1 survival
+wait 3
+/gamerule send_command_feedback false
+/gamerule spawn_mobs false
+/gamerule advance_time false
+/time set 3000
+/weather clear
+/kill @e[type=!player]
+/fill ~-8 ~-1 ~-14 ~8 ~-1 ~14 grass_block
+/fill ~-8 ~ ~-14 ~8 ~6 ~14 air
+/fill ~-8 ~ ~7 ~8 ~ ~14 grass_block
+/kill @e[type=item]
+/evolutioncraft discover evolutioncraft:sharp_edge
+press j
+wait 1
+press escape
+/summon horse ~ ~ ~2 {NoAI:1b,Rotation:[90f,0f],Variant:1}
+wait 1
+/kill @e[type=horse]
+/tp @s ~ ~ ~ 0 40
+wait 1
+shot dragging-1-what-to-do
+/item replace entity @s weapon.mainhand with evolutioncraft:cord
+wait 2
+shot dragging-2-with-a-cord
+hold use 0.1
+wait 1
+shot dragging-3-tied
+/tp @s ~ ~ ~4 0 0
+hold forward 3
+wait 1
+look 180 30
+wait 1
+shot dragging-4-up-a-step
+press f5
+wait 1
+shot dragging-5-from-behind
+press f5
+press f5
+look 180 40
+wait 0.5
+hold use 0.1
+wait 1
+shot dragging-6-let-go
